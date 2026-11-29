@@ -8,15 +8,17 @@ WormBench is a Lua modding layer for WA 3.8.1 that lets you code custom weapon a
 
 **INSTALL:** Drop `wkLua.dll` next to `WA.exe`, click **Check Online** and **Install**.
 
-**REQUIRES:** Windows 7 or later (or Wine/CrossOver), WormKit, Direct3D 9 (shader). [Troubleshooting, Requirements and compatibility](docs/requirements.md)
+**REQUIRES:** Windows 7 or later (or Wine/CrossOver), WormKit, Direct3D 9 (shader). 
+
+[Troubleshooting, Requirements and compatibility](docs/requirements.md)
 
 <a href="docs/verbs.md">Lua verbs</a>
 
 <a href="https://github.com/EdLud/WormBench-engine">Engine Repo (Closed Source)</a> 
 
-If you are interested in modding, read the [guides](docs/starting-guide-1-your-first-mod.md), drop a folder under `Mods/`, pick its weapons and add-ons for your profile in the mod loader and you’re in.
+If you are interested in modding, read the [guides](docs/starting-guide-1-your-first-mod.md) or check out our  [Weapon Editor]([docs/starting-guide-1-your-first-mod.md](https://reddazxfi.github.io/WormBench-Sol/)) 
 
-Replays and WormNET are supported out of the box. Start from the [site](https://edlud.github.io/WormBench), check [features](docs/verbs.md), grab a [build](https://github.com/EdLud/WormBench/releases), enable an example, and see how far past “just another scheme” you can push a match or improve existing schemes.
+Replays and WormNET are supported out of the box.
 
 </div>
 
