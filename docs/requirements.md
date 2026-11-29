@@ -8,7 +8,7 @@
   Linux, Wine or CrossOver works. Windows Vista and XP aren't supported.
 - **The Direct3D 9 (shader) renderer**, in WA's graphics options (Advanced options).
 - **The same WormBench version for every player** in an online match.
-- **1.0** has a bug where the custom sprites will be invisible for any resolution that has either x or y not divisible by 4. User reported going from 1366 X 768 to 1360 X 768 as a successful workaround.
+- **1.0** has a bug where the custom sprites will be invisible for any resolution that is not a multiple of 4. User reported going from 1366 X 768 to 1360 X 768 as a successful workaround.
   
 ## WormKit modules
 
