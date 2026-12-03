@@ -1443,6 +1443,8 @@ Loads a component's own sprites and sounds on no weapon, from its install: how a
 
 Plays a sound at a worm, actor or object; an actor that has died plays nothing. A stock sound (a number) can play `pitch` semitones up or down, -24..24.
 
+Export a pack's own sounds as 16-bit PCM WAVs, up to 32 MB.
+
 A sound can be one line of one of WA's soundbanks, the same for every team whatever bank each picked: declare it in the component's `sounds` (or `wa.assets.load{ sounds }`) as `soundbank/<Bank>/<Line>`, then play it by that name.
 
 ```lua
