@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WormBench Wiki — Modding Guide &amp; Lua API Reference (API 5)</title>
+  <title>WormBench Lua Reference (API 5)</title>
   <script>
     (function () {
       if (localStorage.getItem('wb_docs_theme') === 'light') {
@@ -752,52 +752,9 @@
 </head>
 <body>
   <div class="wiki-shell">
-    <header class="site-banner">
-      <div class="banner-left">
-        <a href="./index.html" title="WormBench Main Page">
-          <img class="logo-img" src="https://edlud.github.io/WormBench/logo.png" alt="WormBench Logo" onerror="this.style.display='none'" />
-        </a>
-        <div>
-          <div class="banner-title">WormBench Lua &amp; Modding Wiki <span class="api-tag">API 5</span></div>
-          <div class="banner-sub">Worms Armageddon 3.8.1 Scripting Reference &amp; Standard Modding Guide</div>
-        </div>
-      </div>
-      <div class="banner-controls">
-        <button id="themeBtn" type="button" class="wiki-btn">Switch to 2002 Wiki Light</button>
-        <a class="wiki-btn" href="./index.html">&larr; Install &amp; Main Page</a>
-      </div>
-    </header>
-
-    <nav class="wiki-tabs" aria-label="Wiki navigation">
-      <div class="tab-list">
-        <a class="wiki-tab" href="./index.html">Main Page</a>
-        <a class="wiki-tab" href="./index.html#install">Install Guide</a>
-        <a class="wiki-tab" href="#modding-guide" data-tab-view="modding-guide">Modding Guide</a>
-        <a class="wiki-tab active" href="#overview" data-tab-view="overview">Lua API Reference</a>
-        <a class="wiki-tab" href="https://reddazxfi.github.io/WormBench-Sol/" target="_blank" rel="noopener">Weapon Studio</a>
-      </div>
-    </nav>
-
-    <div class="wiki-toolbar">
-      <div class="search-wrap">
-        <input id="searchBox" class="search-input" type="search" placeholder="Search functions, classes, subtable keys... (press /)" />
-      </div>
-      <div class="filter-pills">
-        <span class="filter-label">Context:</span>
-        <button type="button" class="filter-pill active" data-filter="all">All Contexts</button>
-        <button type="button" class="filter-pill" data-filter="setup">Setup</button>
-        <button type="button" class="filter-pill" data-filter="simulation">Simulation</button>
-        <button type="button" class="filter-pill" data-filter="draw">Draw</button>
-        <button type="button" class="filter-pill" data-filter="hud">HUD</button>
-        <button type="button" class="filter-pill" data-filter="presentation">Presentation</button>
-        <button type="button" class="filter-pill" data-filter="any">Anywhere</button>
-      </div>
-    </div>
-
     <div class="layout">
       <aside class="sidebar" id="sidebar">
-        <div class="nav-heading">Wiki &amp; Guide</div>
-      <a class="nav-link-top" href="./index.html">&larr; Main Page &amp; Install</a>
+        <div class="nav-heading">Guides</div>
       <a class="nav-link-top" href="#overview">Overview &amp; Directory</a>
       <a class="nav-link-top" href="#modding-guide">Standard Modding Guide</a>
       <a class="nav-link-top" href="#contexts">Execution Contexts</a>
@@ -883,7 +840,7 @@
 
         <div class="section-header">
           <h2>API Reference Directory</h2>
-          <p class="section-desc">Pick any section below or from the left sidebar to read one page at a time, or use the search box / context filter above to scan across everything.</p>
+          <p class="section-desc">Pick any section below or from the left sidebar to read one page at a time.</p>
         </div>
 
         <div class="dir-quick-links">
@@ -901,7 +858,7 @@
       <nav class="view-pager" aria-label="Section pagination"><span></span><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="modding-guide" data-view-id="modding-guide" data-view-title="Standard Modding Guide">
         <div class="section-header">
-          <h2>Standard Modding Guide <span class="count-pill">Bundle Format 2 / API 5</span></h2>
+          <h2>Standard Modding Guide</h2>
           <p class="section-desc">
             Mods are plain folders in <code>WormBench/Mods/</code> next to <code>WA.exe</code> — no compiler required.
             A mod is a <strong>bundle</strong> whose <code>mod.toml</code> declares weapon components and add-on (<code>feature</code>) components.
@@ -11644,20 +11601,25 @@ r:<span class="hl-fn">stop</span>()</code></pre>
   <script>
     (function () {
       var root = document.documentElement;
+      // The theme switch and the search box are off for now; their code
+      // stays for when the controls come back.
       var themeBtn = document.getElementById('themeBtn');
       function syncThemeLabel() {
         themeBtn.textContent = root.classList.contains('wiki-light')
           ? 'Switch to WA Navy'
           : 'Switch to 2002 Wiki Light';
       }
-      syncThemeLabel();
-      themeBtn.addEventListener('click', function () {
-        root.classList.toggle('wiki-light');
-        localStorage.setItem('wb_docs_theme', root.classList.contains('wiki-light') ? 'light' : 'navy');
+      if (themeBtn) {
         syncThemeLabel();
-      });
+        themeBtn.addEventListener('click', function () {
+          root.classList.toggle('wiki-light');
+          localStorage.setItem('wb_docs_theme', root.classList.contains('wiki-light') ? 'light' : 'navy');
+          syncThemeLabel();
+        });
+      }
 
-      var searchBox = document.getElementById('searchBox');
+      var searchInput = document.getElementById('searchBox');
+      var searchBox = searchInput || { value: '' };
       var mainContent = document.getElementById('mainContent');
       var jumpNotice = document.getElementById('jumpNotice');
       var jumpNoticeText = document.getElementById('jumpNoticeText');
@@ -11979,7 +11941,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
         }
       });
 
-      searchBox.addEventListener('input', applyViewAndFilters);
+      if (searchInput) searchInput.addEventListener('input', applyViewAndFilters);
       document.querySelectorAll('[data-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           setFilterButton(btn.getAttribute('data-filter') || 'all');
@@ -11987,7 +11949,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
         });
       });
 
-      document.addEventListener('keydown', function (e) {
+      if (searchInput) document.addEventListener('keydown', function (e) {
         if (e.key === '/' && document.activeElement !== searchBox) {
           e.preventDefault();
           searchBox.focus();
