@@ -405,6 +405,8 @@
     .guide-box ul { margin: 4px 0; padding-left: 18px; }
     .guide-box li { margin: 4px 0; font-size: 12.5px; }
     .guide-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+    .hero .file-tree { margin: 10px 0 0; padding: 10px 12px; background: var(--bg-code); border: 1px solid var(--border); overflow-x: auto; font-size: 12px; line-height: 1.45; }
+    .wf-lib-note { margin: 12px 0 0; padding: 8px 12px; border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--bg-inset); font-size: 12.5px; }
     .guide-box + .guide-box { margin-top: 12px; }
     .nav-heading.nav-file { text-transform: none; letter-spacing: 0; }
     .section-header + .code-box { margin-bottom: 12px; }
@@ -759,7 +761,7 @@
   <div class="wiki-shell">
     <div class="layout">
       <aside class="sidebar" id="sidebar">
-        <a class="nav-link-top" href="#overview">Overview &amp; Directory</a>
+        <a class="nav-link-top" href="#overview">Overview</a>
 
       <div class="nav-heading nav-file">mod.toml</div>
       <details class="nav-group" data-nav-group>
@@ -875,39 +877,36 @@
           <button type="button" class="wiki-btn-sm" id="clearResultsBtn">Clear &amp; return to page view</button>
         </div>
 
-        <section class="doc-section doc-view" id="overview" data-view-id="overview" data-view-title="Overview &amp; Directory">
+        <section class="doc-section doc-view" id="overview" data-view-id="overview" data-view-title="Overview">
         <div class="hero">
           <h1>WormBench Modding &amp; Lua Reference</h1>
-          <p>
-            WormBench runs Lua 5.x mods loaded via <code>mod.toml</code> (<code>format_version = 2</code>, <code>api_version = 5</code>)
-            and enabled by a profile. Each selected component exposes <code>install(ctx)</code>, registers hooks on <code>wa.on.*</code>,
-            and interacts with the match through the <code>wa.*</code> namespaces below.
-          </p>
-          <div class="stats-row"><span class="stat-chip">142 Functions</span><span class="stat-chip">34 Namespaces</span><span class="stat-chip">14 Classes</span><span class="stat-chip">17 Spec Tables</span><span class="stat-chip">6 Enums</span></div>
+          <p>Where WormBench keeps its files. A mod is a folder in <code>WormBench/Mods/</code>; nothing in it runs until a profile selects its components.</p>
+          <pre class="file-tree"><code>Worms Armageddon/
+├── WA.exe
+├── wkLua.dll                     -- WormBench, loaded by WormKit
+├── wkLua.log                     -- the log: wa.log lines, warnings and errors
+├── wkluaerror.txt                -- errors only
+├── User/Games/WormBench/         -- replays
+└── WormBench/
+    ├── wormbench.toml            -- loader settings and the profile being edited
+    ├── Profiles/                 -- saved profiles, &lt;name&gt;.toml
+    ├── Mods/
+    │   ├── my_pack/              -- a mod
+    │   │   ├── mod.toml
+    │   │   ├── weapons/moon_grenade.lua
+    │   │   ├── lib/shared.lua    -- require("lib/shared")
+    │   │   ├── sprites/
+    │   │   ├── sounds/           -- 16-bit PCM WAVs
+    │   │   └── profiles/         -- profiles the mod ships
+    │   └── wf-lib/               -- shared libraries from the catalogue
+    ├── Library/                  -- every mod file this machine was given, by hash
+    ├── Network/                  -- online sessions
+    └── Replays/                  -- recordings in progress</code></pre>
+          <p class="guide-note">When WA's folder can't be written to, such as an install under Program Files, the <code>WormBench</code> folder is <code>%LOCALAPPDATA%\WormBench</code> instead; <code>wkLua.log</code> says which.</p>
+          <div class="wf-lib-note"><strong>Don't edit <code>Mods/wf-lib/</code>.</strong> WormBench installs and updates these shared libraries from the catalogue, so an update replaces your changes. To change one, copy the code into your own mod.</div>
         </div>
 
-        <div class="section-header">
-          <h2>API Reference Directory</h2>
-          <p class="section-desc">Pick any section below or from the left sidebar to read one page at a time.</p>
-        </div>
-
-        <div class="dir-quick-links">
-          <a class="wiki-btn" href="#toml-bundle">mod.toml &raquo;</a>
-          <a class="wiki-btn" href="#profile-file">Profiles &raquo;</a>
-          <a class="wiki-btn" href="#lua-component">Lua Setup &raquo;</a>
-          <a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a>
-          <a class="wiki-btn" href="#contexts">Execution Contexts &raquo;</a>
-          <a class="wiki-btn" href="#weapon-records">Weapon Records &raquo;</a>
-          <a class="wiki-btn" href="#classes">Classes &amp; Handles (14) &raquo;</a>
-          <a class="wiki-btn" href="#tables">Spec Tables (16) &raquo;</a>
-          <a class="wiki-btn" href="#enums">Enumerations (5) &raquo;</a>
-        </div>
-
-        <table class="param-table">
-          <thead><tr><th>Lua API Category</th><th>Functions</th><th>Description</th></tr></thead>
-          <tbody><tr><td><a href="#sec-hooks"><strong>Event Hooks (wa.on)</strong></a></td><td>17</td><td>Register callbacks for match ticks, hits, turns, missiles, HUD, and rendering.</td></tr><tr><td><a href="#sec-world"><strong>World &amp; Magnetism</strong></a></td><td>30</td><td>World dimensions, gravity, wind, retreat timer, physics queries, and magnetic fields.</td></tr><tr><td><a href="#sec-land"><strong>Land</strong></a></td><td>4</td><td>Terrain raycasts, solid checks, and cutting/stamping craters.</td></tr><tr><td><a href="#sec-weapons"><strong>Weapons, Missiles &amp; Fire</strong></a></td><td>15</td><td>Weapon overrides, custom weapons, missile launching, and fire entities.</td></tr><tr><td><a href="#sec-actors"><strong>Actors, Worms &amp; Cursor</strong></a></td><td>6</td><td>Spawning/querying LuaActors, worm queries/spawning, and synchronized land cursor.</td></tr><tr><td><a href="#sec-objects"><strong>Match Objects</strong></a></td><td>14</td><td>Crates, mines, oil drums, graves, and world target arrows.</td></tr><tr><td><a href="#sec-draw"><strong>Drawing, Fog &amp; Camera</strong></a></td><td>21</td><td>World-space Direct3D 9 primitives, fog-of-war lights, ripples, and camera follow.</td></tr><tr><td><a href="#sec-hud"><strong>HUD &amp; Panels</strong></a></td><td>19</td><td>HUD text, banners, weapon tray, screen drawing, WA windows, and debug panels.</td></tr><tr><td><a href="#sec-audio"><strong>Audio &amp; Assets</strong></a></td><td>5</td><td>Spatial WAV playback, stock voices, music pitch/tempo, sprites, and asset existence.</td></tr><tr><td><a href="#sec-core"><strong>Inventory, Teams &amp; Core</strong></a></td><td>11</td><td>Virtual inventories, team queries, deterministic RNG, math, logging, and module loading.</td></tr></tbody>
-        </table>
-      <nav class="view-pager" aria-label="Section pagination"><span></span><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#toml-bundle">Bundle &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><span></span><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#toml-bundle">Bundle &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="modding-guide" data-view-id="modding-guide" data-view-title="Standard Modding Guide">
         <div class="section-header">
           <h2>Standard Modding Guide</h2>
@@ -919,23 +918,7 @@
 
         <div class="guide-grid">
           <div class="guide-box">
-            <h3>1. Bundle Folder Layout</h3>
-            <pre><code>WormBench/Mods/my_pack/
-├── mod.toml              -- manifest (format_version = 2, api_version = 5)
-├── weapons/
-│   └── moon_grenade.lua  -- component entry script
-├── sprites/
-│   └── moon_grenade.png  -- optional sprites (also for panel_icon)
-├── sounds/               -- optional WAV files
-└── profiles/             -- optional bundled profiles (*.toml)</code></pre>
-            <p class="guide-note">
-              Nothing in a mod runs until a profile selects its components. Shared Lua modules in the same folder
-              are loaded via <code>require("lib/shared")</code> (forward slashes, no <code>.lua</code> extension).
-            </p>
-          </div>
-
-          <div class="guide-box">
-            <h3>2. Weapon IDs &amp; Lockstep Rules</h3>
+            <h3>Weapon IDs &amp; Lockstep Rules</h3>
             <ul>
               <li><strong>Never hardcode weapon slot numbers:</strong> Lua names weapons by component ID (<code>guide.moon_grenade</code>, <code>px.javelin</code>) or <code>stock.&lt;name&gt;</code> (e.g. <code>stock.bazooka</code>).</li>
               <li><strong>Deterministic simulation &amp; math:</strong> <code>math.random</code> and <code>math.randomseed</code> are stripped — always use <code>wa.random()</code> for RNG, and never branch simulation on wall clocks or local camera/zoom state. Standard Lua trig/float math (<code>math.sin</code>, <code>math.cos</code>, <code>math.atan</code>, etc.) is safe inside <code>wa.on.draw</code> / <code>wa.on.hud</code> and is also backed by pinned deterministic <code>libm</code> in simulation.</li>
@@ -945,57 +928,7 @@
           </div>
         </div>
 
-        <div class="guide-grid">
-          <div class="guide-box">
-            <h3>3. Minimal <code>mod.toml</code></h3>
-            <div class="code-box">
-              <div class="code-bar">
-                <span>TOML</span>
-                <div class="code-actions"><span class="code-src">mods/examples/starting_guide/mod.toml</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
-              </div>
-              <pre><code><span class="hl-builtin">id</span> = <span class="hl-str">"example.starting_guide"</span>
-<span class="hl-builtin">name</span> = <span class="hl-str">"Starting guide"</span>
-<span class="hl-builtin">version</span> = <span class="hl-str">"0.1.0"</span>
-<span class="hl-builtin">author</span> = <span class="hl-str">"WormBench"</span>
-<span class="hl-builtin">api_version</span> = <span class="hl-num">5</span>
-<span class="hl-builtin">format_version</span> = <span class="hl-num">2</span>
-
-<span class="hl-kw">[[components]]</span>
-<span class="hl-builtin">id</span> = <span class="hl-str">"guide.moon_grenade"</span>
-<span class="hl-builtin">type</span> = <span class="hl-str">"weapon"</span> <span class="hl-com"># or "feature" for an add-on
-</span><span class="hl-builtin">name</span> = <span class="hl-str">"Moon Grenade"</span>
-<span class="hl-builtin">description</span> = <span class="hl-str">"Low-gravity Grenade that digs three craters below its blast."</span>
-<span class="hl-builtin">entry</span> = <span class="hl-str">"weapons/moon_grenade.lua"</span>
-<span class="hl-builtin">icon</span> = <span class="hl-str">"sprites/moon_grenade.png"</span>
-<span class="hl-builtin">default_position</span> = { row = <span class="hl-str">"F2"</span>, column = <span class="hl-num">6</span> }</code></pre>
-            </div>
-          </div>
-
-          <div class="guide-box">
-            <h3>4. Minimal Weapon Component (Lua)</h3>
-            <div class="code-box">
-              <div class="code-bar">
-                <span>Lua</span>
-                <div class="code-actions"><span class="code-src">mods/examples/starting_guide/weapons/moon_grenade.lua</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
-              </div>
-              <pre><code><span class="hl-kw">return</span> {
-  defaults = { ammo = { round_start = <span class="hl-num">3</span> } },
-  install = <span class="hl-kw">function</span>(<span class="hl-builtin">ctx</span>)
-    <span class="hl-builtin">wa</span>.weapons.<span class="hl-fn">replace</span>{
-      copy_from = <span class="hl-str">"stock.grenade"</span>,
-      panel_icon = <span class="hl-str">"sprites/moon_grenade.png"</span>,
-      missile = { gravity_pct = <span class="hl-num">35</span>, explosion = { power = <span class="hl-num">20</span> } },
-      on_explode = <span class="hl-kw">function</span>(ev)
-        <span class="hl-builtin">wa</span>.land.<span class="hl-fn">cut</span>{ x = ev.x, y = ev.y + <span class="hl-num">40</span>, shape = <span class="hl-str">"circle"</span>, radius = <span class="hl-num">16</span> }
-      <span class="hl-kw">end</span>,
-    }
-  <span class="hl-kw">end</span>,
-}</code></pre>
-            </div>
-          </div>
-        </div>
-
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#enums">&laquo; Enumerations</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#contexts">Execution Contexts &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#enums">&laquo; Enumerations</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#contexts">Execution Contexts &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="contexts" data-view-id="contexts" data-view-title="Execution Contexts">
         <div class="section-header">
           <h2>Where Can Code Run? (Execution Contexts)</h2>
@@ -1042,7 +975,7 @@
             <div class="ctx-guide-meta"><strong>Watch out:</strong> None — safe in every execution phase.</div>
           </div>
         </div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#modding-guide">&laquo; Standard Modding Guide</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#weapon-records">Weapon Records &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#modding-guide">&laquo; Standard Modding Guide</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#weapon-records">Weapon Records &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="toml-bundle" data-view-id="toml-bundle" data-view-title="Bundle">
         <div class="section-header">
           <h2>Bundle <span class="count-pill">7</span></h2>
@@ -1113,7 +1046,7 @@
     <div class="ctx-row"><span class="ctx-badge ctx-any" title="A mod.toml without it is refused.">Required</span></div>
     <p class="desc">The <code>mod.toml</code> format. WormBench 1.0 reads format 2 only.</p>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#overview">&laquo; Overview</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#toml-components">Components &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#overview">&laquo; Overview</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#toml-components">Components &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="toml-components" data-view-id="toml-components" data-view-title="Components">
         <div class="section-header">
           <h2>Components <span class="count-pill">10</span></h2>
@@ -1209,7 +1142,7 @@
     </div>
     <p class="desc">Weapon ids the component's code fires with <a href="#fn-wa-weapons-launch">wa.weapons.launch</a>. A listed weapon the profile doesn't place still installs, off the panel: no team holds it and no crate brings it.</p>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-bundle">&laquo; Bundle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#toml-options">Options &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-bundle">&laquo; Bundle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#toml-options">Options &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="toml-options" data-view-id="toml-options" data-view-title="Options">
         <div class="section-header">
           <h2>Options <span class="count-pill">10</span></h2>
@@ -1314,7 +1247,7 @@
     </div>
     <p class="desc">On a choice option that replaced a bool: the two choices a saved <code>false</code> and <code>true</code> read as, so profiles saved with the bool still load.</p>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-components">&laquo; Components</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#toml-relations">Requirements &amp; Sharing &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-components">&laquo; Components</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#toml-relations">Requirements &amp; Sharing &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="toml-relations" data-view-id="toml-relations" data-view-title="Requirements &amp; Sharing">
         <div class="section-header">
           <h2>Requirements &amp; Sharing <span class="count-pill">7</span></h2>
@@ -1395,7 +1328,7 @@
     <div class="ctx-row"><span class="ctx-badge ctx-any" title="At the top of mod.toml, not in a component.">Mod</span></div>
     <p class="desc">Mod ids this mod takes over: installing it from the catalogue removes them.</p>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-options">&laquo; Options</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#toml-sprites">Sprites &amp; Fog &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-options">&laquo; Options</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#toml-sprites">Sprites &amp; Fog &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="toml-sprites" data-view-id="toml-sprites" data-view-title="Sprites &amp; Fog">
         <div class="section-header">
           <h2>Sprites &amp; Fog <span class="count-pill">2</span></h2>
@@ -1439,7 +1372,7 @@
 <span class="hl-builtin">enable</span> = <span class="hl-lit">true</span></code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-relations">&laquo; Requirements &amp; Sharing</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#profile-file">Profile File &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-relations">&laquo; Requirements &amp; Sharing</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#profile-file">Profile File &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="profile-file" data-view-id="profile-file" data-view-title="Profile File">
         <div class="section-header">
           <h2>Profile File <span class="count-pill">9</span></h2>
@@ -1531,7 +1464,7 @@
     </div>
     <p class="desc">Settings for one weapon over its defaults. See <a href="#profile-weapon-settings">Weapon Settings</a>.</p>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-sprites">&laquo; Sprites &amp; Fog</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#profile-weapon-settings">Weapon Settings &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-sprites">&laquo; Sprites &amp; Fog</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#profile-weapon-settings">Weapon Settings &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="profile-weapon-settings" data-view-id="profile-weapon-settings" data-view-title="Weapon Settings">
         <div class="section-header">
           <h2>Weapon Settings <span class="count-pill">5</span></h2>
@@ -1598,7 +1531,7 @@
 <span class="hl-builtin">missile</span> = { gravity_pct = <span class="hl-num">150</span>, explosion = { power = <span class="hl-num">60</span> } }</code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#profile-file">&laquo; Profile File</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#lua-component">Component File &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#profile-file">&laquo; Profile File</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#lua-component">Component File &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="lua-component" data-view-id="lua-component" data-view-title="Component File">
         <div class="section-header">
           <h2>Component File <span class="count-pill">4</span></h2>
@@ -1650,7 +1583,7 @@
     </div>
     <p class="desc">Runs once per match, with <code>wa</code> bound to the component: it registers hooks, claims and the like. Features with <code>before_weapons</code> install first, then the weapons in panel order, then the other features.</p>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#profile-weapon-settings">&laquo; Weapon Settings</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#lua-ctx">Install Context &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#profile-weapon-settings">&laquo; Weapon Settings</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#lua-ctx">Install Context &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="lua-ctx" data-view-id="lua-ctx" data-view-title="Install Context">
         <div class="section-header">
           <h2>Install Context <span class="count-pill">8</span></h2>
@@ -1727,7 +1660,7 @@
     </div>
     <p class="desc"><code>true</code> when the profile selects that component.</p>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#lua-component">&laquo; Component File</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-hooks">Event Hooks (wa.on) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#lua-component">&laquo; Component File</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-hooks">Event Hooks (wa.on) &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-hooks" data-view-id="sec-hooks" data-view-title="Event Hooks (wa.on)">
         <div class="section-header">
           <h2>Event Hooks (wa.on) <span class="count-pill">17</span></h2>
@@ -2296,7 +2229,7 @@
 <span class="hl-kw">end</span>)</code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#lua-ctx">&laquo; Install Context</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-world">World &amp; Magnetism &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#lua-ctx">&laquo; Install Context</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-world">World &amp; Magnetism &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-world" data-view-id="sec-world" data-view-title="World &amp;amp; Magnetism">
         <div class="section-header">
           <h2>World &amp; Magnetism <span class="count-pill">30</span></h2>
@@ -2926,7 +2859,7 @@
   </div>
   </article>
 </div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-hooks">&laquo; Event Hooks (wa.on)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-land">Land &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-hooks">&laquo; Event Hooks (wa.on)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-land">Land &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-land" data-view-id="sec-land" data-view-title="Land">
         <div class="section-header">
           <h2>Land <span class="count-pill">4</span></h2>
@@ -3042,7 +2975,7 @@
   </div>
   </article>
 </div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-world">&laquo; World &amp; Magnetism</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-weapons">Weapons, Missiles &amp; Fire &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-world">&laquo; World &amp; Magnetism</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-weapons">Weapons, Missiles &amp; Fire &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-weapons" data-view-id="sec-weapons" data-view-title="Weapons, Missiles &amp;amp; Fire">
         <div class="section-header">
           <h2>Weapons, Missiles &amp; Fire <span class="count-pill">15</span></h2>
@@ -3417,7 +3350,7 @@
     <pre><code><span class="hl-builtin">wa</span>.fire.<span class="hl-fn">spawn</span>({ owner = worm, x = target.x, y = target.y, damage = <span class="hl-num">20</span> })</code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-land">&laquo; Land</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-actors">Actors, Worms &amp; Cursor &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-land">&laquo; Land</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-actors">Actors, Worms &amp; Cursor &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-actors" data-view-id="sec-actors" data-view-title="Actors, Worms &amp;amp; Cursor">
         <div class="section-header">
           <h2>Actors, Worms &amp; Cursor <span class="count-pill">6</span></h2>
@@ -3577,7 +3510,7 @@
   </div>
   <div class="meta-line see-also"><span class="meta-label">See also:</span> <a href="#class-wormentity">Class: WormEntity</a></div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-weapons">&laquo; Weapons, Missiles &amp; Fire</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-objects">Match Objects &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-weapons">&laquo; Weapons, Missiles &amp; Fire</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-objects">Match Objects &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-objects" data-view-id="sec-objects" data-view-title="Match Objects">
         <div class="section-header">
           <h2>Match Objects <span class="count-pill">14</span></h2>
@@ -3909,7 +3842,7 @@
   </div>
   <div class="meta-line see-also"><span class="meta-label">See also:</span> <a href="#class-worldhandle">Class: WorldHandle</a></div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-actors">&laquo; Actors, Worms &amp; Cursor</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-draw">Drawing, Fog &amp; Camera &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-actors">&laquo; Actors, Worms &amp; Cursor</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-draw">Drawing, Fog &amp; Camera &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-draw" data-view-id="sec-draw" data-view-title="Drawing, Fog &amp;amp; Camera">
         <div class="section-header">
           <h2>Drawing, Fog &amp; Camera <span class="count-pill">21</span></h2>
@@ -4398,7 +4331,7 @@ t:<span class="hl-fn">finish</span>()</code></pre>
   </div>
   <div class="meta-line see-also"><span class="meta-label">See also:</span> <a href="#class-ripplehandle">Class: RippleHandle</a></div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-objects">&laquo; Match Objects</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-hud">HUD &amp; Panels &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-objects">&laquo; Match Objects</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-hud">HUD &amp; Panels &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-hud" data-view-id="sec-hud" data-view-title="HUD &amp;amp; Panels">
         <div class="section-header">
           <h2>HUD &amp; Panels <span class="count-pill">19</span></h2>
@@ -4808,7 +4741,7 @@ t:<span class="hl-fn">finish</span>()</code></pre>
 <span class="hl-kw">for</span> _, cell <span class="hl-kw">in</span> <span class="hl-builtin">ipairs</span>(panel <span class="hl-kw">and</span> panel.cells <span class="hl-kw">or</span> {}) <span class="hl-kw">do</span> ... <span class="hl-kw">end</span></code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-draw">&laquo; Drawing, Fog &amp; Camera</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-audio">Audio &amp; Assets &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-draw">&laquo; Drawing, Fog &amp; Camera</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-audio">Audio &amp; Assets &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-audio" data-view-id="sec-audio" data-view-title="Audio &amp;amp; Assets">
         <div class="section-header">
           <h2>Audio &amp; Assets <span class="count-pill">5</span></h2>
@@ -4940,7 +4873,7 @@ t:<span class="hl-fn">finish</span>()</code></pre>
     <pre><code>a:<span class="hl-fn">look</span>(<span class="hl-builtin">wa</span>.sprites.<span class="hl-fn">key</span>(<span class="hl-str">"sprites/saw.png"</span>))</code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-hud">&laquo; HUD &amp; Panels</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-core">Inventory, Teams &amp; Core &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-hud">&laquo; HUD &amp; Panels</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#sec-core">Inventory, Teams &amp; Core &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-core" data-view-id="sec-core" data-view-title="Inventory, Teams &amp;amp; Core">
         <div class="section-header">
           <h2>Inventory, Teams &amp; Core <span class="count-pill">11</span></h2>
@@ -5210,7 +5143,7 @@ t:<span class="hl-fn">finish</span>()</code></pre>
   </div>
   <div class="meta-line see-also"><span class="meta-label">See also:</span> <a href="#table-wa-perf-enable">Spec: Profiler options</a></div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-audio">&laquo; Audio &amp; Assets</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#classes">Classes &amp; Handles &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-audio">&laquo; Audio &amp; Assets</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#classes">Classes &amp; Handles &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="classes" data-view-id="classes" data-view-title="Classes &amp; Handles">
         <div class="section-header">
           <h2>Classes &amp; Handles <span class="count-pill">14 classes</span></h2>
@@ -5220,7 +5153,7 @@ t:<span class="hl-fn">finish</span>()</code></pre>
           <thead><tr><th>Class / Handle</th><th>Members</th><th>Context</th><th>Description</th></tr></thead>
           <tbody><tr><td><a href="#class-luaactor"><code>LuaActor</code></a></td><td>30 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-simulation" title="Deterministic match logic: wa.on.frame, wa.on.hurt, wa.on.missile_frame, actor on() handlers, etc.">Simulation</span></div></td><td>Custom entity with optional physics, animation, collision, and event callbacks (ActorHandle).</td></tr><tr><td><a href="#class-wormentity"><code>WormEntity</code></a></td><td>69 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-simulation" title="Deterministic match logic: wa.on.frame, wa.on.hurt, wa.on.missile_frame, actor on() handlers, etc.">Simulation</span></div></td><td>Player worm handle (WormHandle) with engine properties and methods.</td></tr><tr><td><a href="#class-worldhandle"><code>WorldHandle</code></a></td><td>25 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-simulation" title="Deterministic match logic: wa.on.frame, wa.on.hurt, wa.on.missile_frame, actor on() handlers, etc.">Simulation</span></div></td><td>World object handle for crates, mines, missiles, oil drums, arrows, and gravestones.</td></tr><tr><td><a href="#class-lighthandle"><code>LightHandle</code></a></td><td>3 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>Standalone fog-of-war light created by <code>wa.fog.light</code>.</td></tr><tr><td><a href="#class-magneticfield"><code>MagneticField</code></a></td><td>10 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-simulation" title="Deterministic match logic: wa.on.frame, wa.on.hurt, wa.on.missile_frame, actor on() handlers, etc.">Simulation</span></div></td><td>Match-wide magnetic field created by <code>wa.magnetism.field</code>.</td></tr><tr><td><a href="#class-windowhandle"><code>WindowHandle</code></a></td><td>3 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>HUD text window created by <code>wa.hud.window</code>; stays open until closed or match end.</td></tr><tr><td><a href="#class-inventorystore"><code>InventoryStore</code></a></td><td>11 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-simulation" title="Deterministic match logic: wa.on.frame, wa.on.hurt, wa.on.missile_frame, actor on() handlers, etc.">Simulation</span></div></td><td>Mod-scoped virtual inventory store created by <code>wa.inventory.create</code>.</td></tr><tr><td><a href="#class-missileentity"><code>MissileEntity</code></a></td><td>17 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-simulation" title="Deterministic match logic: wa.on.frame, wa.on.hurt, wa.on.missile_frame, actor on() handlers, etc.">Simulation</span></div></td><td>Projectile table passed to <code>wa.on.missile_frame</code> callbacks.</td></tr><tr><td><a href="#class-hudtrayentry"><code>HudTrayEntry</code></a></td><td>3 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>HUD weapon-tray entry returned by <code>wa.hud.tray.add</code>.</td></tr><tr><td><a href="#class-hudutilityentry"><code>HudUtilityEntry</code></a></td><td>2 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>Utility-tray entry returned by <code>wa.hud.utilities.add</code>.</td></tr><tr><td><a href="#class-trailhandle"><code>TrailHandle</code></a></td><td>4 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>Persistent ribbon returned by <code>wa.draw.trail</code>.</td></tr><tr><td><a href="#class-brushhandle"><code>BrushHandle</code></a></td><td>3 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-draw" title="Per-frame world-space rendering inside wa.on.draw. Read-only with respect to gameplay state.">Draw</span><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>Pre-configured sprite brush returned by <code>wa.draw.brush</code>.</td></tr><tr><td><a href="#class-ripplehandle"><code>RippleHandle</code></a></td><td>1 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>Screen ripple returned by <code>wa.view.ripple</code>.</td></tr><tr><td><a href="#class-ambienthandle"><code>AmbientHandle</code></a></td><td>2 members</td><td><div class="ctx-row"><span class="ctx-badge ctx-presentation" title="Client-local visual, camera, audio, or HUD state that never affects the lockstep simulation.">Presentation</span></div></td><td>Global ambient sound returned by <code>wa.sound.ambient</code>.</td></tr></tbody>
         </table>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-core">&laquo; Inventory, Teams &amp; Core</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-luaactor">LuaActor &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#sec-core">&laquo; Inventory, Teams &amp; Core</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-luaactor">LuaActor &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-luaactor" data-view-title="LuaActor" id="class-luaactor">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -6157,7 +6090,7 @@ a.light = { mode = <span class="hl-str">"dark"</span>, circle = <span class="hl-
   </div>
       <div class="meta-line see-also"><span class="meta-label">See also:</span> <a href="#table-a-light">Spec: Fog light</a></div>
   </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#classes">&laquo; Classes &amp; Handles</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-wormentity">WormEntity &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#classes">&laquo; Classes &amp; Handles</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-wormentity">WormEntity &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-wormentity" data-view-title="WormEntity" id="class-wormentity">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -7860,7 +7793,7 @@ a.light = { mode = <span class="hl-str">"dark"</span>, circle = <span class="hl-
 <span class="hl-kw">end</span></code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-luaactor">&laquo; LuaActor</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-worldhandle">WorldHandle &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-luaactor">&laquo; LuaActor</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-worldhandle">WorldHandle &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-worldhandle" data-view-title="WorldHandle" id="class-worldhandle">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -8563,7 +8496,7 @@ a.light = { mode = <span class="hl-str">"dark"</span>, circle = <span class="hl-
 <span class="hl-kw">end</span></code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-wormentity">&laquo; WormEntity</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-lighthandle">LightHandle &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-wormentity">&laquo; WormEntity</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-lighthandle">LightHandle &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-lighthandle" data-view-title="LightHandle" id="class-lighthandle">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -8655,7 +8588,7 @@ light:<span class="hl-fn">remove</span>()</code></pre>
     <pre><code>light:<span class="hl-fn">remove</span>()</code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-worldhandle">&laquo; WorldHandle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-magneticfield">MagneticField &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-worldhandle">&laquo; WorldHandle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-magneticfield">MagneticField &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-magneticfield" data-view-title="MagneticField" id="class-magneticfield">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -8863,7 +8796,7 @@ light:<span class="hl-fn">remove</span>()</code></pre>
 <span class="hl-kw">end</span>)</code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-lighthandle">&laquo; LightHandle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-windowhandle">WindowHandle &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-lighthandle">&laquo; LightHandle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-windowhandle">WindowHandle &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-windowhandle" data-view-title="WindowHandle" id="class-windowhandle">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -8944,7 +8877,7 @@ window:<span class="hl-fn">close</span>()</code></pre>
     <pre><code><span class="hl-kw">if</span> window:<span class="hl-fn">is_open</span>() <span class="hl-kw">then</span> ... <span class="hl-kw">end</span></code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-magneticfield">&laquo; MagneticField</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-inventorystore">InventoryStore &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-magneticfield">&laquo; MagneticField</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-inventorystore">InventoryStore &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-inventorystore" data-view-title="InventoryStore" id="class-inventorystore">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -9385,7 +9318,7 @@ window:<span class="hl-fn">close</span>()</code></pre>
 <span class="hl-kw">end</span></code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-windowhandle">&laquo; WindowHandle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-missileentity">MissileEntity &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-windowhandle">&laquo; WindowHandle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-missileentity">MissileEntity &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-missileentity" data-view-title="MissileEntity" id="class-missileentity">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -9630,7 +9563,7 @@ window:<span class="hl-fn">close</span>()</code></pre>
         <div class="return-row"><span class="meta-label">Returns:</span> <code class="type-pill">int</code></div>
         
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-inventorystore">&laquo; InventoryStore</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-hudtrayentry">HudTrayEntry &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-inventorystore">&laquo; InventoryStore</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-hudtrayentry">HudTrayEntry &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-hudtrayentry" data-view-title="HudTrayEntry" id="class-hudtrayentry">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -9719,7 +9652,7 @@ entry:<span class="hl-fn">remove</span>()</code></pre>
 <span class="hl-kw">end</span></code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-missileentity">&laquo; MissileEntity</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-hudutilityentry">HudUtilityEntry &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-missileentity">&laquo; MissileEntity</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-hudutilityentry">HudUtilityEntry &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-hudutilityentry" data-view-title="HudUtilityEntry" id="class-hudutilityentry">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -9779,7 +9712,7 @@ entry:<span class="hl-fn">remove</span>()</code></pre>
 <span class="hl-kw">end</span></code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-hudtrayentry">&laquo; HudTrayEntry</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-trailhandle">TrailHandle &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-hudtrayentry">&laquo; HudTrayEntry</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-trailhandle">TrailHandle &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-trailhandle" data-view-title="TrailHandle" id="class-trailhandle">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -9883,7 +9816,7 @@ t:<span class="hl-fn">finish</span>()</code></pre>
         <div class="return-row"><span class="meta-label">Returns:</span> <code class="type-pill">table</code></div>
         
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-hudutilityentry">&laquo; HudUtilityEntry</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-brushhandle">BrushHandle &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-hudutilityentry">&laquo; HudUtilityEntry</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-brushhandle">BrushHandle &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-brushhandle" data-view-title="BrushHandle" id="class-brushhandle">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -10030,7 +9963,7 @@ t:<span class="hl-fn">finish</span>()</code></pre>
   </div>
       </article>
 </div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-trailhandle">&laquo; TrailHandle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-ripplehandle">RippleHandle &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-trailhandle">&laquo; TrailHandle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-ripplehandle">RippleHandle &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-ripplehandle" data-view-title="RippleHandle" id="class-ripplehandle">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -10067,7 +10000,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 <span class="hl-kw">end</span></code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-brushhandle">&laquo; BrushHandle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#class-ambienthandle">AmbientHandle &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-brushhandle">&laquo; BrushHandle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#class-ambienthandle">AmbientHandle &raquo;</a></nav></section>
 <section class="doc-section class-section doc-view" data-view-id="class-ambienthandle" data-view-title="AmbientHandle" id="class-ambienthandle">
     <div class="view-breadcrumb"><a href="#classes">&larr; All Classes &amp; Handles</a></div>
 <div class="section-header">
@@ -10134,7 +10067,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <pre><code>rain:<span class="hl-fn">stop</span>({ fade_ms = <span class="hl-num">1500</span> })</code></pre>
   </div>
       </article></div>
-  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-ripplehandle">&laquo; RippleHandle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#tables">Spec Tables &raquo;</a></nav></section>
+  <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-ripplehandle">&laquo; RippleHandle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#tables">Spec Tables &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="tables" data-view-id="tables" data-view-title="Spec Tables">
         <div class="section-header">
           <h2>Spec Tables <span class="count-pill">17 tables</span></h2>
@@ -10144,7 +10077,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
           <thead><tr><th>Spec Table</th><th>Size</th><th>Description</th></tr></thead>
           <tbody><tr><td><a href="#table-wa-weapons-launch"><strong>Weapon launch</strong></a> <code>(wa.weapons.launch)</code></td><td>174 keys (28 subtables)</td><td>Launches a native WA missile from a weapon record with native lockstep, wind, trail, and collision.</td></tr><tr><td><a href="#table-wa-weapons-replace"><strong>Weapon spec (replace)</strong></a> <code>(wa.weapons.replace)</code></td><td>565 keys (93 subtables)</td><td>Table passed to <code>wa.weapons.replace</code>. Claim keys sit at the top level; record groups hold the weapon data.</td></tr><tr><td><a href="#table-wa-weapons-data"><strong>Weapon record (as read back)</strong></a> <code>(wa.weapons.data)</code></td><td>318 keys (58 subtables)</td><td>Table returned by <code>wa.weapons.data(id)</code>: named weapon record fields grouped the same way as <code>wa.weapons.replace</code>, plus read-only <code>fires.as</code>.</td></tr><tr><td><a href="#table-ctx-data"><strong>Weapon data</strong></a> <code>(ctx.data)</code></td><td>31 keys (3 subtables)</td><td>What a weapon declares in its defaults and a profile&#39;s <code>weapon_settings</code> overrides, field by field; the weapon&#39;s install reads it as <code>ctx.data</code>.</td></tr><tr><td><a href="#table-wa-actors-spawn"><strong>Actor spawn</strong></a> <code>(wa.actors.spawn)</code></td><td>39 keys (3 subtables)</td><td>Spawns a native LuaActor with only the behaviors specified in this table. Pass <code>owner = parent</code> to spawn a child actor.</td></tr><tr><td><a href="#table-a-light"><strong>Fog light</strong></a> <code>(a.light)</code></td><td>19 keys (1 subtables)</td><td>Light spec for <code>a.light</code> and <code>wa.fog.light</code>. Client-local; never affects simulation.</td></tr><tr><td><a href="#table-wa-draw-brush"><strong>Draw brush</strong></a> <code>(wa.draw.brush)</code></td><td>7 keys (flat)</td><td>Pre-configured sprite brush so <code>brush:box</code>, <code>brush:boxes</code>, and <code>brush:quads</code> don&#39;t allocate per-frame tables.</td></tr><tr><td><a href="#table-wa-fog-set"><strong>Fog settings</strong></a> <code>(wa.fog.set)</code></td><td>7 keys (flat)</td><td>Updates live fog settings starting from current values.</td></tr><tr><td><a href="#table-wa-hud-window"><strong>HUD window</strong></a> <code>(wa.hud.window)</code></td><td>12 keys (flat)</td><td>WA-styled text window sized to its content and open until closed or match end.</td></tr><tr><td><a href="#table-wa-weapons-fire-bullet"><strong>Hitscan round</strong></a> <code>(wa.weapons.fire_bullet)</code></td><td>8 keys (flat)</td><td>Fires a native hitscan bullet using a stock gun template.</td></tr><tr><td><a href="#table-wa-assets-load"><strong>Component assets</strong></a> <code>(wa.assets.load)</code></td><td>8 keys (1 subtables)</td><td>Loads sprites and sounds for a component during <code>install</code>.</td></tr><tr><td><a href="#table-wa-world-trace"><strong>World sweep / overlap</strong></a> <code>(wa.world.trace / collides)</code></td><td>10 keys (flat)</td><td>Collision query table passed to <code>wa.world.trace(spec)</code> (swept circle) and <code>wa.world.collides(spec)</code> (point circle overlap).</td></tr><tr><td><a href="#table-wa-world-blast"><strong>World blast &amp; explosion</strong></a> <code>(wa.world.blast / explode)</code></td><td>10 keys (flat)</td><td>Parameters for radial blast damage + crater cutting (<code>wa.world.blast</code>) and stock WA explosions (<code>wa.world.explode</code>).</td></tr><tr><td><a href="#table-wa-magnetism-field"><strong>Magnetic field</strong></a> <code>(wa.magnetism.field)</code></td><td>10 keys (flat)</td><td>Spec table passed to <code>wa.magnetism.field(spec)</code>. Supply either <code>source</code> (follows an actor) or <code>x</code>/<code>y</code> (fixed point field). Max 256 active fields per match.</td></tr><tr><td><a href="#table-wa-camera-look"><strong>Camera look options</strong></a> <code>(wa.camera.look)</code></td><td>3 keys (flat)</td><td>Optional third argument passed to <code>wa.camera.look(x, y, opts)</code>. Call each simulation frame you want to hold camera focus.</td></tr><tr><td><a href="#table-wa-perf-enable"><strong>Profiler options</strong></a> <code>(wa.perf.enable)</code></td><td>5 keys (flat)</td><td>Optional table passed to <code>wa.perf.enable(opts)</code> to configure diagnostic logging in <code>wkLua.log</code>. Only available in <code>--features diagnostics</code> builds.</td></tr><tr><td><a href="#table-wa-hud-message-top"><strong>Top HUD message options</strong></a> <code>(wa.hud.message_top)</code></td><td>2 keys (flat)</td><td>Optional audience table passed to <code>wa.hud.message_top(text, opts)</code>.</td></tr></tbody>
         </table>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-ambienthandle">&laquo; AmbientHandle</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-weapons-launch">Weapon launch (wa.weapons.launch) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#class-ambienthandle">&laquo; AmbientHandle</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-weapons-launch">Weapon launch (wa.weapons.launch) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-weapons-launch" data-view-id="table-wa-weapons-launch" data-view-title="Weapon launch (wa.weapons.launch)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -10392,7 +10325,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 </div>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#tables">&laquo; Spec Tables</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-weapons-replace">Weapon spec (replace) (wa.weapons.replace) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#tables">&laquo; Spec Tables</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-weapons-replace">Weapon spec (replace) (wa.weapons.replace) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-weapons-replace" data-view-id="table-wa-weapons-replace" data-view-title="Weapon spec (replace) (wa.weapons.replace)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11159,7 +11092,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 </div>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-launch">&laquo; Weapon launch (wa.weapons.launch)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-weapons-data">Weapon record (as read back) (wa.weapons.data) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-launch">&laquo; Weapon launch (wa.weapons.launch)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-weapons-data">Weapon record (as read back) (wa.weapons.data) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-weapons-data" data-view-id="table-wa-weapons-data" data-view-title="Weapon record (as read back) (wa.weapons.data)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11646,7 +11579,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 </div>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-replace">&laquo; Weapon spec (replace) (wa.weapons.replace)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-ctx-data">Weapon data (ctx.data) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-replace">&laquo; Weapon spec (replace) (wa.weapons.replace)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-ctx-data">Weapon data (ctx.data) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-ctx-data" data-view-id="table-ctx-data" data-view-title="Weapon data (ctx.data)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11692,7 +11625,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 </div>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-data">&laquo; Weapon record (as read back) (wa.weapons.data)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-actors-spawn">Actor spawn (wa.actors.spawn) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-data">&laquo; Weapon record (as read back) (wa.weapons.data)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-actors-spawn">Actor spawn (wa.actors.spawn) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-actors-spawn" data-view-id="table-wa-actors-spawn" data-view-title="Actor spawn (wa.actors.spawn)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11740,7 +11673,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 </div>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-ctx-data">&laquo; Weapon data (ctx.data)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-a-light">Fog light (a.light) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-ctx-data">&laquo; Weapon data (ctx.data)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-a-light">Fog light (a.light) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-a-light" data-view-id="table-a-light" data-view-title="Fog light (a.light)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11772,7 +11705,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 </div>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-actors-spawn">&laquo; Actor spawn (wa.actors.spawn)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-draw-brush">Draw brush (wa.draw.brush) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-actors-spawn">&laquo; Actor spawn (wa.actors.spawn)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-draw-brush">Draw brush (wa.draw.brush) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-draw-brush" data-view-id="table-wa-draw-brush" data-view-title="Draw brush (wa.draw.brush)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11793,7 +11726,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="sprite" data-row-search="sprite sprite sheet to draw (mod paths resolve against the creating mod)."><td><code title="sprite">sprite</code> <span class="tag-req">required</span></td><td><code class="type-pill">sprite</code></td><td>Sprite sheet to draw (mod paths resolve against the creating mod).</td></tr><tr data-key="frame" data-row-search="frame default frame for every draw. default 0."><td><code title="frame">frame</code></td><td><code class="type-pill">int</code></td><td>Default frame for every draw. Default 0.</td></tr><tr data-key="blend" data-row-search="blend alpha (default) or additive. values:  alpha ,  add  "><td><code title="blend">blend</code></td><td><code class="type-pill">blend mode</code></td><td>Alpha (default) or additive.<div class="field-vals">Values: <code>alpha</code>, <code>add</code></div></td></tr><tr data-key="depth" data-row-search="depth draw depth (like  wa.draw.quad ). defaults to the gpu objects band."><td><code title="depth">depth</code></td><td><code class="type-pill">int</code></td><td>Draw depth (like <code>wa.draw.quad</code>). Defaults to the GPU objects band.</td></tr><tr data-key="color" data-row-search="color tint for all four corners. default 0xffffffff."><td><code title="color">color</code></td><td><code class="type-pill">0xAARRGGBB</code></td><td>Tint for all four corners. Default 0xFFFFFFFF.</td></tr><tr data-key="colors" data-row-search="colors per-corner tint; overrides  color ."><td><code title="colors">colors</code></td><td><code class="type-pill">{ c1, c2, c3, c4 }</code></td><td>Per-corner tint; overrides <code>color</code>.</td></tr><tr data-key="uv" data-row-search="uv frame sub-rectangle (0..1 each). defaults to the full frame."><td><code title="uv">uv</code></td><td><code class="type-pill">{ u0, v0, u1, v1 }</code></td><td>Frame sub-rectangle (0..1 each). Defaults to the full frame.</td></tr></tbody></table>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-a-light">&laquo; Fog light (a.light)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-fog-set">Fog settings (wa.fog.set) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-a-light">&laquo; Fog light (a.light)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-fog-set">Fog settings (wa.fog.set) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-fog-set" data-view-id="table-wa-fog-set" data-view-title="Fog settings (wa.fog.set)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11814,7 +11747,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="circle_radius" data-row-search="circle_radius radius of the lit circle."><td><code title="circle_radius">circle_radius</code></td><td><code class="type-pill">px</code></td><td>Radius of the lit circle.</td></tr><tr data-key="cone_width" data-row-search="cone_width width of a directional cone."><td><code title="cone_width">cone_width</code></td><td><code class="type-pill">degrees</code></td><td>Width of a directional cone.</td></tr><tr data-key="cone_length" data-row-search="cone_length length of a directional cone."><td><code title="cone_length">cone_length</code></td><td><code class="type-pill">px</code></td><td>Length of a directional cone.</td></tr><tr data-key="shadow_cast" data-row-search="shadow_cast lights cast shadows."><td><code title="shadow_cast">shadow_cast</code></td><td><code class="type-pill">bool</code></td><td>Lights cast shadows.</td></tr><tr data-key="discover" data-row-search="discover lights record terrain memory."><td><code title="discover">discover</code></td><td><code class="type-pill">bool</code></td><td>Lights record terrain memory.</td></tr><tr data-key="view_ownership" data-row-search="view_ownership whether each side sees only its own lights or everyone&amp;#39;s."><td><code title="view_ownership">view_ownership</code></td><td><code class="type-pill">fog ownership mode</code></td><td>Whether each side sees only its own lights or everyone&#39;s.</td></tr><tr data-key="fog_floor" data-row-search="fog_floor minimum brightness everywhere. 100 fully lights the map and disables terrain memory."><td><code title="fog_floor">fog_floor</code></td><td><code class="type-pill">percent</code></td><td>Minimum brightness everywhere. 100 fully lights the map and disables terrain memory.</td></tr></tbody></table>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-draw-brush">&laquo; Draw brush (wa.draw.brush)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-hud-window">HUD window (wa.hud.window) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-draw-brush">&laquo; Draw brush (wa.draw.brush)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-hud-window">HUD window (wa.hud.window) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-hud-window" data-view-id="table-wa-hud-window" data-view-title="HUD window (wa.hud.window)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11835,7 +11768,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="text" data-row-search="text window text ( \n  for line breaks). use  text  or  lines ."><td><code title="text">text</code></td><td><code class="type-pill">string</code></td><td>Window text (<code>\n</code> for line breaks). Use <code>text</code> or <code>lines</code>.</td></tr><tr data-key="lines" data-row-search="lines line entries, optionally with per-line  color . use  text  or  lines ."><td><code title="lines">lines</code></td><td><code class="type-pill">{ string | { text, color } }[]</code></td><td>Line entries, optionally with per-line <code>color</code>. Use <code>text</code> or <code>lines</code>.</td></tr><tr data-key="x" data-row-search="x horizontal offset from the  align  anchor. default 0."><td><code title="x">x</code></td><td><code class="type-pill">px</code></td><td>Horizontal offset from the <code>align</code> anchor. Default 0.</td></tr><tr data-key="y" data-row-search="y vertical offset from the  align  anchor. default 0."><td><code title="y">y</code></td><td><code class="type-pill">px</code></td><td>Vertical offset from the <code>align</code> anchor. Default 0.</td></tr><tr data-key="align" data-row-search="align screen and box anchor point that  x  and  y  offset from. values:  top_left ,  top ,  top_right ,  left ,  center ,  right ,  bottom_left ,  bottom ,  bottom_right  "><td><code title="align">align</code></td><td><code class="type-pill">screen anchor</code></td><td>Screen and box anchor point that <code>x</code> and <code>y</code> offset from.<div class="field-vals">Values: <code>top_left</code>, <code>top</code>, <code>top_right</code>, <code>left</code>, <code>center</code>, <code>right</code>, <code>bottom_left</code>, <code>bottom</code>, <code>bottom_right</code></div></td></tr><tr data-key="font" data-row-search="font wa font:  small ,  standard  (round timer font), or  medium . values:  small ,  standard ,  medium  "><td><code title="font">font</code></td><td><code class="type-pill">font</code></td><td>WA font: <code>small</code>, <code>standard</code> (round timer font), or <code>medium</code>.<div class="field-vals">Values: <code>small</code>, <code>standard</code>, <code>medium</code></div></td></tr><tr data-key="color" data-row-search="color text colour. values:  white ,  grey ,  red ,  blue ,  green ,  yellow ,  purple ,  cyan  "><td><code title="color">color</code></td><td><code class="type-pill">colour</code></td><td>Text colour.<div class="field-vals">Values: <code>white</code>, <code>grey</code>, <code>red</code>, <code>blue</code>, <code>green</code>, <code>yellow</code>, <code>purple</code>, <code>cyan</code></div></td></tr><tr data-key="border" data-row-search="border box border colour, or  none . values:  white ,  grey ,  red ,  blue ,  green ,  yellow ,  purple ,  cyan ,  none  "><td><code title="border">border</code></td><td><code class="type-pill">colour | none</code></td><td>Box border colour, or <code>none</code>.<div class="field-vals">Values: <code>white</code>, <code>grey</code>, <code>red</code>, <code>blue</code>, <code>green</code>, <code>yellow</code>, <code>purple</code>, <code>cyan</code>, <code>none</code></div></td></tr><tr data-key="max_width" data-row-search="max_width word-wrap width in px."><td><code title="max_width">max_width</code></td><td><code class="type-pill">px</code></td><td>Word-wrap width in px.</td></tr><tr data-key="to" data-row-search="to audience: everyone, active player, or active coalition. values:  all ,  active ,  coalition  "><td><code title="to">to</code></td><td><code class="type-pill">audience</code></td><td>Audience: everyone, active player, or active coalition.<div class="field-vals">Values: <code>all</code>, <code>active</code>, <code>coalition</code></div></td></tr><tr data-key="alliance" data-row-search="alliance coalition index when  to = &amp;quot;coalition&amp;quot;  (0 red .. 5 cyan)."><td><code title="alliance">alliance</code></td><td><code class="type-pill">0..5</code></td><td>Coalition index when <code>to = &quot;coalition&quot;</code> (0 red .. 5 cyan).</td></tr><tr data-key="over_panel" data-row-search="over_panel keep drawing while the weapon panel is open."><td><code title="over_panel">over_panel</code></td><td><code class="type-pill">bool</code></td><td>Keep drawing while the weapon panel is open.</td></tr></tbody></table>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-fog-set">&laquo; Fog settings (wa.fog.set)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-weapons-fire-bullet">Hitscan round (wa.weapons.fire_bullet) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-fog-set">&laquo; Fog settings (wa.fog.set)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-weapons-fire-bullet">Hitscan round (wa.weapons.fire_bullet) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-weapons-fire-bullet" data-view-id="table-wa-weapons-fire-bullet" data-view-title="Hitscan round (wa.weapons.fire_bullet)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11856,7 +11789,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="weapon" data-row-search="weapon template:  stock.shotgun ,  stock.handgun ,  stock.uzi , or  stock.minigun ."><td><code title="weapon">weapon</code> <span class="tag-req">required</span></td><td><code class="type-pill">stock.&lt;name&gt;</code></td><td>Template: <code>stock.shotgun</code>, <code>stock.handgun</code>, <code>stock.uzi</code>, or <code>stock.minigun</code>.</td></tr><tr data-key="owner" data-row-search="owner firing worm (must be alive)."><td><code title="owner">owner</code> <span class="tag-req">required</span></td><td><code class="type-pill">worm</code></td><td>Firing worm (must be alive).</td></tr><tr data-key="x" data-row-search="x start x."><td><code title="x">x</code> <span class="tag-req">required</span></td><td><code class="type-pill">px</code></td><td>Start X.</td></tr><tr data-key="y" data-row-search="y start y."><td><code title="y">y</code> <span class="tag-req">required</span></td><td><code class="type-pill">px</code></td><td>Start Y.</td></tr><tr data-key="dx" data-row-search="dx direction x."><td><code title="dx">dx</code></td><td><code class="type-pill">number</code></td><td>Direction X.</td></tr><tr data-key="dy" data-row-search="dy direction y."><td><code title="dy">dy</code></td><td><code class="type-pill">number</code></td><td>Direction Y.</td></tr><tr data-key="damage" data-row-search="damage bullet damage."><td><code title="damage">damage</code></td><td><code class="type-pill">int</code></td><td>Bullet damage.</td></tr><tr data-key="ignore" data-row-search="ignore entity the bullet passes through."><td><code title="ignore">ignore</code></td><td><code class="type-pill">entity</code></td><td>Entity the bullet passes through.</td></tr></tbody></table>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-hud-window">&laquo; HUD window (wa.hud.window)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-assets-load">Component assets (wa.assets.load) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-hud-window">&laquo; HUD window (wa.hud.window)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-assets-load">Component assets (wa.assets.load) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-assets-load" data-view-id="table-wa-assets-load" data-view-title="Component assets (wa.assets.load)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11888,7 +11821,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
 </div>
     
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-fire-bullet">&laquo; Hitscan round (wa.weapons.fire_bullet)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-world-trace">World sweep / overlap (wa.world.trace / collides) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-weapons-fire-bullet">&laquo; Hitscan round (wa.weapons.fire_bullet)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-world-trace">World sweep / overlap (wa.world.trace / collides) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-world-trace" data-view-id="table-wa-world-trace" data-view-title="World sweep / overlap (wa.world.trace / collides)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11908,7 +11841,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <div class="meta-line"><span class="meta-label">Source:</span> <code>crates/lua-host/src/dispatch.rs</code></div>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="x0" data-row-search="x0 sweep start x ( wa.world.trace  only)."><td><code title="x0">x0</code></td><td><code class="type-pill">px</code></td><td>Sweep start X (<code>wa.world.trace</code> only).</td></tr><tr data-key="y0" data-row-search="y0 sweep start y ( wa.world.trace  only)."><td><code title="y0">y0</code></td><td><code class="type-pill">px</code></td><td>Sweep start Y (<code>wa.world.trace</code> only).</td></tr><tr data-key="x1" data-row-search="x1 sweep end x ( wa.world.trace  only)."><td><code title="x1">x1</code></td><td><code class="type-pill">px</code></td><td>Sweep end X (<code>wa.world.trace</code> only).</td></tr><tr data-key="y1" data-row-search="y1 sweep end y ( wa.world.trace  only)."><td><code title="y1">y1</code></td><td><code class="type-pill">px</code></td><td>Sweep end Y (<code>wa.world.trace</code> only).</td></tr><tr data-key="x" data-row-search="x circle centre x ( wa.world.collides  only)."><td><code title="x">x</code></td><td><code class="type-pill">px</code></td><td>Circle centre X (<code>wa.world.collides</code> only).</td></tr><tr data-key="y" data-row-search="y circle centre y ( wa.world.collides  only)."><td><code title="y">y</code></td><td><code class="type-pill">px</code></td><td>Circle centre Y (<code>wa.world.collides</code> only).</td></tr><tr data-key="radius" data-row-search="radius query circle radius in pixels."><td><code title="radius">radius</code> <span class="tag-req">required</span></td><td><code class="type-pill">px</code></td><td>Query circle radius in pixels.</td></tr><tr data-key="with" data-row-search="with target types to test. defaults to  { &quot;terrain&quot; } . values:  terrain ,  worms ,  crates ,  oil ,  mines ,  graves ,  actors ,  missiles  "><td><code title="with">with</code></td><td><code class="type-pill">string[]</code></td><td>Target types to test. Defaults to <code>{ "terrain" }</code>.<div class="field-vals">Values: <code>terrain</code>, <code>worms</code>, <code>crates</code>, <code>oil</code>, <code>mines</code>, <code>graves</code>, <code>actors</code>, <code>missiles</code></div></td></tr><tr data-key="ignore" data-row-search="ignore single worm, actor, or world handle skipped by the query."><td><code title="ignore">ignore</code></td><td><code class="type-pill">entity[]</code></td><td>Worms, actors, or world handles skipped by the query.</td></tr><tr data-key="grab" data-row-search="grab filters which lua actor kinds match when  &quot;actors&quot;  is in  with . values:  object ,  worm ,  projectile  "><td><code title="grab">grab</code></td><td><code class="type-pill">string[]</code></td><td>Filters which Lua actor kinds match when <code>"actors"</code> is in <code>with</code>.<div class="field-vals">Values: <code>object</code>, <code>worm</code>, <code>projectile</code></div></td></tr></tbody></table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-assets-load">&laquo; Component assets (wa.assets.load)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-world-blast">World blast &amp; explosion (wa.world.blast / explode) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-assets-load">&laquo; Component assets (wa.assets.load)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-world-blast">World blast &amp; explosion (wa.world.blast / explode) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-world-blast" data-view-id="table-wa-world-blast" data-view-title="World blast &amp;amp; explosion (wa.world.blast / explode)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11928,7 +11861,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <div class="meta-line"><span class="meta-label">Source:</span> <code>crates/lua-host/src/api.rs</code></div>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="x" data-row-search="x explosion centre x in pixels."><td><code title="x">x</code> <span class="tag-req">required</span></td><td><code class="type-pill">px</code></td><td>Explosion centre X in pixels.</td></tr><tr data-key="y" data-row-search="y explosion centre y in pixels."><td><code title="y">y</code> <span class="tag-req">required</span></td><td><code class="type-pill">px</code></td><td>Explosion centre Y in pixels.</td></tr><tr data-key="owner" data-row-search="owner attacker credited for hits ( &quot;none&quot;  for neutral). defaults to the callback&#x27;s worm or actor."><td><code title="owner">owner</code></td><td><code class="type-pill">worm | actor | "none"</code></td><td>Attacker credited for hits (<code>"none"</code> for neutral). Defaults to the callback's worm or actor.</td></tr><tr data-key="damage" data-row-search="damage peak blast damage ( 0..10000 ). defaults to  90  in  blast  and  50  in  explode ."><td><code title="damage">damage</code></td><td><code class="type-pill">int</code></td><td>Peak blast damage (<code>0..10000</code>). Defaults to <code>90</code> in <code>blast</code> and <code>50</code> in <code>explode</code>.</td></tr><tr data-key="radius" data-row-search="radius knockback &amp;amp; damage falloff radius ( 1..8192 ,  blast  only). default  184 ."><td><code title="radius">radius</code></td><td><code class="type-pill">px</code></td><td>Knockback &amp; damage falloff radius (<code>1..8192</code>, <code>blast</code> only). Default <code>184</code>.</td></tr><tr data-key="push_pct" data-row-search="push_pct knockback scale in percent ( 0..1000 ,  blast  only). default  60 ."><td><code title="push_pct">push_pct</code></td><td><code class="type-pill">int</code></td><td>Knockback scale in percent (<code>0..1000</code>, <code>blast</code> only). Default <code>60</code>.</td></tr><tr data-key="terrain_radius" data-row-search="terrain_radius terrain crater cut radius ( 0..200 ,  blast  only). default  90 ."><td><code title="terrain_radius">terrain_radius</code></td><td><code class="type-pill">px</code></td><td>Terrain crater cut radius (<code>0..200</code>, <code>blast</code> only). Default <code>90</code>.</td></tr><tr data-key="kind" data-row-search="kind hit kind tag forwarded to  wa.on.hurt  ( blast  only)."><td><code title="kind">kind</code></td><td><code class="type-pill">string</code></td><td>Hit kind tag forwarded to <code>wa.on.hurt</code> (<code>blast</code> only).</td></tr><tr data-key="id" data-row-search="id stock explosion size/art id ( 0..10000 ,  explode  only). default  100 ."><td><code title="id">id</code></td><td><code class="type-pill">int</code></td><td>Stock explosion size/art ID (<code>0..10000</code>, <code>explode</code> only). Default <code>100</code>.</td></tr><tr data-key="below" data-row-search="below shifts the stock explosion 1 px downward ( explode  only). default  true ."><td><code title="below">below</code></td><td><code class="type-pill">bool</code></td><td>Shifts the stock explosion 1 px downward (<code>explode</code> only). Default <code>true</code>.</td></tr></tbody></table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-world-trace">&laquo; World sweep / overlap (wa.world.trace / collides)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-magnetism-field">Magnetic field (wa.magnetism.field) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-world-trace">&laquo; World sweep / overlap (wa.world.trace / collides)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-magnetism-field">Magnetic field (wa.magnetism.field) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-magnetism-field" data-view-id="table-wa-magnetism-field" data-view-title="Magnetic field (wa.magnetism.field)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11948,7 +11881,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <div class="meta-line"><span class="meta-label">Source:</span> <code>crates/lua-host/src/magnetism.rs</code></div>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="source" data-row-search="source live actor the field tracks (removed automatically when the actor dies; can&#x27;t be moved manually)."><td><code title="source">source</code></td><td><code class="type-pill">LuaActor</code></td><td>Live actor the field tracks (removed automatically when the actor dies; can't be moved manually).</td></tr><tr data-key="x" data-row-search="x world x for a point field (required when  source  is omitted; movable via  field:move(x, y) )."><td><code title="x">x</code></td><td><code class="type-pill">px</code></td><td>World X for a point field (required when <code>source</code> is omitted; movable via <code>field:move(x, y)</code>).</td></tr><tr data-key="y" data-row-search="y world y for a point field (required when  source  is omitted)."><td><code title="y">y</code></td><td><code class="type-pill">px</code></td><td>World Y for a point field (required when <code>source</code> is omitted).</td></tr><tr data-key="range" data-row-search="range effective radius in pixels. default  170 ."><td><code title="range">range</code></td><td><code class="type-pill">px</code></td><td>Effective radius in pixels. Default <code>170</code>.</td></tr><tr data-key="strength" data-row-search="strength force constant ( strength / r^2  before clamping). default  14000 ."><td><code title="strength">strength</code></td><td><code class="type-pill">number</code></td><td>Force constant (<code>strength / r^2</code> before clamping). Default <code>14000</code>.</td></tr><tr data-key="max_force" data-row-search="max_force maximum acceleration cap applied by this field. default  12 ."><td><code title="max_force">max_force</code></td><td><code class="type-pill">px/frame^2</code></td><td>Maximum acceleration cap applied by this field. Default <code>12</code>.</td></tr><tr data-key="softening" data-row-search="softening minimum distance softening term to avoid singularity at the centre. default  5 ."><td><code title="softening">softening</code></td><td><code class="type-pill">px</code></td><td>Minimum distance softening term to avoid singularity at the centre. Default <code>5</code>.</td></tr><tr data-key="polarity" data-row-search="polarity force direction. default  &quot;repel&quot; . values:  repel ,  attract  "><td><code title="polarity">polarity</code></td><td><code class="type-pill">enum</code></td><td>Force direction. Default <code>"repel"</code>.<div class="field-vals">Values: <code>repel</code>, <code>attract</code></div></td></tr><tr data-key="enabled" data-row-search="enabled whether the field contributes to snapshots. default  true ."><td><code title="enabled">enabled</code></td><td><code class="type-pill">bool</code></td><td>Whether the field contributes to snapshots. Default <code>true</code>.</td></tr><tr data-key="native" data-row-search="native whether wa native projectiles/mines respond to this field. default  true ."><td><code title="native">native</code></td><td><code class="type-pill">bool</code></td><td>Whether WA native projectiles/mines respond to this field. Default <code>true</code>.</td></tr></tbody></table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-world-blast">&laquo; World blast &amp; explosion (wa.world.blast / explode)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-camera-look">Camera look options (wa.camera.look) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-world-blast">&laquo; World blast &amp; explosion (wa.world.blast / explode)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-camera-look">Camera look options (wa.camera.look) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-camera-look" data-view-id="table-wa-camera-look" data-view-title="Camera look options (wa.camera.look)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11968,7 +11901,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <div class="meta-line"><span class="meta-label">Source:</span> <code>crates/lua-host/src/camera.rs</code></div>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="priority" data-row-search="priority request priority ( 0..13 ). default  5 ."><td><code title="priority">priority</code></td><td><code class="type-pill">int</code></td><td>Request priority (<code>0..13</code>). Default <code>5</code>.</td></tr><tr data-key="fixed" data-row-search="fixed if  true , overrides priority with  -1  to lock the camera onto  (x, y) . default  false ."><td><code title="fixed">fixed</code></td><td><code class="type-pill">bool</code></td><td>If <code>true</code>, overrides priority with <code>-1</code> to lock the camera onto <code>(x, y)</code>. Default <code>false</code>.</td></tr><tr data-key="owner" data-row-search="owner entity credited as the request owner for  wa.camera.follow  filtering."><td><code title="owner">owner</code></td><td><code class="type-pill">worm | actor</code></td><td>Entity credited as the request owner for <code>wa.camera.follow</code> filtering.</td></tr></tbody></table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-magnetism-field">&laquo; Magnetic field (wa.magnetism.field)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-perf-enable">Profiler options (wa.perf.enable) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-magnetism-field">&laquo; Magnetic field (wa.magnetism.field)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-perf-enable">Profiler options (wa.perf.enable) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-perf-enable" data-view-id="table-wa-perf-enable" data-view-title="Profiler options (wa.perf.enable)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -11988,7 +11921,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <div class="meta-line"><span class="meta-label">Source:</span> <code>crates/lua-host/src/api.rs</code></div>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="profile" data-row-search="profile enables overall frame timing reports."><td><code title="profile">profile</code></td><td><code class="type-pill">bool</code></td><td>Enables overall frame timing reports.</td></tr><tr data-key="packs" data-row-search="packs times each hook handler per mod and counts lua allocations."><td><code title="packs">packs</code></td><td><code class="type-pill">bool</code></td><td>Times each hook handler per mod and counts Lua allocations.</td></tr><tr data-key="spikes" data-row-search="spikes samples slow lua lines during frame spikes."><td><code title="spikes">spikes</code></td><td><code class="type-pill">bool</code></td><td>Samples slow Lua lines during frame spikes.</td></tr><tr data-key="natives" data-row-search="natives includes native engine call timings when profiling spikes."><td><code title="natives">natives</code></td><td><code class="type-pill">bool</code></td><td>Includes native engine call timings when profiling spikes.</td></tr><tr data-key="every" data-row-search="every reporting interval in seconds ( 1..60 )."><td><code title="every">every</code></td><td><code class="type-pill">number</code></td><td>Reporting interval in seconds (<code>1..60</code>).</td></tr></tbody></table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-camera-look">&laquo; Camera look options (wa.camera.look)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#table-wa-hud-message-top">Top HUD message options (wa.hud.message_top) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-camera-look">&laquo; Camera look options (wa.camera.look)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#table-wa-hud-message-top">Top HUD message options (wa.hud.message_top) &raquo;</a></nav></section>
 <section class="doc-section doc-view table-view" id="view-table-wa-hud-message-top" data-view-id="table-wa-hud-message-top" data-view-title="Top HUD message options (wa.hud.message_top)">
         <div class="view-breadcrumb"><a href="#tables">&larr; All Spec Tables</a></div>
         <div class="section-header">
@@ -12008,7 +11941,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
     <div class="meta-line"><span class="meta-label">Source:</span> <code>crates/lua-host/src/api.rs</code></div>
     <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr data-key="to" data-row-search="to target audience. default  &quot;all&quot; . values:  all ,  active ,  coalition  "><td><code title="to">to</code></td><td><code class="type-pill">enum</code></td><td>Target audience. Default <code>"all"</code>.<div class="field-vals">Values: <code>all</code>, <code>active</code>, <code>coalition</code></div></td></tr><tr data-key="alliance" data-row-search="alliance coalition colour index ( 0..5 ); only allowed when  to = &quot;coalition&quot; ."><td><code title="alliance">alliance</code></td><td><code class="type-pill">int</code></td><td>Coalition colour index (<code>0..5</code>); only allowed when <code>to = "coalition"</code>.</td></tr></tbody></table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-perf-enable">&laquo; Profiler options (wa.perf.enable)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#enums">Enumerations &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-perf-enable">&laquo; Profiler options (wa.perf.enable)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#enums">Enumerations &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="enums" data-view-id="enums" data-view-title="Enumerations">
         <div class="section-header">
           <h2>Enumerations <span class="count-pill">6</span></h2>
@@ -12329,7 +12262,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
       <tbody><tr><td><code>prod</code></td><td><code>prod</code></td><td>Prod. Arms landing damage.</td></tr><tr><td><code>fire</code></td><td><code>fire</code></td><td>Flames. Tumbles the worm.</td></tr><tr><td><code>drill</code></td><td><code>drill</code></td><td>Pneumatic Drill.</td></tr><tr><td><code>bullet</code></td><td><code>bullet</code></td><td>Handgun, Uzi, Shotgun, Minigun.</td></tr><tr><td><code>kamikaze</code></td><td><code>kamikaze</code></td><td>Kamikaze. Arms landing damage.</td></tr><tr><td><code>dragon_ball</code></td><td><code>dragon_ball</code></td><td>Dragon Ball. Arms landing damage.</td></tr><tr><td><code>baseball_bat</code></td><td><code>baseball_bat</code></td><td>Baseball Bat. Arms landing damage.</td></tr><tr><td><code>blow_torch</code></td><td><code>blow_torch</code></td><td>Blow Torch.</td></tr><tr><td><code>fire_punch</code></td><td><code>fire_punch</code></td><td>Fire Punch. Arms landing damage.</td></tr><tr><td><code>arrow</code></td><td><code>arrow</code></td><td>Longbow arrows.</td></tr><tr><td><code>percent</code></td><td><code>percent</code></td><td>Battle Axe. <code>amount</code> is a percentage of health.</td></tr><tr><td><code>taze</code></td><td><code>taze</code></td><td>The shared scripted kind. WA never sees it (it gets the Prod&#39;s kind).</td></tr><tr><td><code>&lt;id&gt;.&lt;name&gt;</code></td><td><code>&lt;id&gt;.&lt;name&gt;</code></td><td>A pack&#39;s own kind (lowercase letters, digits, <code>_</code>). Only that pack may send it; in a component bundle the id is the component&#39;s, not the bundle&#39;s, so the Stone in <code>px.ports</code> sends <code>px.stone.hit</code>.</td></tr><tr><td><code>blast</code></td><td><code>blast</code></td><td>A blast, from an explosion or <code>wa.world.blast</code>.</td></tr><tr><td><code>nonlethal</code></td><td><code>nonlethal</code></td><td>Damage that floors at 1 HP.</td></tr><tr><td><code>poison</code></td><td><code>poison</code></td><td>Poison damage at a turn&#39;s end.</td></tr></tbody>
     </table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-hud-message-top">&laquo; Top HUD message options (wa.hud.message_top)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-hud-message-top">&laquo; Top HUD message options (wa.hud.message_top)</a><a class="pager-home" href="#overview">Overview</a><a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a></nav></section>
     
 <section class="doc-section doc-view" id="weapon-records" data-view-id="weapon-records" data-view-title="Weapon Records">
         <div class="section-header">
@@ -12464,7 +12397,7 @@ r:<span class="hl-fn">stop</span>()</code></pre>
           <p><code>projectile</code> is an internal launch record, with no panel entry or separate ammo. It requires a stock <code>copy_from</code> that builds a missile. Its <code>fires</code>, <code>missile</code>, <code>clusters</code>, <code>sprite</code>, <code>cluster_sprite</code>, <code>sprites</code> and <code>params</code> use the usual declaration format. Handling and callbacks stay on the main weapon. Nested projectiles are not supported. <code>wa.weapons.launch</code> uses this record automatically and applies its per-shot overrides to a private copy; ordinary weapons keep their existing launch behavior. Native gun timing and interruptions remain on the main record. Missile events retain the owning component's id, including native cluster bits. <code>wa.weapons.data</code> reads the main weapon record.</p>
           <p>Both <code>missile.trail.sprite</code> and <code>clusters.bit.trail.sprite</code> accept pack-relative image paths for scoped native trails. Their art uses the existing visual trail path; no scripted movement or additional simulation actors are needed.</p>
         </div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#contexts">&laquo; Execution Contexts</a><a class="pager-home" href="#overview">Directory</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#contexts">&laquo; Execution Contexts</a><a class="pager-home" href="#overview">Overview</a></nav></section>
       </main>
     </div>
   </div>
