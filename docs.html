@@ -783,6 +783,26 @@
         <div class="nav-leaves"><a class="nav-leaf" href="#toml-sprites-sprites" data-nav-item="sprites" data-nav-contexts="any">sprites</a><a class="nav-leaf" href="#toml-sprites-fog" data-nav-item="fog" data-nav-contexts="any">fog</a></div>
       </details>
 
+      <div class="nav-heading">Profiles</div>
+      <details class="nav-group" data-nav-group>
+        <summary><a class="nav-group-link" href="#profile-file">Profile File</a><span class="nav-group-meta"><span class="nav-count">9</span><span class="nav-chevron" aria-hidden="true">&#9656;</span></span></summary>
+        <div class="nav-leaves"><a class="nav-leaf" href="#profile-file-description" data-nav-item="description" data-nav-contexts="any">description</a><a class="nav-leaf" href="#profile-file-weapons" data-nav-item="weapons" data-nav-contexts="any">weapons</a><a class="nav-leaf" href="#profile-file-features" data-nav-item="features" data-nav-contexts="any">features</a><a class="nav-leaf" href="#profile-file-options" data-nav-item="options" data-nav-contexts="any">options</a><a class="nav-leaf" href="#profile-file-weapon-options" data-nav-item="weapon_options" data-nav-contexts="any">weapon_options</a><a class="nav-leaf" href="#profile-file-crates" data-nav-item="crates" data-nav-contexts="any">crates</a><a class="nav-leaf" href="#profile-file-utility-crates" data-nav-item="utility_crates" data-nav-contexts="any">utility_crates</a><a class="nav-leaf" href="#profile-file-scheme" data-nav-item="scheme" data-nav-contexts="any">scheme</a><a class="nav-leaf" href="#profile-file-weapon-settings" data-nav-item="weapon_settings" data-nav-contexts="any">weapon_settings</a></div>
+      </details>
+<details class="nav-group" data-nav-group>
+        <summary><a class="nav-group-link" href="#profile-weapon-settings">Weapon Settings</a><span class="nav-group-meta"><span class="nav-count">5</span><span class="nav-chevron" aria-hidden="true">&#9656;</span></span></summary>
+        <div class="nav-leaves"><a class="nav-leaf" href="#profile-weapon-settings-ammo-and-crates" data-nav-item="ammo-and-crates" data-nav-contexts="any">ammo-and-crates</a><a class="nav-leaf" href="#profile-weapon-settings-use" data-nav-item="use" data-nav-contexts="any">use</a><a class="nav-leaf" href="#profile-weapon-settings-ninja-rope" data-nav-item="ninja-rope" data-nav-contexts="any">ninja-rope</a><a class="nav-leaf" href="#profile-weapon-settings-instant-utilities" data-nav-item="instant-utilities" data-nav-contexts="any">instant-utilities</a><a class="nav-leaf" href="#profile-weapon-settings-record" data-nav-item="record" data-nav-contexts="any">record</a></div>
+      </details>
+
+      <div class="nav-heading">Lua Setup</div>
+      <details class="nav-group" data-nav-group>
+        <summary><a class="nav-group-link" href="#lua-component">Component File</a><span class="nav-group-meta"><span class="nav-count">4</span><span class="nav-chevron" aria-hidden="true">&#9656;</span></span></summary>
+        <div class="nav-leaves"><a class="nav-leaf" href="#lua-component-weapon" data-nav-item="weapon" data-nav-contexts="any">weapon</a><a class="nav-leaf" href="#lua-component-defaults-function" data-nav-item="defaults-function" data-nav-contexts="any">defaults-function</a><a class="nav-leaf" href="#lua-component-feature" data-nav-item="feature" data-nav-contexts="any">feature</a><a class="nav-leaf" href="#lua-component-install" data-nav-item="install" data-nav-contexts="any">install</a></div>
+      </details>
+<details class="nav-group" data-nav-group>
+        <summary><a class="nav-group-link" href="#lua-ctx">Install Context</a><span class="nav-group-meta"><span class="nav-count">8</span><span class="nav-chevron" aria-hidden="true">&#9656;</span></span></summary>
+        <div class="nav-leaves"><a class="nav-leaf" href="#lua-ctx-id" data-nav-item="id" data-nav-contexts="any">id</a><a class="nav-leaf" href="#lua-ctx-options" data-nav-item="options" data-nav-contexts="any">options</a><a class="nav-leaf" href="#lua-ctx-data" data-nav-item="data" data-nav-contexts="any">data</a><a class="nav-leaf" href="#lua-ctx-position" data-nav-item="position" data-nav-contexts="any">position</a><a class="nav-leaf" href="#lua-ctx-weapons" data-nav-item="weapons" data-nav-contexts="any">weapons</a><a class="nav-leaf" href="#lua-ctx-placed" data-nav-item="placed" data-nav-contexts="any">placed</a><a class="nav-leaf" href="#lua-ctx-weapon-options" data-nav-item="weapon_options" data-nav-contexts="any">weapon_options</a><a class="nav-leaf" href="#lua-ctx-selected" data-nav-item="selected" data-nav-contexts="any">selected</a></div>
+      </details>
+
       <div class="nav-heading">API Functions</div>
       <details class="nav-group" data-nav-group>
         <summary><a class="nav-group-link" href="#sec-hooks">Event Hooks (wa.on)</a><span class="nav-group-meta"><span class="nav-count">17</span><span class="nav-chevron" aria-hidden="true">&#9656;</span></span></summary>
@@ -873,6 +893,8 @@
 
         <div class="dir-quick-links">
           <a class="wiki-btn" href="#toml-bundle">mod.toml &raquo;</a>
+          <a class="wiki-btn" href="#profile-file">Profiles &raquo;</a>
+          <a class="wiki-btn" href="#lua-component">Lua Setup &raquo;</a>
           <a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a>
           <a class="wiki-btn" href="#contexts">Execution Contexts &raquo;</a>
           <a class="wiki-btn" href="#weapon-records">Weapon Records &raquo;</a>
@@ -1417,7 +1439,295 @@
 <span class="hl-builtin">enable</span> = <span class="hl-lit">true</span></code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-relations">&laquo; Requirements &amp; Sharing</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-hooks">Event Hooks (wa.on) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-relations">&laquo; Requirements &amp; Sharing</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#profile-file">Profile File &raquo;</a></nav></section>
+<section class="doc-section doc-view" id="profile-file" data-view-id="profile-file" data-view-title="Profile File">
+        <div class="section-header">
+          <h2>Profile File <span class="count-pill">9</span></h2>
+          <p class="section-desc">A profile is what a match plays: the components it selects, their settings and the scheme. The loader saves the player's profiles as <code>WormBench/Profiles/&lt;name&gt;.toml</code>. A mod can ship its own in a <code>profiles/</code> folder; the loader opens one as a copy. A match reads its profile once, when it starts.</p>
+        </div>
+        <div class="code-box">
+    <div class="code-bar">
+      <span>TOML</span>
+      <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+    </div>
+    <pre><code><span class="hl-builtin">description</span> = <span class="hl-str">"Project X's Highlander."</span>
+<span class="hl-builtin">features</span> = [<span class="hl-str">"hl.rules"</span>, <span class="hl-str">"core.utilities"</span>]
+<span class="hl-builtin">crates</span> = { weapon = <span class="hl-num">40</span>, health = <span class="hl-num">10</span>, utility = <span class="hl-num">20</span> }
+
+<span class="hl-kw">[weapons]</span>
+"px.double_bazooka" = { row = "F1", column = 1 }
+"stock.ninja_rope" = true
+
+<span class="hl-kw">[options."core.utilities"]</span>
+<span class="hl-builtin">ex_turn_side</span> = <span class="hl-lit">true</span>
+
+<span class="hl-kw">[weapon_options."hl.rules"."px.double_bazooka"]</span>
+<span class="hl-builtin">pool</span> = <span class="hl-str">"offensive"</span>
+
+<span class="hl-kw">[weapon_settings."px.double_bazooka"]</span>
+<span class="hl-builtin">ammo</span> = <span class="hl-num">2</span>
+<span class="hl-builtin">delay</span> = <span class="hl-num">1</span></code></pre>
+  </div>
+        <div class="cards-grid"><article class="api-card" id="profile-file-description" data-section="profile-file" data-contexts="any" data-search="description description = &quot;project x&#x27;s highlander.&quot; what the profile is for, in one sentence.">
+    <div class="card-head">
+      <code class="sig">description = "Project X's Highlander."</code>
+      <a class="anchor-link" href="#profile-file-description" title="Direct link">#</a>
+    </div>
+    <p class="desc">What the profile is for, in one sentence.</p>
+  </article>
+<article class="api-card" id="profile-file-weapons" data-section="profile-file" data-contexts="any" data-search="weapons [weapons] the weapon panel, by weapon id: a position { row, column }, or true for the weapon&#x27;s default_position (else the first free one). stock weapons are stock.&lt;name&gt;. a weapon left out isn&#x27;t on the panel; false is refused.">
+    <div class="card-head">
+      <code class="sig">[weapons]</code>
+      <a class="anchor-link" href="#profile-file-weapons" title="Direct link">#</a>
+    </div>
+    <p class="desc">The weapon panel, by weapon id: a position <code>{ row, column }</code>, or <code>true</code> for the weapon's <code>default_position</code> (else the first free one). Stock weapons are <code>stock.&lt;name&gt;</code>. A weapon left out isn't on the panel; <code>false</code> is refused.</p>
+  </article>
+<article class="api-card" id="profile-file-features" data-section="profile-file" data-contexts="any" data-search="features features = [&quot;hl.rules&quot;] the features the profile selects, by component id.">
+    <div class="card-head">
+      <code class="sig">features = ["hl.rules"]</code>
+      <a class="anchor-link" href="#profile-file-features" title="Direct link">#</a>
+    </div>
+    <p class="desc">The features the profile selects, by component id.</p>
+  </article>
+<article class="api-card" id="profile-file-options" data-section="profile-file" data-contexts="any" data-search="options [options.&quot;&lt;component id&gt;&quot;] option values by component id and key. an option left out takes its default. see options.">
+    <div class="card-head">
+      <code class="sig">[options."&lt;component id&gt;"]</code>
+      <a class="anchor-link" href="#profile-file-options" title="Direct link">#</a>
+    </div>
+    <p class="desc">Option values by component id and key. An option left out takes its <code>default</code>. See <a href="#toml-options">Options</a>.</p>
+  </article>
+<article class="api-card" id="profile-file-weapon-options" data-section="profile-file" data-contexts="any" data-search="weapon_options [weapon_options.&quot;&lt;feature id&gt;&quot;.&quot;&lt;weapon id&gt;&quot;] a feature&#x27;s weapon option values, by feature id, weapon id and key. a value here wins over the weapon&#x27;s suggests.">
+    <div class="card-head">
+      <code class="sig">[weapon_options."&lt;feature id&gt;"."&lt;weapon id&gt;"]</code>
+      <a class="anchor-link" href="#profile-file-weapon-options" title="Direct link">#</a>
+    </div>
+    <p class="desc">A feature's weapon option values, by feature id, weapon id and key. A value here wins over the weapon's <code>suggests</code>.</p>
+  </article>
+<article class="api-card" id="profile-file-crates" data-section="profile-file" data-contexts="any" data-search="crates crates = { weapon = 40, health = 10, utility = 20 } the chance, in % per turn, that a crate of each kind drops. together they&#x27;re at most 100; the rest is no crate.">
+    <div class="card-head">
+      <code class="sig">crates = { weapon = 40, health = 10, utility = 20 }</code>
+      <a class="anchor-link" href="#profile-file-crates" title="Direct link">#</a>
+    </div>
+    <p class="desc">The chance, in % per turn, that a crate of each kind drops. Together they're at most 100; the rest is no crate.</p>
+  </article>
+<article class="api-card" id="profile-file-utility-crates" data-section="profile-file" data-contexts="any" data-search="utility_crates [utility_crates] how often each stock utility comes in utility crates, by weight: fast_walk, laser_sight, damage_x2, invisibility, low_gravity, crate_spy, jet_pack, double_time and crate_shower. a utility left out keeps its standard weight.">
+    <div class="card-head">
+      <code class="sig">[utility_crates]</code>
+      <a class="anchor-link" href="#profile-file-utility-crates" title="Direct link">#</a>
+    </div>
+    <p class="desc">How often each stock utility comes in utility crates, by weight: <code>fast_walk</code>, <code>laser_sight</code>, <code>damage_x2</code>, <code>invisibility</code>, <code>low_gravity</code>, <code>crate_spy</code>, <code>jet_pack</code>, <code>double_time</code> and <code>crate_shower</code>. A utility left out keeps its standard weight.</p>
+  </article>
+<article class="api-card" id="profile-file-scheme" data-section="profile-file" data-contexts="any" data-search="scheme [scheme] wsc settings by name, as manage scheme (.wsc) writes them, such as turn_time and worm_energy. a setting left out keeps its default. importing a .wsc file fills this table.">
+    <div class="card-head">
+      <code class="sig">[scheme]</code>
+      <a class="anchor-link" href="#profile-file-scheme" title="Direct link">#</a>
+    </div>
+    <p class="desc">WSC settings by name, as Manage Scheme (.WSC) writes them, such as <code>turn_time</code> and <code>worm_energy</code>. A setting left out keeps its default. Importing a <code>.WSC</code> file fills this table.</p>
+  </article>
+<article class="api-card" id="profile-file-weapon-settings" data-section="profile-file" data-contexts="any" data-search="weapon_settings [weapon_settings.&quot;&lt;weapon id&gt;&quot;] settings for one weapon over its defaults. see weapon settings.">
+    <div class="card-head">
+      <code class="sig">[weapon_settings."&lt;weapon id&gt;"]</code>
+      <a class="anchor-link" href="#profile-file-weapon-settings" title="Direct link">#</a>
+    </div>
+    <p class="desc">Settings for one weapon over its defaults. See <a href="#profile-weapon-settings">Weapon Settings</a>.</p>
+  </article></div>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-sprites">&laquo; Sprites &amp; Fog</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#profile-weapon-settings">Weapon Settings &raquo;</a></nav></section>
+<section class="doc-section doc-view" id="profile-weapon-settings" data-view-id="profile-weapon-settings" data-view-title="Weapon Settings">
+        <div class="section-header">
+          <h2>Weapon Settings <span class="count-pill">5</span></h2>
+          <p class="section-desc">A profile's settings for one weapon, stock weapons included. Each one replaces the weapon's default, field by field; a setting left out keeps the default. The keys are flat: <code>ammo</code> here is <code>ammo.round_start</code> in <a href="#table-ctx-data">Weapon data</a>.</p>
+        </div>
+        <div class="code-box">
+    <div class="code-bar">
+      <span>TOML</span>
+      <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+    </div>
+    <pre><code><span class="hl-kw">[weapon_settings."stock.bazooka"]</span>
+<span class="hl-builtin">ammo</span> = -<span class="hl-num">1</span>
+<span class="hl-builtin">each_turn</span> = { amount = <span class="hl-num">1</span>, mode = <span class="hl-str">"replace"</span> }
+<span class="hl-builtin">crate_pct</span> = <span class="hl-num">10</span>
+<span class="hl-builtin">after_use</span> = <span class="hl-str">"continue"</span>
+
+<span class="hl-kw">[weapon_settings."stock.grenade".record]</span>
+<span class="hl-builtin">missile</span> = { gravity_pct = <span class="hl-num">150</span> }</code></pre>
+  </div>
+        <div class="cards-grid"><article class="api-card" id="profile-weapon-settings-ammo-and-crates" data-section="profile-weapon-settings" data-contexts="any" data-search="ammo-and-crates ammo and crates how much of the weapon a team has, and how crates bring it. ammo int ammo at round start, -1 to 127; -1 is infinite. each_turn table { amount, mode }: ammo given at the start of each of the team&#x27;s turns. amount is -1 to 99. mode is &quot;add&quot; (the default) or &quot;replace&quot;, which refills to amount. crate_collect int ammo from a crate, -1 to 99; -1 is infinite, 0 gives none. stockpiling string &quot;off&quot;, &quot;on&quot; or &quot;anti&quot;, in place of the scheme&#x27;s stockpiling. crate_pct number the weapon&#x27;s share of its kind&#x27;s crates, 0 to 100. shares that don&#x27;t add up to 100 are scaled to it; weapons without one share what&#x27;s left by their default weights. crate_type string &quot;weapon&quot;, &quot;utility&quot; or &quot;super&quot;: which crates it comes in. donor_card bool whether the weapon&#x27;s remaining ammo goes into the team&#x27;s donor card when the team is eliminated. stock weapons keep the stock rule; others default to false.">
+    <div class="card-head">
+      <code class="sig">Ammo and crates</code>
+      <a class="anchor-link" href="#profile-weapon-settings-ammo-and-crates" title="Direct link">#</a>
+    </div>
+    <p class="desc">How much of the weapon a team has, and how crates bring it.</p>
+    <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>ammo</code></td><td><code class="type-pill">int</code></td><td>Ammo at round start, -1 to 127; -1 is infinite.</td></tr><tr><td><code>each_turn</code></td><td><code class="type-pill">table</code></td><td><code>{ amount, mode }</code>: ammo given at the start of each of the team's turns. <code>amount</code> is -1 to 99. <code>mode</code> is <code>"add"</code> (the default) or <code>"replace"</code>, which refills to <code>amount</code>.</td></tr><tr><td><code>crate_collect</code></td><td><code class="type-pill">int</code></td><td>Ammo from a crate, -1 to 99; -1 is infinite, 0 gives none.</td></tr><tr><td><code>stockpiling</code></td><td><code class="type-pill">string</code></td><td><code>"off"</code>, <code>"on"</code> or <code>"anti"</code>, in place of the scheme's stockpiling.</td></tr><tr><td><code>crate_pct</code></td><td><code class="type-pill">number</code></td><td>The weapon's share of its kind's crates, 0 to 100. Shares that don't add up to 100 are scaled to it; weapons without one share what's left by their default weights.</td></tr><tr><td><code>crate_type</code></td><td><code class="type-pill">string</code></td><td><code>"weapon"</code>, <code>"utility"</code> or <code>"super"</code>: which crates it comes in.</td></tr><tr><td><code>donor_card</code></td><td><code class="type-pill">bool</code></td><td>Whether the weapon's remaining ammo goes into the team's donor card when the team is eliminated. Stock weapons keep the stock rule; others default to <code>false</code>.</td></tr></tbody></table>
+  </article>
+<article class="api-card" id="profile-weapon-settings-use" data-section="profile-weapon-settings" data-contexts="any" data-search="use use when and how the weapon fires. delay int turns before the weapon can be used, -1 to 127; -1 blocks it. shots int shots per use, 1 to 9. power int scheme power, 0 to 255. stock weapons only; a mod&#x27;s weapon sets its record fields instead. after_use string &quot;end&quot;, &quot;retreat&quot; or &quot;continue&quot;: what the turn does once the weapon is used. mid_air bool whether it fires on the rope, bungee, parachute or jet pack. airborne bool whether it fires while the worm jumps or falls. remembered bool whether the worm gets it back after a use and at the start of its next turn. ends_invisibility bool whether using it ends invisibility. placement_range int how far from the worm, in pixels, the cursor may go while aiming, 1 to 65535.">
+    <div class="card-head">
+      <code class="sig">Use</code>
+      <a class="anchor-link" href="#profile-weapon-settings-use" title="Direct link">#</a>
+    </div>
+    <p class="desc">When and how the weapon fires.</p>
+    <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>delay</code></td><td><code class="type-pill">int</code></td><td>Turns before the weapon can be used, -1 to 127; -1 blocks it.</td></tr><tr><td><code>shots</code></td><td><code class="type-pill">int</code></td><td>Shots per use, 1 to 9.</td></tr><tr><td><code>power</code></td><td><code class="type-pill">int</code></td><td>Scheme power, 0 to 255. Stock weapons only; a mod's weapon sets its <a href="#weapon-records">record</a> fields instead.</td></tr><tr><td><code>after_use</code></td><td><code class="type-pill">string</code></td><td><code>"end"</code>, <code>"retreat"</code> or <code>"continue"</code>: what the turn does once the weapon is used.</td></tr><tr><td><code>mid_air</code></td><td><code class="type-pill">bool</code></td><td>Whether it fires on the rope, bungee, parachute or jet pack.</td></tr><tr><td><code>airborne</code></td><td><code class="type-pill">bool</code></td><td>Whether it fires while the worm jumps or falls.</td></tr><tr><td><code>remembered</code></td><td><code class="type-pill">bool</code></td><td>Whether the worm gets it back after a use and at the start of its next turn.</td></tr><tr><td><code>ends_invisibility</code></td><td><code class="type-pill">bool</code></td><td>Whether using it ends Invisibility.</td></tr><tr><td><code>placement_range</code></td><td><code class="type-pill">int</code></td><td>How far from the worm, in pixels, the cursor may go while aiming, 1 to 65535.</td></tr></tbody></table>
+  </article>
+<article class="api-card" id="profile-weapon-settings-ninja-rope" data-section="profile-weapon-settings" data-contexts="any" data-search="ninja-rope ninja rope the rope (stock.ninja_rope) has no power; these set it instead. shots int rope shots per use, 1 to 127, or -1 for unlimited. rope_length int the longest the rope reaches, in pixels, up to 1071. rope_angle int how far from straight up it aims: 45, 90 or 144 degrees.">
+    <div class="card-head">
+      <code class="sig">Ninja Rope</code>
+      <a class="anchor-link" href="#profile-weapon-settings-ninja-rope" title="Direct link">#</a>
+    </div>
+    <p class="desc">The rope (<code>stock.ninja_rope</code>) has no <code>power</code>; these set it instead.</p>
+    <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>shots</code></td><td><code class="type-pill">int</code></td><td>Rope shots per use, 1 to 127, or -1 for unlimited.</td></tr><tr><td><code>rope_length</code></td><td><code class="type-pill">int</code></td><td>The longest the rope reaches, in pixels, up to 1071.</td></tr><tr><td><code>rope_angle</code></td><td><code class="type-pill">int</code></td><td>How far from straight up it aims: <code>45</code>, <code>90</code> or <code>144</code> degrees.</td></tr></tbody></table>
+  </article>
+<article class="api-card" id="profile-weapon-settings-instant-utilities" data-section="profile-weapon-settings" data-contexts="any" data-search="instant-utilities instant utilities pickup settings for utilities that take effect at once, such as double time. auto_use bool whether a utility from a crate is used at once (true) or kept (false). uses_per_turn int | string 1 to 255, or &quot;unlimited&quot;: how many units one turn may use. extra_pickups string &quot;keep&quot; or &quot;discard&quot;: units past the turn&#x27;s uses. retreat_collect string &quot;activate&quot;, &quot;keep&quot; or &quot;discard&quot;: a pickup during retreat. placement_collect string &quot;activate&quot; or &quot;keep&quot;: a pickup during worm placement.">
+    <div class="card-head">
+      <code class="sig">Instant utilities</code>
+      <a class="anchor-link" href="#profile-weapon-settings-instant-utilities" title="Direct link">#</a>
+    </div>
+    <p class="desc">Pickup settings for utilities that take effect at once, such as Double Time.</p>
+    <table class="param-table"><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>auto_use</code></td><td><code class="type-pill">bool</code></td><td>Whether a utility from a crate is used at once (<code>true</code>) or kept (<code>false</code>).</td></tr><tr><td><code>uses_per_turn</code></td><td><code class="type-pill">int | string</code></td><td>1 to 255, or <code>"unlimited"</code>: how many units one turn may use.</td></tr><tr><td><code>extra_pickups</code></td><td><code class="type-pill">string</code></td><td><code>"keep"</code> or <code>"discard"</code>: units past the turn's uses.</td></tr><tr><td><code>retreat_collect</code></td><td><code class="type-pill">string</code></td><td><code>"activate"</code>, <code>"keep"</code> or <code>"discard"</code>: a pickup during retreat.</td></tr><tr><td><code>placement_collect</code></td><td><code class="type-pill">string</code></td><td><code>"activate"</code> or <code>"keep"</code>: a pickup during worm placement.</td></tr></tbody></table>
+  </article>
+<article class="api-card" id="profile-weapon-settings-record" data-section="profile-weapon-settings" data-contexts="any" data-search="record [weapon_settings.&quot;&lt;weapon id&gt;&quot;.record] named weapon record fields, applied after the weapon&#x27;s own declaration. callbacks, art and raw offsets stay the weapon&#x27;s.">
+    <div class="card-head">
+      <code class="sig">[weapon_settings."&lt;weapon id&gt;".record]</code>
+      <a class="anchor-link" href="#profile-weapon-settings-record" title="Direct link">#</a>
+    </div>
+    <p class="desc">Named <a href="#weapon-records">weapon record</a> fields, applied after the weapon's own declaration. Callbacks, art and raw offsets stay the weapon's.</p>
+  <div class="code-box">
+    <div class="code-bar">
+      <span>TOML</span>
+      <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+    </div>
+    <pre><code><span class="hl-kw">[weapon_settings."stock.grenade".record]</span>
+<span class="hl-builtin">missile</span> = { gravity_pct = <span class="hl-num">150</span>, explosion = { power = <span class="hl-num">60</span> } }</code></pre>
+  </div>
+  </article></div>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#profile-file">&laquo; Profile File</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#lua-component">Component File &raquo;</a></nav></section>
+<section class="doc-section doc-view" id="lua-component" data-view-id="lua-component" data-view-title="Component File">
+        <div class="section-header">
+          <h2>Component File <span class="count-pill">4</span></h2>
+          <p class="section-desc">A component's <code>entry</code> file runs once when a match starts, before <code>wa</code> exists, so it only returns data. Then each selected component's <code>install(ctx)</code> runs with <code>wa</code> ready.</p>
+        </div>
+        <div class="code-box">
+    <div class="code-bar">
+      <span>Lua</span>
+      <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+    </div>
+    <pre><code><span class="hl-kw">return</span> {
+  defaults = {
+    ammo = { round_start = <span class="hl-num">2</span> },
+    delay = <span class="hl-num">1</span>,
+  },
+  install = <span class="hl-kw">function</span>(<span class="hl-builtin">ctx</span>)
+    <span class="hl-builtin">wa</span>.weapons.<span class="hl-fn">replace</span>{ copy_from = <span class="hl-str">"stock.grenade"</span>, name = <span class="hl-str">"Moon Grenade"</span> }
+  <span class="hl-kw">end</span>,
+}</code></pre>
+  </div>
+        <div class="cards-grid"><article class="api-card" id="lua-component-weapon" data-section="lua-component" data-contexts="any" data-search="weapon return { defaults = { ... }, install = function(ctx) ... end } a weapon&#x27;s file returns its defaults, its weapon data, and install. any other key is refused.">
+    <div class="card-head">
+      <code class="sig">return { defaults = { ... }, install = function(ctx) ... end }</code>
+      <a class="anchor-link" href="#lua-component-weapon" title="Direct link">#</a>
+    </div>
+    <div class="ctx-row"><span class="ctx-badge ctx-any" title="Only for a weapon component.">Weapons</span></div>
+    <p class="desc">A weapon's file returns its <code>defaults</code>, its <a href="#table-ctx-data">weapon data</a>, and <code>install</code>. Any other key is refused.</p>
+  </article>
+<article class="api-card" id="lua-component-defaults-function" data-section="lua-component" data-contexts="any" data-search="defaults-function defaults = function(id) ... end for one file that serves several weapons: a function of the weapon id that returns that weapon&#x27;s defaults, or nil.">
+    <div class="card-head">
+      <code class="sig">defaults = function(id) ... end</code>
+      <a class="anchor-link" href="#lua-component-defaults-function" title="Direct link">#</a>
+    </div>
+    <div class="ctx-row"><span class="ctx-badge ctx-any" title="Only for a weapon component.">Weapons</span></div>
+    <p class="desc">For one file that serves several weapons: a function of the weapon id that returns that weapon's defaults, or <code>nil</code>.</p>
+  </article>
+<article class="api-card" id="lua-component-feature" data-section="lua-component" data-contexts="any" data-search="feature return function(ctx) ... end a feature&#x27;s file returns its install function, or { install = function(ctx) ... end }.">
+    <div class="card-head">
+      <code class="sig">return function(ctx) ... end</code>
+      <a class="anchor-link" href="#lua-component-feature" title="Direct link">#</a>
+    </div>
+    <div class="ctx-row"><span class="ctx-badge ctx-any" title="Only for a feature component.">Features</span></div>
+    <p class="desc">A feature's file returns its install function, or <code>{ install = function(ctx) ... end }</code>.</p>
+  </article>
+<article class="api-card" id="lua-component-install" data-section="lua-component" data-contexts="any" data-search="install install(ctx) runs once per match, with wa bound to the component: it registers hooks, claims and the like. features with before_weapons install first, then the weapons in panel order, then the other features.">
+    <div class="card-head">
+      <code class="sig">install(ctx)</code>
+      <a class="anchor-link" href="#lua-component-install" title="Direct link">#</a>
+    </div>
+    <p class="desc">Runs once per match, with <code>wa</code> bound to the component: it registers hooks, claims and the like. Features with <code>before_weapons</code> install first, then the weapons in panel order, then the other features.</p>
+  </article></div>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#profile-weapon-settings">&laquo; Weapon Settings</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#lua-ctx">Install Context &raquo;</a></nav></section>
+<section class="doc-section doc-view" id="lua-ctx" data-view-id="lua-ctx" data-view-title="Install Context">
+        <div class="section-header">
+          <h2>Install Context <span class="count-pill">8</span></h2>
+          <p class="section-desc">What <code>install(ctx)</code> receives: the component, its settings, and the profile's weapons.</p>
+        </div>
+        <div class="code-box">
+    <div class="code-bar">
+      <span>Lua</span>
+      <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+    </div>
+    <pre><code>install = <span class="hl-kw">function</span>(<span class="hl-builtin">ctx</span>)
+  <span class="hl-kw">local</span> fuse = <span class="hl-builtin">ctx</span>.options.fuse
+  <span class="hl-kw">for</span> _, w <span class="hl-kw">in</span> <span class="hl-builtin">ipairs</span>(<span class="hl-builtin">ctx</span>.placed) <span class="hl-kw">do</span>
+    <span class="hl-builtin">wa</span>.<span class="hl-fn">log</span>(w.id .. <span class="hl-str">" at "</span> .. w.position.row)
+  <span class="hl-kw">end</span>
+<span class="hl-kw">end</span></code></pre>
+  </div>
+        <div class="cards-grid"><article class="api-card" id="lua-ctx-id" data-section="lua-ctx" data-contexts="any" data-search="id ctx.id, ctx.bundle, ctx.type the component&#x27;s id, its mod&#x27;s id, and &quot;weapon&quot; or &quot;feature&quot;.">
+    <div class="card-head">
+      <code class="sig">ctx.id, ctx.bundle, ctx.type</code>
+      <a class="anchor-link" href="#lua-ctx-id" title="Direct link">#</a>
+    </div>
+    <p class="desc">The component's id, its mod's id, and <code>"weapon"</code> or <code>"feature"</code>.</p>
+  </article>
+<article class="api-card" id="lua-ctx-options" data-section="lua-ctx" data-contexts="any" data-search="options ctx.options, ctx.option(&quot;&lt;key&gt;&quot;) the component&#x27;s option values, by key. ctx.option raises an error for a key the component doesn&#x27;t have.">
+    <div class="card-head">
+      <code class="sig">ctx.options, ctx.option("&lt;key&gt;")</code>
+      <a class="anchor-link" href="#lua-ctx-options" title="Direct link">#</a>
+    </div>
+    <p class="desc">The component's option values, by key. <code>ctx.option</code> raises an error for a key the component doesn't have.</p>
+  </article>
+<article class="api-card" id="lua-ctx-data" data-section="lua-ctx" data-contexts="any" data-search="data ctx.data the weapon&#x27;s data: its defaults with the profile&#x27;s weapon settings laid over them, field by field. a field left out inherits; an explicit 0 is a value.">
+    <div class="card-head">
+      <code class="sig">ctx.data</code>
+      <a class="anchor-link" href="#lua-ctx-data" title="Direct link">#</a>
+    </div>
+    <div class="ctx-row"><span class="ctx-badge ctx-any" title="Only for a weapon component.">Weapons</span></div>
+    <p class="desc">The weapon's data: its <code>defaults</code> with the profile's weapon settings laid over them, field by field. A field left out inherits; an explicit 0 is a value.</p>
+  </article>
+<article class="api-card" id="lua-ctx-position" data-section="lua-ctx" data-contexts="any" data-search="position ctx.position, ctx.launch_only { row, column } on the panel. a weapon that is only launched (listed in another component&#x27;s launches) has ctx.launch_only = true and no position.">
+    <div class="card-head">
+      <code class="sig">ctx.position, ctx.launch_only</code>
+      <a class="anchor-link" href="#lua-ctx-position" title="Direct link">#</a>
+    </div>
+    <div class="ctx-row"><span class="ctx-badge ctx-any" title="Only for a weapon component.">Weapons</span></div>
+    <p class="desc"><code>{ row, column }</code> on the panel. A weapon that is only launched (listed in another component's <code>launches</code>) has <code>ctx.launch_only = true</code> and no position.</p>
+  </article>
+<article class="api-card" id="lua-ctx-weapons" data-section="lua-ctx" data-contexts="any" data-search="weapons ctx.weapons every placed weapon, by id: { position, data }.">
+    <div class="card-head">
+      <code class="sig">ctx.weapons</code>
+      <a class="anchor-link" href="#lua-ctx-weapons" title="Direct link">#</a>
+    </div>
+    <p class="desc">Every placed weapon, by id: <code>{ position, data }</code>.</p>
+  </article>
+<article class="api-card" id="lua-ctx-placed" data-section="lua-ctx" data-contexts="any" data-search="placed ctx.placed the same weapons as a list in panel order, each with its id. walk this one when order matters: pairs order can differ between machines. for a feature, each entry also has options, its weapon options for that weapon.">
+    <div class="card-head">
+      <code class="sig">ctx.placed</code>
+      <a class="anchor-link" href="#lua-ctx-placed" title="Direct link">#</a>
+    </div>
+    <p class="desc">The same weapons as a list in panel order, each with its <code>id</code>. Walk this one when order matters: <code>pairs</code> order can differ between machines. For a feature, each entry also has <code>options</code>, its weapon options for that weapon.</p>
+  </article>
+<article class="api-card" id="lua-ctx-weapon-options" data-section="lua-ctx" data-contexts="any" data-search="weapon_options ctx.weapon_options the feature&#x27;s weapon options, by weapon id: ctx.weapon_options[&quot;px.double_bazooka&quot;].pool.">
+    <div class="card-head">
+      <code class="sig">ctx.weapon_options</code>
+      <a class="anchor-link" href="#lua-ctx-weapon-options" title="Direct link">#</a>
+    </div>
+    <div class="ctx-row"><span class="ctx-badge ctx-any" title="Only for a feature component.">Features</span></div>
+    <p class="desc">The feature's weapon options, by weapon id: <code>ctx.weapon_options["px.double_bazooka"].pool</code>.</p>
+  </article>
+<article class="api-card" id="lua-ctx-selected" data-section="lua-ctx" data-contexts="any" data-search="selected ctx.selected(&quot;&lt;component id&gt;&quot;) true when the profile selects that component.">
+    <div class="card-head">
+      <code class="sig">ctx.selected("&lt;component id&gt;")</code>
+      <a class="anchor-link" href="#lua-ctx-selected" title="Direct link">#</a>
+    </div>
+    <p class="desc"><code>true</code> when the profile selects that component.</p>
+  </article></div>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#lua-component">&laquo; Component File</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-hooks">Event Hooks (wa.on) &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-hooks" data-view-id="sec-hooks" data-view-title="Event Hooks (wa.on)">
         <div class="section-header">
           <h2>Event Hooks (wa.on) <span class="count-pill">17</span></h2>
@@ -1986,7 +2296,7 @@
 <span class="hl-kw">end</span>)</code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#toml-sprites">&laquo; Sprites &amp; Fog</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-world">World &amp; Magnetism &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#lua-ctx">&laquo; Install Context</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-world">World &amp; Magnetism &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-world" data-view-id="sec-world" data-view-title="World &amp;amp; Magnetism">
         <div class="section-header">
           <h2>World &amp; Magnetism <span class="count-pill">30</span></h2>
