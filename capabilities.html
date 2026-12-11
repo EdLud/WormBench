@@ -5,46 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>WormBench verbs</title>
   <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://github.com/EdLud/WormBench/blob/main/docs/verbs.md" />
+  <link rel="canonical" href="https://edlud.github.io/WormBench/docs.html" />
   <script>
-    // The capabilities matrix is retired: the verb list is docs/verbs.md now.
-    // Old #verb=<key> links land on that verb's heading (GitHub's anchor:
-    // lowercased, punctuation but _ and - dropped), a renamed one on its new
-    // name; #cap=<id> on the top.
+    // The capabilities matrix is retired: the verb list is docs.html now.
+    // Old #verb=<key> links land on that verb's entry: wa.x.y_z is
+    // #fn-wa-x-y-z, worm:x, a:x, object:x and the like their class's member,
+    // a renamed or titled key its new place; anything else, and #cap=<id>,
+    // the overview.
     (function () {
-      var doc = 'https://github.com/EdLud/WormBench/blob/main/docs/verbs.md';
+      var doc = 'docs.html';
       var titled = {
-        'claim': 'claim-fields',
-        'fire-event': 'on_fire--on_click-events',
-        'actor.fields': 'actor-fields',
-        'object.fields': 'object-fields',
-        'data.on_collect': 'dataauto_use',
-        'worm:hurt': 'wormhit',
-        'wa.draw.quads': 'wadrawbrush',
-        'a:despawn': 'aremove',
-        'a:gravity': 'actor-fields',
-        'a:sound': 'wasoundplay',
-        'wa.actors.kind': 'actor-fields',
-        'a:angle': 'agfx',
-        'a:scale': 'agfx',
-        'a:tint': 'agfx',
-        'a:blend': 'agfx',
-        'a:spawn': 'waactorsspawn',
-        'a:cut': 'walandcut',
-        'worm:drop': 'wormrelease',
-        'worm:air_fire': 'dataairborne'
+        'claim': 'table-wa-weapons-replace',
+        'fire-event': 'table-wa-weapons-replace',
+        'actor.fields': 'class-luaactor',
+        'object.fields': 'class-worldhandle',
+        'data.on_collect': 'table-ctx-data',
+        'worm:hurt': 'member-wormentity-hit',
+        'wa.draw.quads': 'fn-wa-draw-brush',
+        'a:despawn': 'member-luaactor-remove',
+        'a:gravity': 'class-luaactor',
+        'a:sound': 'fn-wa-sound-play',
+        'wa.actors.kind': 'class-luaactor',
+        'a:angle': 'member-luaactor-gfx',
+        'a:scale': 'member-luaactor-gfx',
+        'a:tint': 'member-luaactor-gfx',
+        'a:blend': 'member-luaactor-gfx',
+        'a:spawn': 'fn-wa-actors-spawn',
+        'a:cut': 'fn-wa-land-cut',
+        'worm:drop': 'member-wormentity-release',
+        'worm:air_fire': 'table-ctx-data',
+        'worm.fields': 'class-wormentity',
+        'worm.readonly': 'class-wormentity',
+        'wa.math': 'fn-wa-math-sin',
+        'wa.msg': 'enum-wa-msg',
+        'wa.depth': 'enum-wa-depth',
+        'wa.hud.tray': 'fn-wa-hud-tray-add',
+        'wa.hud.utilities': 'fn-wa-hud-utilities-add',
+        'missile.trail.sprite': 'table-wa-weapons-replace',
+        'on.touched': 'table-wa-actors-spawn',
+        'on.contact': 'table-wa-actors-spawn',
+        'on.hit': 'table-wa-actors-spawn',
+        'body.pushed_by': 'table-wa-actors-spawn'
       };
+      var classes = {
+        worm: 'wormentity', a: 'luaactor', object: 'worldhandle', mine: 'worldhandle',
+        grave: 'worldhandle', window: 'windowhandle', light: 'lighthandle', inventory: 'inventorystore'
+      };
+      function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
       var m = /^#verb=(.+)$/.exec(location.hash);
       var anchor = '';
       if (m) {
         var key = m[1];
         try { key = decodeURIComponent(key); } catch (e) {}
-        anchor = titled[key] || key.toLowerCase().replace(/[^\w\- ]/g, '').replace(/ /g, '-');
+        var member = /^([a-z]+)[.:](.+)$/.exec(key);
+        if (titled[key]) anchor = titled[key];
+        else if (/^wa\./.test(key)) anchor = 'fn-' + slug(key);
+        else if (/^data\./.test(key)) anchor = 'table-ctx-data';
+        else if (member && classes[member[1]]) anchor = 'member-' + classes[member[1]] + '-' + slug(member[2]);
       }
       location.replace(anchor ? doc + '#' + anchor : doc);
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=https://github.com/EdLud/WormBench/blob/main/docs/verbs.md" /></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=docs.html" /></noscript>
   <style>
     body { margin: 0; padding: 48px 16px; background: #eef1f4; color: #1a2330; font: 16px/1.5 system-ui, sans-serif; }
     a { color: #0b6e6a; }
@@ -52,7 +74,7 @@
   </style>
 </head>
 <body>
-  <p>The capabilities page is retired. The Lua verb list is now
-    <a href="https://github.com/EdLud/WormBench/blob/main/docs/verbs.md">docs/verbs.md</a>.</p>
+  <p>The capabilities page is retired. The Lua verbs are now in
+    <a href="docs.html">the WormBench Lua reference</a>.</p>
 </body>
 </html>
