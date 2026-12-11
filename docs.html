@@ -405,6 +405,9 @@
     .guide-box ul { margin: 4px 0; padding-left: 18px; }
     .guide-box li { margin: 4px 0; font-size: 12.5px; }
     .guide-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+    .guide-box + .guide-box { margin-top: 12px; }
+    .guide-box h4 { margin: 14px 0 4px; font-size: 12.5px; color: var(--heading); }
+    .guide-box .param-table { margin: 6px 0; }
 
     /* One Turn Lifecycle Box */
     .lifecycle-box {
@@ -754,10 +757,7 @@
   <div class="wiki-shell">
     <div class="layout">
       <aside class="sidebar" id="sidebar">
-        <div class="nav-heading">Guides</div>
-      <a class="nav-link-top" href="#overview">Overview &amp; Directory</a>
-      <a class="nav-link-top" href="#modding-guide">Standard Modding Guide</a>
-      <a class="nav-link-top" href="#contexts">Execution Contexts</a>
+        <a class="nav-link-top" href="#overview">Overview &amp; Directory</a>
 
       <div class="nav-heading">API Functions</div>
       <details class="nav-group" data-nav-group>
@@ -814,6 +814,10 @@
         <summary><a class="nav-group-link" href="#enums">Enumerations</a><span class="nav-group-meta"><span class="nav-count">6</span><span class="nav-chevron" aria-hidden="true">&#9656;</span></span></summary>
         <div class="nav-leaves"><a class="nav-leaf" href="#enum-wa-msg" data-nav-item="wa.msg" data-nav-contexts="any">wa.msg</a><a class="nav-leaf" href="#enum-wa-depth" data-nav-item="wa.depth" data-nav-contexts="any">wa.depth</a><a class="nav-leaf" href="#enum-worldhandle-kind" data-nav-item="worldhandle.kind" data-nav-contexts="any">WorldHandle.kind</a><a class="nav-leaf" href="#enum-wormentity-state-label" data-nav-item="wormentity.state_label" data-nav-contexts="any">WormEntity.state_label</a><a class="nav-leaf" href="#enum-wormentity-set-state" data-nav-item="wormentity.set_state" data-nav-contexts="simulation">WormEntity.set_state</a><a class="nav-leaf" href="#enum-hit-kinds" data-nav-item="hit kinds" data-nav-contexts="any">Hit kinds</a></div>
       </details>
+      <div class="nav-heading">Guides</div>
+      <a class="nav-link-top" href="#modding-guide">Standard Modding Guide</a>
+      <a class="nav-link-top" href="#contexts">Execution Contexts</a>
+      <a class="nav-link-top" href="#weapon-records">Weapon Records</a>
       </aside>
 
       <main class="main" id="mainContent">
@@ -846,6 +850,7 @@
         <div class="dir-quick-links">
           <a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a>
           <a class="wiki-btn" href="#contexts">Execution Contexts &raquo;</a>
+          <a class="wiki-btn" href="#weapon-records">Weapon Records &raquo;</a>
           <a class="wiki-btn" href="#classes">Classes &amp; Handles (14) &raquo;</a>
           <a class="wiki-btn" href="#tables">Spec Tables (16) &raquo;</a>
           <a class="wiki-btn" href="#enums">Enumerations (5) &raquo;</a>
@@ -855,7 +860,7 @@
           <thead><tr><th>Lua API Category</th><th>Functions</th><th>Description</th></tr></thead>
           <tbody><tr><td><a href="#sec-hooks"><strong>Event Hooks (wa.on)</strong></a></td><td>17</td><td>Register callbacks for match ticks, hits, turns, missiles, HUD, and rendering.</td></tr><tr><td><a href="#sec-world"><strong>World &amp; Magnetism</strong></a></td><td>30</td><td>World dimensions, gravity, wind, retreat timer, physics queries, and magnetic fields.</td></tr><tr><td><a href="#sec-land"><strong>Land</strong></a></td><td>4</td><td>Terrain raycasts, solid checks, and cutting/stamping craters.</td></tr><tr><td><a href="#sec-weapons"><strong>Weapons, Missiles &amp; Fire</strong></a></td><td>15</td><td>Weapon overrides, custom weapons, missile launching, and fire entities.</td></tr><tr><td><a href="#sec-actors"><strong>Actors, Worms &amp; Cursor</strong></a></td><td>6</td><td>Spawning/querying LuaActors, worm queries/spawning, and synchronized land cursor.</td></tr><tr><td><a href="#sec-objects"><strong>Match Objects</strong></a></td><td>14</td><td>Crates, mines, oil drums, graves, and world target arrows.</td></tr><tr><td><a href="#sec-draw"><strong>Drawing, Fog &amp; Camera</strong></a></td><td>21</td><td>World-space Direct3D 9 primitives, fog-of-war lights, ripples, and camera follow.</td></tr><tr><td><a href="#sec-hud"><strong>HUD &amp; Panels</strong></a></td><td>19</td><td>HUD text, banners, weapon tray, screen drawing, WA windows, and debug panels.</td></tr><tr><td><a href="#sec-audio"><strong>Audio &amp; Assets</strong></a></td><td>5</td><td>Spatial WAV playback, stock voices, music pitch/tempo, sprites, and asset existence.</td></tr><tr><td><a href="#sec-core"><strong>Inventory, Teams &amp; Core</strong></a></td><td>11</td><td>Virtual inventories, team queries, deterministic RNG, math, logging, and module loading.</td></tr></tbody>
         </table>
-      <nav class="view-pager" aria-label="Section pagination"><span></span><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><span></span><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-hooks">Event Hooks (wa.on) &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="modding-guide" data-view-id="modding-guide" data-view-title="Standard Modding Guide">
         <div class="section-header">
           <h2>Standard Modding Guide</h2>
@@ -943,7 +948,7 @@
           </div>
         </div>
 
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#overview">&laquo; Overview</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#contexts">Execution Contexts &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#enums">&laquo; Enumerations</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#contexts">Execution Contexts &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="contexts" data-view-id="contexts" data-view-title="Execution Contexts">
         <div class="section-header">
           <h2>Where Can Code Run? (Execution Contexts)</h2>
@@ -990,7 +995,7 @@
             <div class="ctx-guide-meta"><strong>Watch out:</strong> None — safe in every execution phase.</div>
           </div>
         </div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#modding-guide">&laquo; Standard Modding Guide</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-hooks">Event Hooks (wa.on) &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#modding-guide">&laquo; Standard Modding Guide</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#weapon-records">Weapon Records &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-hooks" data-view-id="sec-hooks" data-view-title="Event Hooks (wa.on)">
         <div class="section-header">
           <h2>Event Hooks (wa.on) <span class="count-pill">17</span></h2>
@@ -1559,7 +1564,7 @@
 <span class="hl-kw">end</span>)</code></pre>
   </div>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#contexts">&laquo; Execution Contexts</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-world">World &amp; Magnetism &raquo;</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#overview">&laquo; Overview</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#sec-world">World &amp; Magnetism &raquo;</a></nav></section>
 <section class="doc-section doc-view" id="sec-world" data-view-id="sec-world" data-view-title="World &amp;amp; Magnetism">
         <div class="section-header">
           <h2>World &amp; Magnetism <span class="count-pill">30</span></h2>
@@ -11592,8 +11597,142 @@ r:<span class="hl-fn">stop</span>()</code></pre>
       <tbody><tr><td><code>prod</code></td><td><code>prod</code></td><td>Prod. Arms landing damage.</td></tr><tr><td><code>fire</code></td><td><code>fire</code></td><td>Flames. Tumbles the worm.</td></tr><tr><td><code>drill</code></td><td><code>drill</code></td><td>Pneumatic Drill.</td></tr><tr><td><code>bullet</code></td><td><code>bullet</code></td><td>Handgun, Uzi, Shotgun, Minigun.</td></tr><tr><td><code>kamikaze</code></td><td><code>kamikaze</code></td><td>Kamikaze. Arms landing damage.</td></tr><tr><td><code>dragon_ball</code></td><td><code>dragon_ball</code></td><td>Dragon Ball. Arms landing damage.</td></tr><tr><td><code>baseball_bat</code></td><td><code>baseball_bat</code></td><td>Baseball Bat. Arms landing damage.</td></tr><tr><td><code>blow_torch</code></td><td><code>blow_torch</code></td><td>Blow Torch.</td></tr><tr><td><code>fire_punch</code></td><td><code>fire_punch</code></td><td>Fire Punch. Arms landing damage.</td></tr><tr><td><code>arrow</code></td><td><code>arrow</code></td><td>Longbow arrows.</td></tr><tr><td><code>percent</code></td><td><code>percent</code></td><td>Battle Axe. <code>amount</code> is a percentage of health.</td></tr><tr><td><code>taze</code></td><td><code>taze</code></td><td>The shared scripted kind. WA never sees it (it gets the Prod&#39;s kind).</td></tr><tr><td><code>&lt;id&gt;.&lt;name&gt;</code></td><td><code>&lt;id&gt;.&lt;name&gt;</code></td><td>A pack&#39;s own kind (lowercase letters, digits, <code>_</code>). Only that pack may send it; in a component bundle the id is the component&#39;s, not the bundle&#39;s, so the Stone in <code>px.ports</code> sends <code>px.stone.hit</code>.</td></tr><tr><td><code>blast</code></td><td><code>blast</code></td><td>A blast, from an explosion or <code>wa.world.blast</code>.</td></tr><tr><td><code>nonlethal</code></td><td><code>nonlethal</code></td><td>Damage that floors at 1 HP.</td></tr><tr><td><code>poison</code></td><td><code>poison</code></td><td>Poison damage at a turn&#39;s end.</td></tr></tbody>
     </table>
   </article></div>
-      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-hud-message-top">&laquo; Top HUD message options (wa.hud.message_top)</a><a class="pager-home" href="#overview">Directory</a></nav></section>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#table-wa-hud-message-top">&laquo; Top HUD message options (wa.hud.message_top)</a><a class="pager-home" href="#overview">Directory</a><a class="wiki-btn" href="#modding-guide">Standard Modding Guide &raquo;</a></nav></section>
     
+<section class="doc-section doc-view" id="weapon-records" data-view-id="weapon-records" data-view-title="Weapon Records">
+        <div class="section-header">
+          <h2>Weapon Records</h2>
+          <p class="section-desc">A <strong>record</strong> is WA's built-in description of a weapon: how it fires, how its projectiles behave, and which sounds and sprites it uses. WormBench names these settings in Lua tables. The names come from reverse engineering, and some native parameters are still unknown.</p>
+        </div>
+        <div class="guide-box"><p>A Project X <code>.wep</code> file holds this data. Importing one sets the weapon's firing behaviour and a default name; art and Lua behaviour come from the mod's usual declarations and callbacks.</p></div>
+        <div class="guide-box">
+          <h3>Start with an existing weapon</h3>
+          <p>In a weapon component's install function:</p>
+          <div class="code-box">
+              <div class="code-bar">
+                <span>Lua</span>
+                <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              </div>
+              <pre><code><span class="hl-builtin">wa</span>.weapons.<span class="hl-fn">replace</span>{
+  copy_from = <span class="hl-str">"stock.grenade"</span>,
+  name = <span class="hl-str">"Heavy Grenade"</span>,
+  missile = {
+    gravity_pct = <span class="hl-num">150</span>,
+    explosion = { power = <span class="hl-num">60</span>, push_pct = <span class="hl-num">120</span> },
+  },
+}</code></pre>
+            </div>
+          <p>Unspecified settings inherit from the base. Alternatively, use <code>wep = "weapons/example.wep"</code> with a bundle-relative path; <code>wep</code> and <code>copy_from</code> are mutually exclusive. Named settings override the imported values. Profile settings, such as shots and turn-ending behaviour, can apply further overrides for a match (the profile settings).</p>
+          <p>For a complete port, see <a href="https://github.com/EdLud/WormBench-mods/blob/main/px/weapons/chilli_bomb.lua" target="_blank" rel="noopener">Chilli Bomb</a>: its record settings, art and Lua behaviour live in the same weapon module.</p>
+          <p>Choose a base close to the intended behaviour. Several stock weapons share the same <strong>family</strong>:</p>
+          <table class="param-table"><thead><tr><th>Family</th><th>Examples</th><th>Settings</th></tr></thead><tbody><tr><td><code>missile</code></td><td>Bazooka, Grenade, Sheep, Old Woman</td><td><code>missile</code>, <code>clusters</code></td></tr><tr><td><code>gun</code></td><td>Shotgun, Uzi, Minigun, Handgun</td><td><code>gun</code></td></tr><tr><td><code>strike</code></td><td>Air Strike, Napalm Strike</td><td><code>strike</code>, plus <code>missile</code> and <code>clusters</code> for their munitions</td></tr><tr><td><code>mine</code></td><td>Mine</td><td><code>mine</code></td></tr><tr><td><code>special</code></td><td>Fire Punch, Drill, Jet Pack</td><td>Settings specific to that native behaviour</td></tr><tr><td><code>arrow</code>, <code>spray</code></td><td>Longbow, Flame Thrower</td><td>Inherited behaviour; dedicated named parameter groups aren't exposed yet</td></tr></tbody></table>
+          <p>Missiles also have an <code>action</code>: <code>"none"</code>, <code>"homing"</code>, <code>"bounce"</code>, <code>"roam"</code> or <code>"dig"</code>. Use the corresponding settings below. Primary projectiles and cluster bits have independent actions.</p>
+          <p>Setting <code>action = "bounce"</code> alone doesn't make a projectile behave like a Grenade: collision flags, fuse/countdown settings and bounce parameters also contribute. Changing the action can change how WA interprets inherited parameters. For a grenade-like weapon, start with <code>copy_from = "stock.grenade"</code> and change the settings you need.</p>
+          <p>WormBench rejects fields from the wrong family, and action/payload mismatches when those selectors are explicitly supplied in the same declaration.</p>
+        </div>
+        <div class="guide-box">
+          <h3>Values and units</h3>
+          <p>Most numeric fields take whole numbers. <code>_pct</code> means percentage, with <code>100</code> as the reference value; <code>_deg</code> means degrees. Times are milliseconds. Speeds documented in pixels/frame use WA's 50 simulation frames per second. Collision targets use boolean tables. Remaining native bitmasks and effect selectors use integers; inherit them unless you have a tested replacement. Enum fields accept the names shown below or native integer values.</p>
+          <h4>Firing and handling</h4>
+          <table class="param-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>fires.launch_power_pct</code></td><td>Missile launch power. <code>50</code> is 50%; values above 100 are allowed. <code>"charged"</code> or <code>0</code> enables charging on launched/thrown weapons. Placement doesn't become chargeable.</td></tr><tr><td><code>fires.type</code>, <code>fires.method</code></td><td>Native firing-family and method selectors. Normally inherit them from the base.</td></tr><tr><td><code>fires.subtype</code></td><td>Family-dependent native parameter. Selects a special weapon's particular behaviour; no gameplay use has been identified for strikes. Normally inherit it from the base.</td></tr><tr><td><code>fires.creates_projectile</code></td><td>Native firing flag. Its detailed effect isn't fully documented; inherit it.</td></tr><tr><td><code>handling.available_in_caves</code></td><td>Whether the weapon can be used on cavern maps; also controls cave-round ammo/crate exclusion.</td></tr><tr><td><code>handling.remember_selection</code></td><td>Whether WA remembers and may re-equip this weapon between turns. Doesn't enable a crosshair. Weapon data's and the profile's <code>remembered</code> sets it.</td></tr><tr><td><code>handling.shots</code></td><td>Number of uses in a firing sequence, such as the Shotgun's two shots.</td></tr><tr><td><code>handling.ends_turn</code></td><td>Whether using the weapon ends weapon use for the turn.</td></tr><tr><td><code>handling.retreat</code></td><td>Native retreat-time setting in milliseconds; preserve inherited special values unless tested.</td></tr></tbody></table>
+          <h4>Turn utilities</h4>
+          <p><code>utility.effect</code> selects the native effect of a turn utility: <code>"low_gravity"</code>, <code>"fast_walk"</code>, <code>"laser_sight"</code>, <code>"invisibility"</code>, <code>"damage_x2"</code>, <code>"crate_spy"</code>, <code>"double_turn_time"</code> or <code>"crate_shower"</code>. It requires a turn-utility base, such as <code>stock.fast_walk</code>; it doesn't apply to Jet Pack or other specials. Using the weapon toggles its effect for the team; ammo and turn handling remain the weapon's own settings.</p>
+          <p>Use <code>utility = { effect = "scripted" }</code> when Lua supplies the effect, as Wind Changer and Gravity Control do. The native use still completes, without activating a stock utility. This field doesn't configure Auto-Use.</p>
+          <h4>Missiles and explosions</h4>
+          <p>Fields below belong under <code>missile</code> unless another table is named.</p>
+          <table class="param-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>speed_pct</code>, <code>gravity_pct</code>, <code>wind_pct</code></td><td>Multipliers for initial speed, gravity and wind response.</td></tr><tr><td><code>random_motion</code></td><td>Native random-motion parameter.</td></tr><tr><td><code>ends_on_contact</code></td><td>Named targets whose contact ends the projectile and runs its configured payload. Applies before flight as well as during it.</td></tr><tr><td><code>impact_particles</code></td><td>Enables the brief particle trail after impact, as used by Holy Hand Grenade. Preserves collision settings when changed on its own.</td></tr><tr><td><code>collision_shape</code></td><td>Native numeric collision-outline preset; changes physical clearance without resizing the sprite. Inherit it unless you have tested another preset.</td></tr><tr><td><code>alarm_worms</code></td><td>Allows a nearby worm's alarm cry shortly before the primary projectile's timed explosion. Requires a worm within the native proximity limit.</td></tr><tr><td><code>countdown</code>, <code>fuse</code></td><td>Native countdown and explosion timing in milliseconds. Their interaction depends on the base weapon.</td></tr><tr><td><code>explode_on_space</code></td><td>Enables the native Space-triggered action.</td></tr><tr><td><code>burst</code></td><td>Payload: <code>"nothing"</code>, <code>"clusters"</code> or <code>"fire"</code>.</td></tr><tr><td><code>fire.spread_delay_ms</code></td><td>With <code>burst = "fire"</code>, delay before a flame produces the next spreading generation. Native fire checks this in 20 ms steps.</td></tr><tr><td><code>fire.burn_time_ms</code></td><td>With <code>burst = "fire"</code>, nominal settled burn time for ordinary fire. Falling pauses natural decay, and native randomness can shorten the burn. Persistent native fire modes consume this reserve on hits instead. This isn't an exact lifetime from creation; <code>0</code> doesn't mean unlimited.</td></tr><tr><td><code>fire.spread_generations</code></td><td>With <code>burst = "fire"</code>, nonnegative whole number of successive spreading generations. <code>0</code> retains only the initial flames. Each generation may branch into several flames; this isn't a flame count.</td></tr><tr><td><code>fire.decay_mode</code></td><td>With <code>burst = "fire"</code>, <code>"instant"</code> consumes the burn reserve from the moment the fire settles; <code>"at_turn_start"</code> spends a set amount of it at the start of each turn and on each of its hits. Water and other native extinguishing rules still apply.</td></tr><tr><td><code>explosion.power</code></td><td>Explosion damage and radius together, as a WA weapon's power.</td></tr><tr><td><code>explosion.push_pct</code></td><td>Knockback percentage. Zero removes push while retaining explosion power.</td></tr><tr><td><code>explosion.bias</code>, <code>explosion.variation</code></td><td>Native explosion bias and damage variation.</td></tr><tr><td><code>sprite</code>, <code>animation</code></td><td>Flight sprite and native animation selector.</td></tr><tr><td><code>trail = { sprite, power, speed }</code></td><td>Visual trail settings. Trail speed doesn't change projectile speed.</td></tr><tr><td><code>trail.bubbles_per_second</code></td><td>Underwater bubble emission rate, in steps of <code>0.25</code>. <code>0</code> disables emission. Independent of the dry trail settings; homing has its own value under <code>homing.trail</code>.</td></tr><tr><td><code>flight_sound</code></td><td>Native flight sound ID; zero disables it.</td></tr><tr><td><code>launch_sound</code></td><td>Positional sound played once when the primary projectile is created; <code>0</code> disables it. Cluster children don't replay it.</td></tr><tr><td><code>explosion_sound = { enabled, sound, before }</code></td><td>Optional native pre-explosion sound; <code>before</code> is milliseconds.</td></tr></tbody></table>
+          <h4>Missile actions</h4>
+          <p>Port tables omit storage for unselected actions. Shared particles after impact, such as the Holy Hand Grenade effect, are preserved independently of the selected action.</p>
+          <p>These groups belong under <code>missile</code> and require the matching <code>action</code>.</p>
+          <table class="param-table"><thead><tr><th>Group</th><th>Fields and meaning</th></tr></thead><tbody><tr><td><code>bounce</code></td><td><code>bounciness</code>: extra bounce relative to the stock Grenade (<code>0</code>); Banana Bomb uses <code>60</code>. <code>terrain_keep_speed_pct</code>: percentage of speed retained on terrain contact. <code>sound</code>: bounce sound. <code>max_bounces</code>: bounce limit; <code>0</code> leaves the normal fuse behaviour.</td></tr><tr><td><code>bounce</code></td><td><code>hits</code>: named targets for physical collisions, added to <code>ends_on_contact</code>. <code>explosion = { bias, push_pct, power, variation }</code>: the bounce action's contact-explosion parameters.</td></tr><tr><td><code>bounce</code></td><td><code>contact_sides</code>: native contact-side bitmask controlling which contacts count toward the bounce limit and trigger contact explosions. Separate from object collision flags. <code>extra_reverse_chance_pct</code>: percentage chance of an additional horizontal reversal and a kick based on vertical speed, before normal collision processing.</td></tr><tr><td><code>homing</code></td><td><code>kind</code>: <code>"off"</code>, <code>"lock"</code> or <code>"dodge"</code>. <code>arm</code>, <code>time</code>: arming delay and homing duration in milliseconds. <code>sprite</code>, <code>animation</code>, <code>trail = { sprite, power, speed, bubbles_per_second }</code>: presentation during homing.</td></tr><tr><td><code>roam</code></td><td><code>walk_speed</code>: pixels/frame, in steps of <code>0.02</code>. <code>step_height</code>: maximum vertical terrain search in whole pixels, upward or downward, while walking; independent of jump strength. <code>terrain_offset</code>: signed vertical drawing adjustment while grounded. <code>hits</code>: additional ordinary movement collision targets. <code>flight_hits</code>: additional collision targets during steered animal flight. Both retain contacts required by <code>ends_on_contact</code>.</td></tr><tr><td><code>roam.edge_jump</code>, <code>roam.jump</code></td><td>Each takes <code>angle_deg</code>, <code>speed</code>, <code>sound</code>. Speed is nominal pixels/frame, in steps of <code>0.06</code>; WA varies it by roughly one sixth in either direction. Negative native angle values can trigger explosion behaviour.</td></tr><tr><td><code>roam.gas</code></td><td><code>start_delay_ms</code>: nonzero arms an emission countdown; zero leaves it unarmed. <code>poison_power</code>: native poison-message amount. <code>animal_sprite</code>: the emitting animal's pose.</td></tr><tr><td><code>dig</code></td><td><code>sound</code>, <code>dive_sprite</code>, <code>sprite_1</code>, <code>sprite_2</code>, <code>sprite_3</code>: digging sound and native dive/digging art.</td></tr></tbody></table>
+          <p>For roaming Super/Aqua Sheep, <code>sheep.flight_1</code> and <code>sheep.flight_2</code> select the two native flying sprites. Use <code>sheep_sprites</code> for bundle art.</p>
+          <h4>Collision targets</h4>
+          <p>Use boolean tables for <code>ends_on_contact</code>, <code>bounce.hits</code>, <code>roam.hits</code>, <code>roam.flight_hits</code>, <code>gun.hits</code> and <code>mine.detects</code>:</p>
+          <div class="code-box">
+              <div class="code-bar">
+                <span>Lua</span>
+                <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              </div>
+              <pre><code>missile = {
+  ends_on_contact = { worms = <span class="hl-lit">true</span> },
+  bounce = { hits = { land = <span class="hl-lit">true</span> } },
+}</code></pre>
+            </div>
+          <p>This projectile bounces on land and ends on ordinary worm contact. The contact-ending targets always participate in collision checks. An empty <code>hits = {}</code> clears the additional targets; omitted settings inherit the base. Supplying a target table replaces that field's entire target selection: only entries set to <code>true</code> are selected. Omitted or <code>false</code> entries are excluded, rather than preserving individual targets from the base. Changing <code>hits</code> preserves inherited impact particles, and changing <code>impact_particles</code> preserves inherited collision targets.</p>
+          <p>Targets are <code>land</code>, <code>worms</code>, <code>mines</code>, <code>crates</code>, <code>donor_cards</code>, <code>graves</code>, <code>missiles</code>, <code>arrows</code>, <code>objects</code> (oil drums and body actors), <code>water</code> and the legacy <code>canisters</code>. Selection still follows WA's other collision rules.</p>
+          <p><code>worms</code> covers ordinary worms. Frozen worms have separate targets. For exact partial selections, use the following instead of the <code>worms</code> shortcut:</p>
+          <table class="param-table"><thead><tr><th>Target</th><th>Native group</th></tr></thead><tbody><tr><td><code>worms_normal</code></td><td>Standing, walking, ready, jump preparation/descent and parachuting.</td></tr><tr><td><code>worms_acting</code></td><td>Firing, melee, getting up, falling, being hit, dying and related action states.</td></tr><tr><td><code>worms_jumping</code></td><td>Jumping and jetpacking.</td></tr><tr><td><code>worms_roping</code></td><td>Rope and bungee.</td></tr><tr><td><code>worms_frozen</code></td><td>Stationary frozen worms.</td></tr><tr><td><code>worms_frozen_moving</code></td><td>Moving frozen worms.</td></tr></tbody></table>
+          <p>These are WA's existing groups; a worm can change groups during one jump. Don't combine <code>worms</code> with its four constituent ordinary groups in one table. Unmapped imported bits can be preserved with <code>extra_bits</code>; shipped PX masks need no such values.</p>
+          <p><code>wa.weapons.data</code> reads <code>mine.detects</code> back as a number.</p>
+          <h4>Clusters</h4>
+          <p><code>clusters.bit</code> uses the missile body fields and action groups for the child projectile, plus <code>sprite_count</code>. The parent and child can behave differently. The primary header settings <code>collision_shape</code> and <code>alarm_worms</code> have no independent <code>clusters.bit</code> equivalents.</p>
+          <table class="param-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>clusters.count</code></td><td>Number of emitted cluster projectiles.</td></tr><tr><td><code>clusters.angle</code>, <code>clusters.spread</code></td><td>Native emission angle and angular spread; preserve special angle values from the base.</td></tr><tr><td><code>clusters.launch_power_pct</code></td><td>Cluster launch strength relative to 24 pixels/frame.</td></tr><tr><td><code>clusters.power_variation_pct</code></td><td>Random reduction in cluster launch strength, up to this percentage.</td></tr></tbody></table>
+          <p>The two power fields apply to cluster payloads, including the alternate native cluster mode. They don't apply to fire payloads. For fire payloads, use <code>missile.fire</code> for spreading generations, delay, burn reserve and decay mode. The legacy <code>clusters.count</code> and <code>clusters.angle</code> spellings remain writable for compatibility; reading a fire record returns the fire names. Inherit untested native decay-mode numbers from the base.</p>
+          <h4>Guns, mines, strikes and special behaviours</h4>
+          <table class="param-table"><thead><tr><th>Group</th><th>Fields and meaning</th></tr></thead><tbody><tr><td><code>arrow</code></td><td><code>damage</code>: native arrow hit damage (Longbow firing).</td></tr><tr><td><code>baseball_bat</code></td><td><code>damage</code>: hit damage. <code>knockback_scale</code>: multiplier applied to the native firing vector, in steps of <code>0.1</code>.</td></tr><tr><td><code>gun</code></td><td><code>bullets</code>: rounds in the firing sequence. <code>shot_interval_ms</code>: interval between rounds. <code>burst_size</code>: projectiles emitted per round. <code>spread_deg</code>, <code>burst_spread_deg</code>: angular spread, centred on the aim.</td></tr><tr><td><code>gun</code></td><td><code>damage</code>: damage per projectile. <code>hits</code>: named raycast targets. <code>impact_effect</code>: native visual effect selector. <code>explosion = { bias, push_pct, variation }</code>: impact parameters.</td></tr><tr><td><code>mine</code></td><td><code>proximity</code>: detection radius. <code>arm</code>: arming delay in milliseconds. <code>detects</code>: named proximity targets. <code>fuse</code>: triggered fuse in milliseconds. <code>explosion = { bias, push_pct, power }</code>: explosion parameters.</td></tr><tr><td><code>strike</code></td><td><code>count</code>: dropped munitions. <code>spacing</code>: native drop-spacing parameter. <code>plane</code>: native plane sprite. <code>munition</code>: <code>"mines"</code> or <code>"missiles"</code>.</td></tr><tr><td><code>strike</code></td><td><code>munition_speed</code>: initial horizontal speed of dropped munitions along the plane's direction, in pixels/frame, in steps of <code>0.01</code>. Doesn't set the aircraft's speed. <code>plane_sound</code>: native aircraft sound ID; <code>0</code> disables it.</td></tr><tr><td><code>fire_punch</code></td><td><code>damage</code>: hit damage. <code>knockback</code>: victim's hit strength in pixels/frame, in steps of <code>0.1</code>, before native hit modifiers. Applies only to Fire Punch behaviour.</td></tr><tr><td><code>drill</code></td><td><code>duration_ms</code>: Pneumatic Drill duration. <code>damage</code>: damage of each hit.</td></tr><tr><td><code>blow_torch</code></td><td><code>damage</code>: damage of each hit. Applies only to BlowTorch behaviour (<code>fires.subtype = 11</code>).</td></tr><tr><td><code>dragon_ball</code></td><td><code>damage</code>: the ball's hit damage. Applies only to Dragon Ball behaviour (<code>fires.subtype = 3</code>).</td></tr><tr><td><code>jet_pack</code></td><td><code>fuel</code>: native Jet Pack fuel setting, <code>0</code> to <code>255</code>; <code>0</code> means unlimited.</td></tr><tr><td><code>parachute</code></td><td><code>wind_pct</code>: wind response percentage; <code>100</code> is normal and <code>0</code> ignores wind. This doesn't change arrow-key steering or initial momentum.</td></tr></tbody></table>
+        </div>
+        <div class="guide-box">
+          <h3>Sprites and other declarations</h3>
+          <p>Record sprite fields accept stock sprite names or numeric IDs. Bundle artwork uses the separate declarations <code>sprite</code>, <code>cluster_sprite</code>, <code>plane</code>, <code>sheep_sprites</code>, <code>worm_sprites</code> and <code>hold</code>. For example, a bundle's flight sheet goes in top-level <code>sprite</code>, rather than <code>missile.sprite</code>.</p>
+          <p>During weapon installation, <code>missile.trail.sprite</code> also accepts a pack image path, such as <code>"sprites/tele_arrow/trail.png"</code>. Its sheet is loaded for that weapon and written to its native trail field; other weapons keep their own trails. Declare <code>frames</code> in <code>mod.toml</code> for a strip. This installs an image; per-shot <code>wa.weapons.launch</code> overrides still use sprite names or numeric IDs.</p>
+          <p>The weapon name, panel icon, ammo/crate defaults, component options and Lua callbacks also use their own declarations. See the <a href="#modding-guide">modding guide</a>.</p>
+          <p>Profiles may override these same named fields under <code>[weapon_settings."&lt;id&gt;".record]</code>, including stock weapons. Their callbacks and art stay; the change applies only to matches with that profile.</p>
+        </div>
+        <div class="guide-box">
+          <h3>Reading and per-shot overrides</h3>
+          <div class="code-box">
+              <div class="code-bar">
+                <span>Lua</span>
+                <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              </div>
+              <pre><code><span class="hl-kw">local</span> data = <span class="hl-builtin">wa</span>.weapons.<span class="hl-fn">data</span>(<span class="hl-str">"stock.grenade"</span>)
+<span class="hl-kw">local</span> power = data.missile.explosion.power
+<span class="hl-kw">local</span> family = data.fires.as  <span class="hl-com">-- read-only family name</span></code></pre>
+            </div>
+          <p>Use a placed weapon's ID to read its current match record. This includes <code>stock.&lt;name&gt;</code> when that stock weapon is placed; otherwise a stock ID reads the unchanged stock record. Read it once the match weapons are set up. The table is a copy; editing it changes no weapon. It holds only the settings that fit the record's family, action and payload.</p>
+          <p>In a simulation callback with a firing event <code>ev</code>:</p>
+          <div class="code-box">
+              <div class="code-bar">
+                <span>Lua</span>
+                <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              </div>
+              <pre><code><span class="hl-builtin">wa</span>.weapons.<span class="hl-fn">launch</span>{
+  weapon = <span class="hl-str">"stock.grenade"</span>, owner = ev.worm,
+  x = ev.x, y = ev.y, vx = ev.vx, vy = ev.vy,
+  missile = { explosion = { power = <span class="hl-num">30</span> } },
+}</code></pre>
+            </div>
+          <p><code>launch</code> accepts <code>missile</code> and <code>clusters</code> overrides for that shot only. The source must use a compatible missile firing path. Supplied velocity is in pixels/frame; <code>fires.launch_power_pct</code> doesn't scale it again.</p>
+          <p>Scripted children inherit the source weapon's missile settings, independently of <code>clusters.bit</code>. Override child-specific fuse, Space detonation and payload settings in the launch, as <a href="https://github.com/EdLud/WormBench-mods/blob/main/px/weapons/chilli_bomb.lua" target="_blank" rel="noopener">Chilli Bomb</a> does.</p>
+          <p>Settings without a name are reachable through <code>raw</code>, for older ports and experiments. Use the named fields where they exist; a name doesn't mean every native flag and interaction is understood.</p>
+        </div>
+        <div class="guide-box">
+          <h3>Separate projectile records</h3>
+          <p>A gun may use its normal firing sequence to launch a different kind of missile:</p>
+          <div class="code-box">
+              <div class="code-bar">
+                <span>Lua</span>
+                <div class="code-actions"><button type="button" class="copy-btn" data-copy>Copy</button></div>
+              </div>
+              <pre><code><span class="hl-builtin">wa</span>.weapons.<span class="hl-fn">replace</span>{
+  copy_from = <span class="hl-str">"stock.minigun"</span>,
+  gun = {bullets = <span class="hl-num">25</span>},
+  projectile = {
+    copy_from = <span class="hl-str">"stock.grenade"</span>,
+    sprite = <span class="hl-str">"sprites/cloud.png"</span>,
+    missile = {fuse = <span class="hl-num">5000</span>, explosion = {power = <span class="hl-num">0</span>}},
+    clusters = {count = <span class="hl-num">1</span>, bit = {explosion = {power = <span class="hl-num">18</span>}}},
+  },
+  on_fire = <span class="hl-kw">function</span>(ev)
+    <span class="hl-builtin">wa</span>.weapons.<span class="hl-fn">launch</span>{weapon = <span class="hl-builtin">ctx</span>.id, owner = ev.worm,
+      x = ev.x, y = ev.y, vx = <span class="hl-num">8</span>, vy = -<span class="hl-num">4</span>}
+  <span class="hl-kw">end</span>,
+}</code></pre>
+            </div>
+          <p><code>projectile</code> is an internal launch record, with no panel entry or separate ammo. It requires a stock <code>copy_from</code> that builds a missile. Its <code>fires</code>, <code>missile</code>, <code>clusters</code>, <code>sprite</code>, <code>cluster_sprite</code>, <code>sprites</code> and <code>params</code> use the usual declaration format. Handling and callbacks stay on the main weapon. Nested projectiles are not supported. <code>wa.weapons.launch</code> uses this record automatically and applies its per-shot overrides to a private copy; ordinary weapons keep their existing launch behavior. Native gun timing and interruptions remain on the main record. Missile events retain the owning component's id, including native cluster bits. <code>wa.weapons.data</code> reads the main weapon record.</p>
+          <p>Both <code>missile.trail.sprite</code> and <code>clusters.bit.trail.sprite</code> accept pack-relative image paths for scoped native trails. Their art uses the existing visual trail path; no scripted movement or additional simulation actors are needed.</p>
+        </div>
+      <nav class="view-pager" aria-label="Section pagination"><a class="wiki-btn" href="#contexts">&laquo; Execution Contexts</a><a class="pager-home" href="#overview">Directory</a></nav></section>
       </main>
     </div>
   </div>
@@ -11961,16 +12100,12 @@ r:<span class="hl-fn">stop</span>()</code></pre>
       });
 
       window.addEventListener('hashchange', function () {
-        if (location.hash.length > 1) {
-          jumpToId(decodeURIComponent(location.hash.slice(1)), false);
-        } else {
+        if (!(location.hash.length > 1 && jumpToId(decodeURIComponent(location.hash.slice(1)), false))) {
           jumpToId('overview', false);
         }
       });
 
-      if (location.hash.length > 1) {
-        jumpToId(decodeURIComponent(location.hash.slice(1)), false);
-      } else {
+      if (!(location.hash.length > 1 && jumpToId(decodeURIComponent(location.hash.slice(1)), false))) {
         applyViewAndFilters();
       }
     })();
