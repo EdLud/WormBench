@@ -1,561 +1,556 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WormBench — weapon editor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WormBench Wiki — Worms Armageddon Mod Loader &amp; Lua Modding</title>
   <script>
-    (() => {
-      const t = localStorage.getItem("wf-theme");
-      document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    (function () {
+      if (localStorage.getItem('wb_docs_theme') === 'light') {
+        document.documentElement.classList.add('wiki-light');
+      }
     })();
   </script>
   <style>
     :root {
-      --wash-top: #9eb8cc;
-      --sky: #c9dff0;
-      --dirt: #e8e0d0;
-      --panel: #f7f3ea;
-      --ink: #1a2218;
-      --muted: #5a6554;
-      --line: #8a9a7a;
-      --accent: #2f6b3a;
-      --accent-ink: #f7f3ea;
-      --pick: #dce8d4;
-      --input: #fffdf8;
-      --stage-a: #cfc6b4;
-      --stage-b: #e8e0d0;
-      --cat-line: #d5cdb8;
-      --err: #a83228;
-      --radius: 2px;
+      --bg-outer: #081124;
+      --bg-page: #0f1d3a;
+      --bg-inset: #162950;
+      --bg-alt: #132347;
+      --bg-code: #091327;
+      --bg-tab: #122449;
+      --border: #2c4980;
+      --border-strong: #466bb3;
+      --text: #e2eaf6;
+      --muted: #9eb4d6;
+      --heading: #f5c418;
+      --accent: #f25c19;
+      --link: #7ec0ff;
+      --link-visited: #b7a0f5;
+      --link-hover: #f5c418;
+      --btn-bg: #18305e;
+      --btn-hover: #21407a;
+      --note-bg: #13274c;
+      --note-border: #f5c418;
+      --warn-bg: #2a1816;
+      --warn-border: #f25c19;
     }
-    html[data-theme="dark"] {
-      --wash-top: #2a3540;
-      --sky: #1a222a;
-      --dirt: #14181a;
-      --panel: #1c211c;
-      --ink: #e8e4d8;
-      --muted: #9aa392;
-      --line: #3d4a3c;
-      --accent: #4a9a58;
-      --accent-ink: #0e140f;
-      --pick: #273028;
-      --input: #121612;
-      --stage-a: #2a3028;
-      --stage-b: #1a1e18;
-      --cat-line: #2a3028;
-      --err: #ff8d7a;
+    html.wiki-light {
+      --bg-outer: #d6e4f0;
+      --bg-page: #fbf8f1;
+      --bg-inset: #ece5d5;
+      --bg-alt: #f4efe4;
+      --bg-code: #f3eee2;
+      --bg-tab: #e4ebf2;
+      --border: #9fb0c0;
+      --border-strong: #7e92a6;
+      --text: #1c1814;
+      --muted: #544d44;
+      --heading: #c83b00;
+      --accent: #7a3f11;
+      --link: #0645ad;
+      --link-visited: #5a3696;
+      --link-hover: #c83b00;
+      --btn-bg: #e7dfd0;
+      --btn-hover: #dcd1bd;
+      --note-bg: #f6eed8;
+      --note-border: #8c4b16;
+      --warn-bg: #fae9e4;
+      --warn-border: #c83b00;
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font: 500 14px/1.4 "Chakra Petch", sans-serif;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, var(--wash-top) 0%, var(--sky) 18%, var(--dirt) 42%, var(--dirt) 100%);
-      min-height: 100vh;
+      background: var(--bg-outer);
+      color: var(--text);
+      font-family: Verdana, Tahoma, "Segoe UI", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
     }
-    .app { max-width: 1280px; margin: 0 auto; padding: 22px 16px 56px; }
-    .brand {
-      margin: 0 0 8px;
+    code, pre {
+      font-family: Consolas, "Lucida Console", "Courier New", monospace;
     }
-    .logo {
-      display: block;
-      width: min(420px, 100%);
-      height: auto;
+    code {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 0 4px;
+      font-size: 12.5px;
     }
-    h1 {
-      position: absolute;
-      width: 1px;
-      height: 1px;
+    pre {
+      margin: 8px 0 12px;
+      padding: 10px 12px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    pre code {
+      background: none;
+      border: none;
       padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
     }
-    p.lead {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 52rem;
+    a { color: var(--link); text-decoration: none; }
+    a:visited { color: var(--link-visited); }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+
+    .wiki-shell {
+      max-width: 1080px;
+      margin: 12px auto 28px;
+      padding: 0 12px;
     }
-    .bar {
+    .site-banner {
       display: flex;
       flex-wrap: wrap;
-      gap: 0 4px;
       align-items: center;
-      margin: 0 0 18px;
-      font-size: 14px;
-    }
-    .bar a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 600;
-    }
-    .bar a:hover { color: var(--accent); }
-    .bar .sep {
-      color: var(--muted);
-      margin: 0 8px;
-      user-select: none;
-    }
-    .bar .grow { flex: 1; min-width: 12px; }
-    .theme {
-      display: inline-flex;
-      gap: 2px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-    }
-    .theme button {
-      margin: 0;
-      padding: 4px 10px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-size: 16px;
-      line-height: 1;
-      cursor: pointer;
-      border-radius: var(--radius);
-    }
-    .theme button.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-    button.ghost {
-      display: inline-block;
-      background: var(--panel);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 7px 12px;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-    .work {
-      display: grid;
-      grid-template-columns: 200px 1fr 320px;
-      grid-template-rows: auto 1fr;
+      justify-content: space-between;
       gap: 12px;
-      align-items: start;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
     }
-    .work > .tree { grid-column: 1; grid-row: 1; }
-    .work > .editor { grid-column: 2; grid-row: 1; }
-    .work > .lua { grid-column: 2; grid-row: 2; margin-top: 0; }
-    .work > .sprites {
-      grid-column: 3;
-      grid-row: 1 / span 2;
-      align-self: stretch;
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .logo-img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+    .banner-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--heading);
+      margin: 0;
+    }
+    .banner-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .banner-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wiki-btn {
+      padding: 4px 10px;
+      background: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .wiki-btn:hover {
+      background: var(--btn-hover);
+      color: var(--heading);
+      text-decoration: none;
+    }
+
+    .wiki-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 0 10px;
+      background: var(--bg-outer);
+      border-left: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-strong);
+      background: var(--bg-inset);
+      border-top: 1px solid var(--border);
+    }
+    .wiki-tab {
+      display: inline-block;
+      padding: 6px 12px;
+      margin-top: 4px;
+      background: var(--bg-tab);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      font-size: 12.5px;
+      color: var(--link);
+      text-decoration: none;
+    }
+    .wiki-tab:visited { color: var(--link); }
+    .wiki-tab:hover { color: var(--link-hover); text-decoration: underline; }
+    .wiki-tab.active {
+      background: var(--bg-page);
+      color: var(--heading);
+      font-weight: 700;
+      border-color: var(--border-strong);
+      margin-bottom: -1px;
+      padding-bottom: 7px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .wiki-page {
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      padding: 18px 22px 26px;
+    }
+    .wiki-page h1 {
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      font-size: 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      color: var(--heading);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .wiki-page h2 {
+      margin: 22px 0 8px;
+      padding-bottom: 3px;
+      font-size: 17px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--heading);
+      border-bottom: 1px solid var(--border);
+    }
+    .wiki-page h3 {
+      margin: 14px 0 6px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .wiki-tagline {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -6px 0 14px;
+    }
+
+    .infobox {
+      float: right;
+      width: 280px;
+      margin: 0 0 14px 18px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      border-collapse: collapse;
+    }
+    .infobox th {
+      background: var(--bg-inset);
+      color: var(--heading);
+      text-align: center;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 13px;
+    }
+    .infobox td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .infobox td.ib-label {
+      font-weight: 700;
+      width: 40%;
+      color: var(--muted);
+      background: var(--bg-inset);
+    }
+
+    .toc-box {
+      display: inline-block;
+      min-width: 240px;
+      margin: 6px 0 14px;
+      padding: 8px 14px 10px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+      color: var(--heading);
+    }
+    .toc-box ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .toc-box li { margin: 2px 0; }
+
+    .callout {
+      margin: 10px 0 14px;
+      padding: 8px 12px;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--note-border);
+      font-size: 12.5px;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+
+    .wiki-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.5px;
+    }
+    .wiki-table th, .wiki-table td {
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .wiki-table th {
+      background: var(--bg-inset);
+      color: var(--heading);
+      font-weight: 700;
+    }
+    .wiki-table tr:nth-child(even) td {
+      background: var(--bg-alt);
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .portal-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border-strong);
       padding: 12px 14px;
     }
-    label.field {
-      display: block;
-      font-size: 11px;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 10px 0 4px;
+    .portal-box h3 {
+      margin: 0 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      color: var(--heading);
+      font-size: 14px;
     }
-    input, select {
-      width: 100%;
-      background: var(--input);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 6px 8px;
-      font: inherit;
-    }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .meta {
-      margin: 6px 0 0;
-      font: 500 12px/1.35 "IBM Plex Mono", monospace;
+    .portal-box p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
       color: var(--muted);
     }
-    .err { color: var(--err); min-height: 1.2em; margin: 8px 0 0; }
-    button.primary {
-      margin-top: 12px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 9px 14px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
+
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
     }
-    .tree-btn, .tab, .fire, .check, .catalog button, .cat-mode button {
-      cursor: pointer;
-      font: inherit;
-    }
-    .tree h2, .sprites h2, .editor h2, .lua h2 {
-      margin: 0 0 8px;
-      font-size: 11px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
+    .wiki-footer {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
       color: var(--muted);
-      font-weight: 600;
-    }
-    .tree-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: var(--ink);
-      border: 0;
-      border-radius: var(--radius);
-      padding: 6px 7px;
-      margin: 0 0 2px;
-    }
-    .tree-btn.child { padding-left: 16px; }
-    .tree-btn.grand { padding-left: 28px; }
-    .tree-btn.active { background: var(--accent); color: var(--accent-ink); }
-    .tree-btn .meta { color: inherit; opacity: .75; margin: 2px 0 0; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 10px; border: 1px solid var(--line); }
-    .tab {
-      background: transparent;
-      color: var(--ink);
-      border: 0;
-      border-right: 1px solid var(--line);
-      border-radius: 0;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .tab:last-child { border-right: 0; }
-    .tab.active { background: var(--accent); color: var(--accent-ink); }
-    .fires { display: flex; flex-wrap: wrap; gap: 6px; }
-    .fire {
-      background: var(--input);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 6px 10px;
-      font-weight: 600;
-    }
-    .fire.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .mods { display: grid; gap: 6px; margin-top: 10px; }
-    .check {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      padding: 2px 0;
-    }
-    .check input { width: auto; margin: 0; }
-    .check b { font-weight: 600; }
-    .pick-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      margin: 8px 0 0;
-      font-size: 13px;
-    }
-    .pick-row b { font-family: "IBM Plex Mono", monospace; font-weight: 500; }
-    .path-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      background: var(--input);
-    }
-    .path-row {
-      display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 8px;
-      align-items: baseline;
-      font-size: 13px;
-      margin: 0 0 4px;
     }
-    .path-row span { color: var(--muted); min-width: 72px; }
-    .path-row b { font-family: "IBM Plex Mono", monospace; font-weight: 500; }
-    .path-row em { font-style: normal; color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .check .hint { color: var(--muted); font-size: 12px; font-weight: 500; }
-    .count { float: right; color: var(--muted); font-size: 12px; font-weight: 500; }
-    .cat-mode { display: flex; gap: 0; margin: 8px 0; border: 1px solid var(--line); }
-    .cat-mode button {
-      flex: 1;
-      background: transparent;
-      color: var(--ink);
-      border: 0;
-      border-right: 1px solid var(--line);
-      border-radius: 0;
-      padding: 6px 4px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .cat-mode button:last-child { border-right: 0; }
-    .cat-mode button.active { background: var(--accent); color: var(--accent-ink); }
-    .px-more {
-      display: none;
-      width: 100%;
-      margin: 8px 0 0;
-      padding: 6px 10px;
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      font: inherit;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .px-more:not([hidden]) { display: block; }
-    .px-more:hover { color: var(--accent); border-color: var(--accent); }
-    .aim-mode { display: flex; gap: 0; margin: 0 0 10px; border: 1px solid var(--line); }
-    .aim-mode button {
-      flex: 1;
-      background: transparent;
-      color: var(--ink);
-      border: 0;
-      border-right: 1px solid var(--line);
-      border-radius: 0;
-      padding: 6px 4px;
-      font: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .aim-mode button:last-child { border-right: 0; }
-    .aim-mode button.active { background: var(--accent); color: var(--accent-ink); }
-    .aim-preview {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 10px 0;
-      padding: 12px;
-      background: var(--input);
-      border: 1px solid var(--line);
-      image-rendering: pixelated;
-    }
-    .aim-preview canvas { width: 120px; height: 120px; image-rendering: pixelated; }
-    .aim-sliders { display: grid; gap: 8px; margin: 8px 0; }
-    .aim-sliders label { display: grid; grid-template-columns: 72px 1fr 40px; gap: 8px; align-items: center; font-size: 12px; }
-    .aim-sliders input[type="range"] { width: 100%; }
-    .catalog {
-      position: relative;
-      height: 360px;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--input);
-    }
-    .cat-spacer { position: relative; }
-    .catalog > .cat-spacer > button {
-      position: absolute;
-      left: 0;
-      right: 0;
-      display: grid;
-      grid-template-columns: 40px 1fr auto;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      background: transparent;
-      color: var(--ink);
-      text-align: left;
-      border: 0;
-      border-bottom: 1px solid var(--cat-line);
-      padding: 4px 8px;
-    }
-    .catalog button:hover { background: var(--pick); }
-    .catalog button.selected { background: var(--accent); color: var(--accent-ink); }
-    .thumb {
-      display: block;
-      overflow: hidden;
-      flex-shrink: 0;
-      background:
-        linear-gradient(45deg, var(--stage-a) 25%, transparent 25%) 0 0 / 8px 8px,
-        linear-gradient(45deg, var(--stage-b) 25%, var(--stage-a) 0) 4px 4px / 8px 8px;
-    }
-    .thumb img, .stage-clip img {
-      display: block;
-      image-rendering: pixelated;
-      max-width: none;
-      width: auto;
-      height: auto;
-    }
-    .icon-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-      gap: 4px;
-      padding: 6px;
-    }
-    .icon-grid button {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      margin: 0;
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid transparent;
-      border-radius: var(--radius);
-      padding: 6px 4px;
-      font-size: 11px;
-    }
-    .icon-grid button.selected { border-color: var(--accent); background: var(--pick); color: var(--accent); }
-    .icon-grid img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
-    .stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 160px;
-      margin: 8px 0 10px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background:
-        linear-gradient(45deg, var(--stage-a) 25%, transparent 25%) 0 0 / 16px 16px,
-        linear-gradient(45deg, var(--stage-b) 25%, var(--stage-a) 0) 8px 8px / 16px 16px;
-      overflow: hidden;
-    }
-    .stage-clip {
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .catalog img, .stage img, .icon-grid img {
-      pointer-events: none;
-      -webkit-user-drag: none;
-      user-select: none;
-    }
-    .selected-name {
-      margin: 6px 0 0;
-      font: 500 12px/1.35 "IBM Plex Mono", monospace;
-    }
-    .lua { margin-top: 0; }
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      font: 12px/1.45 "IBM Plex Mono", monospace;
-      color: var(--ink);
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      max-height: 420px;
-      overflow: auto;
-    }
-    @media (max-width: 980px) {
-      .work {
-        grid-template-columns: 1fr;
-        grid-template-rows: none;
+
+    @media (max-width: 720px) {
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 14px 0;
       }
-      .work > .tree,
-      .work > .editor,
-      .work > .lua,
-      .work > .sprites {
-        grid-column: auto;
-        grid-row: auto;
-      }
+      .wiki-page { padding: 14px; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="brand">
-      <h1>WormBench</h1>
-      <img class="logo" src="logo.png" alt="WormBench — a modding API for Worms Armageddon" />
-    </div>
-    <div class="bar">
-      <a href="https://github.com/EdLud/WormBench/releases/latest">Download</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/EdLud/WormBench/blob/main/docs/verbs.md">Lua verbs</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/EdLud/WormBench">GitHub</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/reddazxfi/Worm-Forge-Lua-Editor">WF Lua Editor (by Reddaz)</a>
-      <span class="grow"></span>
-      <div class="theme" id="theme">
-        <button type="button" data-theme="light" class="active">☼</button>
-        <button type="button" data-theme="dark">☾</button>
-      </div>
-    </div>
-
-    <p class="lead">Makes a mod of one weapon for WormBench/Mods/. Needs wkLua.dll 0.9.0 or later.</p>
-    <div style="
-  background-color: #fff3cd;
-  color: #000;
-  border: 1px solid #e0b100;
-  padding: 15px;
-  border-radius: 5px;
-  margin: 0 0 18px;
-">
-  ⚠️ Certain weapon combinations are not supported. Ex: mixing the jetpack, the freeze, the chute and the worm select will not work because all of these are very specific use utilities, there is no way to mix them.
-</div>
-
-    <div class="work">
-      <nav class="panel tree">
-        <h2>Tree</h2>
-        <div id="tree"></div>
-      </nav>
-
-      <section class="panel editor">
-        <div class="tabs" id="tabs"></div>
-        <div id="panel"></div>
-        <p class="err" id="error"></p>
-        <button class="primary" id="download" type="button">Download bundle</button>
-      </section>
-
-      <aside class="panel sprites">
-        <h2>Sprite <span class="count" id="sprite-count"></span></h2>
-        <div class="cat-mode">
-          <button type="button" id="mode-stock" class="active" data-catmode="stock">Stock</button>
-          <button type="button" id="mode-px" data-catmode="px">PX</button>
-          <button type="button" id="mode-icon" data-catmode="icon">Icon</button>
+  <div class="wiki-shell">
+    <header class="site-banner">
+      <div class="banner-left">
+        <a class="logo-link" href="./index.html" title="WormBench Main Page">
+          <img class="logo-img" src="https://edlud.github.io/WormBench/logo.png" alt="WormBench Logo" onerror="this.style.display='none'" />
+        </a>
+        <div>
+          <div class="banner-title">WormBench Wiki</div>
+          <div class="banner-sub">Worms Armageddon 3.8.1 Mod Loader &amp; Lua Scripting Reference</div>
         </div>
-        <button type="button" class="ghost" id="add-gifs" style="margin:8px 0 0;width:100%">Add GIF/PNG</button>
-        <input id="gif-files" type="file" accept=".gif,.png,image/gif,image/png" multiple hidden />
-        <input id="filter" placeholder="filter…" style="margin-top:8px" />
-        <p class="selected-name" id="picked">none</p>
-        <div class="stage"><div class="stage-clip" id="stage-clip"><img id="sprite-img" alt="" /></div></div>
-        <div class="catalog" id="catalog"></div>
-        <button type="button" class="px-more" id="px-more" hidden>Show All</button>
-      </aside>
+      </div>
+      <div class="banner-right">
+        <button id="themeBtn" type="button" class="wiki-btn">Switch to 2002 Wiki Light</button>
+        <a class="wiki-btn" href="./docs.html">Open Lua &amp; Modding Docs &raquo;</a>
+      </div>
+    </header>
 
-      <section class="panel lua">
-        <h2>weapons.lua</h2>
-        <pre id="preview"></pre>
-      </section>
-    </div>
+    <nav class="wiki-tabs" aria-label="Wiki navigation">
+      <a class="wiki-tab active" href="./index.html">Main Page</a>
+      <a class="wiki-tab" href="./index.html#install">Install Guide</a>
+      <a class="wiki-tab" href="./docs.html#modding-guide">Modding Guide</a>
+      <a class="wiki-tab" href="./docs.html#overview">Lua API Reference (API 5)</a>
+      <a class="wiki-tab" href="https://reddazxfi.github.io/WormBench-Sol/" target="_blank" rel="noopener">Weapon Studio</a>
+    </nav>
+
+    <main class="wiki-page clearfix">
+      <h1>WormBench</h1>
+      <div class="wiki-tagline">From the WormBench documentation — Worms Armageddon 3.8.1 WormKit Lua mod loader</div>
+
+      <table class="infobox">
+        <tr><th colspan="2">WormBench Quick Info</th></tr>
+        <tr><td class="ib-label">Game</td><td>Worms Armageddon <code>3.8.1</code></td></tr>
+        <tr><td class="ib-label">Module</td><td><code>wkLua.dll</code> (WormKit)</td></tr>
+        <tr><td class="ib-label">Renderer</td><td>Direct3D 9 shader (<code>Renderer=4</code>)</td></tr>
+        <tr><td class="ib-label">Platforms</td><td>Windows 7 SP1+, macOS / Linux (Wine / CrossOver)</td></tr>
+        <tr><td class="ib-label">Lua API</td><td><code>API 5</code> (<code>format_version = 2</code>)</td></tr>
+        <tr><td class="ib-label">Docs</td><td><a href="./docs.html">Modding &amp; Lua Verb Docs</a></td></tr>
+        <tr><td class="ib-label">Weapon Studio</td><td><a href="https://reddazxfi.github.io/WormBench-Sol/" target="_blank" rel="noopener">WormBench Sol Weapon Studio</a></td></tr>
+        <tr><td class="ib-label">Source</td><td><a href="https://github.com/EdLud/WormBench" target="_blank" rel="noopener">GitHub (EdLud/WormBench)</a></td></tr>
+      </table>
+
+      <p>
+        <strong>WormBench</strong> (originally created by ropahektic as WormForge, now maintained by EdLud) is a
+        deterministic WormKit module (<code>wkLua.dll</code>) for <strong>Worms Armageddon 3.8.1</strong>.
+        It lets players install custom weapons, add-ons, and full-colour maps using Lua 5.x scripts and
+        share round settings cleanly via <strong>Profiles</strong>.
+      </p>
+      <p>
+        In an online match, the host's profile and the mods it uses are sent automatically to every peer and archived
+        into the replay, so everyone plays and watches the exact same match rules without manual file swapping.
+      </p>
+
+      <div class="toc-box">
+        <div class="toc-title">Contents</div>
+        <ol>
+          <li><a href="#concepts">Profiles, Mods, Weapons &amp; Add-ons</a></li>
+          <li><a href="#install">Installation Tutorial</a></li>
+          <li><a href="#folders">Files &amp; Folder Layout</a></li>
+          <li><a href="#portals">Documentation &amp; Modding Portals</a></li>
+        </ol>
+      </div>
+
+      <h2 id="concepts">1. Profiles, Mods, Weapons &amp; Add-ons</h2>
+      <table class="wiki-table">
+        <thead>
+          <tr><th>Term</th><th>What it is</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mod</strong> (<code>bundle</code>)</td>
+            <td>A folder inside <code>WormBench/Mods/</code> (installed from the loader's online list or copied manually) containing <code>mod.toml</code>, Lua scripts, and optional sprites/sounds. Installing a mod changes nothing until a profile selects it.</td>
+          </tr>
+          <tr>
+            <td><strong>Weapon</strong></td>
+            <td>A single entry placed on the weapon panel — either a stock WA weapon (<code>stock.bazooka</code>) or a mod weapon (<code>px.javelin</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Add-on</strong> (<code>feature</code>)</td>
+            <td>Changes match rules, HUD, or effects without taking a weapon slot (e.g., Highlander rules, custom HUDs, weather).</td>
+          </tr>
+          <tr>
+            <td><strong>Profile</strong></td>
+            <td>WormBench's equivalent of a <code>.wsc</code> scheme, saved at <code>WormBench/Profiles/&lt;name&gt;.toml</code>. It defines which weapons sit on the panel, their ammo/delay/crate settings, which add-ons run, and crate odds.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="install">2. Installation Tutorial</h2>
+      <div class="callout warn">
+        <strong>System Requirements:</strong> Worms Armageddon <strong>3.8.1</strong> on Windows 7 SP1 or later
+        (or macOS/Linux via Wine or CrossOver). Windows Vista and older can't load <code>wkLua.dll</code>
+        (WA will fail with <code>Error 0000007F</code>). Only Direct3D 9 shader mode (<code>Renderer=4</code>) is supported.
+      </div>
+
+      <ol>
+        <li>
+          <strong>Enable WormKit &amp; D3D9 Renderer in Worms Armageddon:</strong><br />
+          Make sure WormKit loading is enabled in your WA 3.8.1 installation and set WA's graphics renderer to
+          <strong>Direct3D 9 (shader)</strong> (<code>Renderer=4</code> in WA settings).
+        </li>
+        <li>
+          <strong>Download &amp; place <code>wkLua.dll</code>:</strong><br />
+          Download the latest release of <code>wkLua.dll</code> and place it directly inside your Worms Armageddon folder,
+          right next to <code>WA.exe</code>.
+        </li>
+        <li>
+          <strong>Launch WA &amp; check the WormBench loader:</strong><br />
+          Start Worms Armageddon. Open the WormBench loader inside the game and ensure <strong>WormBench enabled</strong>
+          is selected (saved in <code>WormBench/wormbench.toml</code>). Changes to that switch take effect after closing and
+          reopening WA.
+        </li>
+        <li>
+          <strong>Install Mods:</strong><br />
+          Use the loader's online catalogue to download mods directly, or copy mod folders by hand into
+          <code>WormBench/Mods/&lt;mod_name&gt;/</code> next to <code>WA.exe</code>.
+        </li>
+        <li>
+          <strong>Choose or build a Profile:</strong><br />
+          While WormBench is enabled, a profile controls every round (without one, WA starts on stock <em>Intermediate</em>).
+          Pick a bundled profile or build your own in the loader's <strong>Manage Weapon Panel</strong> and <strong>Manage Scheme (.WSC)</strong> pages.
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>Playing with non-WormBench players:</strong> Hosts with WormBench enabled can't start rounds with
+        ordinary WA peers or players on a different WormBench build. Deselect <strong>WormBench enabled</strong> and restart WA
+        when playing standard unmodded games; re-enable it when watching WormBench replays so mods load properly.
+      </div>
+
+      <h2 id="folders">3. Files &amp; Folder Layout</h2>
+      <pre><code>Worms Armageddon/
+├── WA.exe
+├── wkLua.dll                  &lt;-- WormBench WormKit module
+├── wkLua.log                  &lt;-- Runtime &amp; mod log (check here if something fails)
+└── WormBench/
+    ├── wormbench.toml         &lt;-- Global config (enabled switch + working profile)
+    ├── Mods/                  &lt;-- Installed mod bundles (each with mod.toml)
+    ├── Profiles/              &lt;-- Saved user profiles (&lt;name&gt;.toml)
+    ├── Network/               &lt;-- Downloaded match bundles from hosts
+    ├── Replays/               &lt;-- Archived replay mod data
+    └── Backups/               &lt;-- Automatic backups when repairing profiles or replacing packs</code></pre>
+
+      <h2 id="portals">4. Documentation &amp; Modding Portals</h2>
+      <div class="portal-grid">
+        <div class="portal-box">
+          <h3>Modding Guide &amp; Lua API Reference</h3>
+          <p>
+            Learn the <code>mod.toml</code> bundle format, component options, lockstep determinism rules,
+            and browse all 156 Lua verbs, 17 handle classes, 18 spec tables, and 5 enums.
+          </p>
+          <a class="wiki-btn" href="./docs.html#modding-guide">Read Modding Guide &raquo;</a>
+          <a class="wiki-btn" href="./docs.html#overview">Browse Lua API (API 5) &raquo;</a>
+        </div>
+        <div class="portal-box">
+          <h3>WormBench Sol Weapon Studio</h3>
+          <p>
+            Inspect and edit stock or custom weapon records visually, configure weapon panel layouts,
+            and export settings for WormBench profiles.
+          </p>
+          <a class="wiki-btn" href="https://reddazxfi.github.io/WormBench-Sol/" target="_blank" rel="noopener">Open Weapon Studio &raquo;</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="wiki-footer">
+      <span>WormBench Wiki — MIT License</span>
+      <span><a href="./docs.html">Lua API Documentation</a> · <a href="https://github.com/EdLud/WormBench" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/omggif@1.0.10/omggif.js"></script>
-  <script src="editor.min.js?v=web44"></script>
+
   <script>
-    (() => {
-      const root = document.documentElement;
-      const box = document.getElementById("theme");
-      const sync = (theme) => {
-        root.setAttribute("data-theme", theme);
-        localStorage.setItem("wf-theme", theme);
-        box.querySelectorAll("button").forEach((b) => {
-          b.classList.toggle("active", b.dataset.theme === theme);
-        });
-      };
-      sync(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
-      box.addEventListener("click", (ev) => {
-        const btn = ev.target.closest("button[data-theme]");
-        if (!btn) return;
-        sync(btn.dataset.theme);
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+      function syncLabel() {
+        btn.textContent = root.classList.contains('wiki-light')
+          ? 'Switch to WA Navy'
+          : 'Switch to 2002 Wiki Light';
+      }
+      syncLabel();
+      btn.addEventListener('click', function () {
+        root.classList.toggle('wiki-light');
+        localStorage.setItem('wb_docs_theme', root.classList.contains('wiki-light') ? 'light' : 'navy');
+        syncLabel();
       });
     })();
   </script>
