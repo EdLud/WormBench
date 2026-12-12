@@ -12,7 +12,7 @@ WormBench is a Lua modding layer for WA 3.8.1 that lets you code custom weapon a
 
 [Troubleshooting, Requirements and compatibility](docs/requirements.md)
 
-<a href="https://edlud.github.io/WormBench/docs.html">Lua verbs and modding guide</a>
+<a href="https://edlud.github.io/WormBench/docs.html">Modding Reference</a>
 
 <a href="https://github.com/EdLud/WormBench-engine">Engine Repo (Closed Source)</a> 
 
