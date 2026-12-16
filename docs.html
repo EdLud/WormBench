@@ -410,6 +410,7 @@
     .wf-lib-note { margin: 12px 0 0; padding: 8px 12px; border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--bg-inset); font-size: 12.5px; }
     .guide-box + .guide-box { margin-top: 12px; }
     .nav-heading.nav-file { text-transform: none; letter-spacing: 0; }
+    .search-wrap.nav-search { max-width: none; margin: 6px 0 4px; }
     .section-header + .code-box { margin-bottom: 12px; }
     .guide-box h4 { margin: 14px 0 4px; font-size: 12.5px; color: var(--heading); }
     .guide-box .param-table { margin: 6px 0; }
@@ -763,6 +764,9 @@
     <div class="layout">
       <aside class="sidebar" id="sidebar">
         <a class="nav-link-top" href="#overview">Overview</a>
+        <div class="search-wrap nav-search">
+          <input id="searchBox" class="search-input" type="search" placeholder="Search functions and keys (press /)" />
+        </div>
 
       <div class="nav-heading nav-file">mod.toml</div>
       <details class="nav-group" data-nav-group>
@@ -12406,8 +12410,8 @@ r:<span class="hl-fn">stop</span>()</code></pre>
   <script>
     (function () {
       var root = document.documentElement;
-      // The theme switch and the search box are off for now; their code
-      // stays for when the controls come back.
+      // The theme switch is off for now; its code stays for when the
+      // control comes back.
       var themeBtn = document.getElementById('themeBtn');
       function syncThemeLabel() {
         themeBtn.textContent = root.classList.contains('wiki-light')
@@ -12763,6 +12767,24 @@ r:<span class="hl-fn">stop</span>()</code></pre>
           applyViewAndFilters();
           searchBox.blur();
         }
+      });
+
+      // Left/right arrows follow the current section's pager links.
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var el = document.activeElement;
+        if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+        if (searchBox.value.trim() || activeFilter !== 'all') return;
+        var view = document.querySelector('.doc-view[data-view-id="' + CSS.escape(currentViewId) + '"]');
+        var pager = view && view.querySelector(':scope > .view-pager');
+        if (!pager) return;
+        var link = e.key === 'ArrowLeft' ? pager.firstElementChild : pager.lastElementChild;
+        if (!link || link.tagName !== 'A' || link.classList.contains('pager-home')) return;
+        var href = link.getAttribute('href') || '';
+        if (href.length < 2) return;
+        e.preventDefault();
+        jumpToId(decodeURIComponent(href.slice(1)), true);
       });
 
       window.addEventListener('hashchange', function () {
