@@ -1,0 +1,12 @@
+# WormBench releases for the in-game updater. Written by tools/publish-dll.py;
+# signed (releases.toml.sig), so never edited by hand.
+schema = 1
+withdrawn = []
+
+[[release]]
+build = "20261225-v1.1.0-rc1"
+channel = "test"
+file = "20261225-v1.1.0-rc1/wkLua.dll"
+sha256 = "fac82eeed5057b2ff27ccf9a4e53cd18321db1262e7957138ae5f7e702bcd321"
+size = 12960256
+notes = "1.1.0 release candidate 1, for testers"

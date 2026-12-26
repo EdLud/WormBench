@@ -1,0 +1,2 @@
+# Ed25519 signature of releases.toml by the WormBench release key.
+3b65a7616418f687e9b06b2d1b391feefa97cae387e868315afe8197aa9670825219349540d96dada4b62839cab4d1ecce0c0ba8588eb2664a394dce6f4b4e03
