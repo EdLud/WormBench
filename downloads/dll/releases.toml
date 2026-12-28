@@ -10,3 +10,11 @@ file = "20261225-v1.1.0-rc1/wkLua.dll"
 sha256 = "fac82eeed5057b2ff27ccf9a4e53cd18321db1262e7957138ae5f7e702bcd321"
 size = 12960256
 notes = "1.1.0 release candidate 1, for testers"
+
+[[release]]
+build = "20261227-v1.1.0-rc2"
+channel = "test"
+file = "20261227-v1.1.0-rc2/wkLua.dll"
+sha256 = "cd5f1391da8fd625cc768ecd6abb244572e2005ba50d1f229deb63034ab7e4a0"
+size = 12973056
+notes = "1.1.0 release candidate 2, for testers"
