@@ -1,7 +1,7 @@
 # WormBench releases for the in-game updater. Written by tools/publish-dll.py;
 # signed (releases.toml.sig), so never edited by hand.
 schema = 1
-withdrawn = []
+withdrawn = ["20261227-v1.1.0-rc2"]
 
 [[release]]
 build = "20261225-v1.1.0-rc1"
