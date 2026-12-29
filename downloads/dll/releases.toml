@@ -34,3 +34,11 @@ file = "20261229-v1.1.0-rc4/wkLua.dll"
 sha256 = "a495751c76cff340d33e8c0c5d88e4ac115c41f4be56ccfe4678b469c8c31a98"
 size = 13060608
 notes = "1.1.0 release candidate 4, for testers"
+
+[[release]]
+build = "20261229-v1.1.0"
+channel = "stable"
+file = "20261229-v1.1.0/wkLua.dll"
+sha256 = "ba7b7ae166b89c5f9b753bb64d4e6d72f59ca1814f9e916bd51f08cfee2d3991"
+size = 13060608
+notes = "The 1.1.0 release."
