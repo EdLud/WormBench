@@ -26,3 +26,11 @@ file = "20261229-v1.1.0-rc3/wkLua.dll"
 sha256 = "bc43b7ffccd2662292f395e3e99e6840cfcafbd8884b7cf73e8e338a209ad227"
 size = 13045760
 notes = "1.1.0 release candidate 3, for testers: fixes a freeze at the match start on the Mac, adds respawn zones on maps and a Version menu"
+
+[[release]]
+build = "20261229-v1.1.0-rc4"
+channel = "test"
+file = "20261229-v1.1.0-rc4/wkLua.dll"
+sha256 = "a495751c76cff340d33e8c0c5d88e4ac115c41f4be56ccfe4678b469c8c31a98"
+size = 13060608
+notes = "1.1.0 release candidate 4, for testers"

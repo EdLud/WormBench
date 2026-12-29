@@ -1,0 +1,2 @@
+# Ed25519 signature of 20261229-v1.1.0-rc4's wkLua.dll by the WormBench release key.
+cbaaccf55d05a37f10b497d107a7f9f3b2a03962a3bb290c7cba8b94089c43a14696a93ad0062104ca31a3baeeb1fae2fea7a9ab5e8a3c61a318e7165bbbbd0c
