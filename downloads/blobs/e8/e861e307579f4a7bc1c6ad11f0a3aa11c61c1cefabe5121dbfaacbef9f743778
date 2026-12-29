@@ -1,0 +1,845 @@
+# Core utilities: a collection of features that could fit a diverse set of schemes
+id = "core.utilities"
+name = "Core utilities"
+version = "0.28.6"
+author = "WormBench"
+api_version = 5
+format_version = 2
+dependencies = ["wf.sdk"]
+
+# Installing this mod retires the older Fog of war and Cursor Suite mods.
+replaces = ["core.fog", "example.cursor_suite"]
+
+# This add-on turns on the fog of war
+[fog]
+enable = true
+[[components]]
+
+id = "core.utilities"
+type = "feature"
+name = "Utilities"
+description = "A collection of features that could fit a diverse set of schemes"
+entry = "features/utilities.lua"
+deprecated_options = ["grave_gravity"]
+credits = "ExTurnSide, Live HP and Damage numbers by reddaz, Agility by Zed and 0rang3 (port by reddaz), Changing wind by PyroMan"
+
+[[components.options]]
+key = "heal_per_turn"
+type = "int"
+default = 0
+min = 0
+max = 500
+label = "Heal at turn start (HP)"
+description = "Heals the worm by the set amount at the start of its turn."
+
+[[components.options]]
+key = "ex_turn_side"
+type = "bool"
+default = false
+label = "ExTurnSide"
+description = "Left and right turn the worm during jumps, flights and other actions."
+
+[[components.options]]
+key = "agility"
+type = "bool"
+default = false
+label = "Agility"
+description = "The arrow keys steer the worm a little in the air."
+
+[[components.options]]
+key = "parkour"
+type = "bool"
+default = false
+label = "Parkour"
+description = "In the air, Enter kicks the worm off a wall within 20 pixels and Backspace bunny-hops it off the land below."
+
+[[components.options]]
+key = "fast_aim"
+type = "bool"
+default = false
+label = "Fast aim"
+description = "Holding Shift while aiming makes the aim faster"
+
+[[components.options]]
+key = "fast_aim_speed"
+type = "int"
+default = 200
+min = 1
+max = 400
+label = "Fast aim speed (%)"
+description = "Aim speed with Shift held, as percentage."
+
+[[components.options]]
+key = "live_hp"
+type = "bool"
+default = false
+label = "Live HP"
+description = "Subtract health from damaged worms immediately"
+
+[[components.options]]
+key = "instant_death"
+type = "choice"
+choices = ["off", "settled", "in_flight"]
+# Until 0.8.0 a switch: profiles saved with true die when settled.
+from_bool = ["off", "settled"]
+default = "off"
+label = "Instant Death"
+description = "off: normal behaviour, settled: once the worm is still it immediately triggers its death animation, in_flight: immediately dies when reaching 0"
+
+[[components.options]]
+key = "collect_viewer"
+type = "bool"
+default = false
+label = "Collect viewer"
+description = "Pop-up icon on collecting a crate"
+
+[[components.options]]
+key = "kill_counter"
+type = "bool"
+default = false
+label = "Kill counter"
+description = "Shows the number of kills an individual worm has acquired. Useful for Highlander"
+
+[[components.options]]
+key = "damage_numbers"
+type = "bool"
+default = false
+label = "Damage numbers"
+description = "Damage and healing float over the worm, Worms Reloaded style."
+
+[[components.options]]
+key = "damage_numbers_side"
+type = "choice"
+choices = ["alternate", "facing", "random"]
+default = "alternate"
+label = "Damage number side"
+description = "Where the damage numbers are spawned."
+
+[[components.options]]
+key = "fps_counter"
+type = "bool"
+default = false
+label = "FPS counter"
+description = "Enables an FPS counter"
+
+[[components.options]]
+key = "disable_zoom"
+type = "bool"
+default = false
+label = "Disable zoom"
+description = "Every player sees the match at 1x, whatever their zoom setting."
+
+[[components.options]]
+key = "panel_highlight"
+type = "bool"
+default = false
+label = "Panel highlight"
+description = "A small green square marks each weapon on the panel that doesn't end the turn. Leave it off when the scheme has Weapon Use Doesn't End Turn."
+
+[[components.options]]
+key = "rope_counter"
+type = "bool"
+default = false
+label = "Rope counter"
+description = "Counts each team's Ninja Rope shots above the turn timer. Useful for races."
+
+[[components.options]]
+key = "changing_wind"
+type = "bool"
+default = false
+label = "Changing wind"
+description = "During turns the wind moves to a new random strength every 10 to 20 seconds."
+
+[[components.options]]
+key = "normal_grave_gravity"
+type = "bool"
+default = false
+label = "Force normal grave gravity"
+description = "Graves fall by normal gravity even if the scheme uses RubberWorm gravity."
+
+# +N Seconds: extra turn time from utility crates.
+# instant utilities.
+[[components]]
+
+id = "utilities.plus_ten"
+type = "weapon"
+name = "+N Seconds"
+description = "Adds N seconds to the turn of the collecting / activating player"
+entry = "weapons/plus_n.lua"
+icon = "sprites/plus_n.png"
+default_position = { row = "utility", column = 6 }
+
+[[components.options]]
+key = "seconds"
+type = "int"
+default = 10
+min = 1
+max = 500
+label = "Seconds added"
+description = "Time added by each activated unit."
+
+# Bullet Time: the world in slow motion while the worm keeps its speed, fired
+# like +N Seconds.
+[[components]]
+
+id = "utilities.bullet_time"
+type = "weapon"
+name = "Bullet Time"
+description = "Slows down everything except the active worm (including the turn timer)"
+entry = "weapons/bullet_time.lua"
+icon = "sprites/bullet_time.png"
+default_position = { row = "utility", column = 7 }
+# The music always slows with the world.
+deprecated_options = ["music"]
+
+[[components.options]]
+key = "world_speed"
+type = "int"
+default = 40
+min = 10
+max = 90
+label = "World speed (%)"
+description = "How fast the world is during Bullet Time"
+
+[[components.options]]
+key = "worm_speed"
+type = "int"
+default = 100
+min = 10
+max = 400
+label = "Worm speed (%)"
+description = "How fast the worm moves during Bullet Time, in percent"
+
+[[components.options]]
+key = "seconds"
+type = "int"
+default = 20
+min = 1
+max = 60
+label = "Duration (s)"
+description = "How long Bullet Time lasts, in real seconds."
+
+[[components.options]]
+key = "tab"
+type = "bool"
+default = true
+label = "Activate with Tab"
+description = "Enables the tab key to launch bullet time if worm select isn't active"
+[[components]]
+
+id = "core.fog"
+type = "feature"
+name = "Fog of war"
+description = "Select this add-on in a profile to play with fog."
+entry = "features/fog.lua"
+credits = "wkFOW"
+
+[[components.options]]
+key = "circle_radius"
+type = "int"
+default = 250
+min = 0
+max = 700
+label = "Circle radius"
+description = "Awareness circle around worms, in pixels, independent of aim."
+
+[[components.options]]
+key = "cone_width"
+type = "int"
+default = 45
+min = 45
+max = 360
+label = "Cone width"
+description = "Width of the aim-directed view cone, in degrees. 360 is a full circle."
+
+[[components.options]]
+key = "cone_length"
+type = "int"
+default = 0
+min = 0
+max = 700
+label = "Cone length"
+description = "Reach of the aim-directed view cone, in pixels. Only the worm whose turn it is has one, while it holds a weapon with a crosshair. 0 means no cone."
+
+[[components.options]]
+key = "shadow_cast"
+type = "bool"
+default = true
+label = "Shadow casting"
+description = "Terrain blocks worms' and animals' vision. Off lights the full circle, whatever the terrain."
+
+[[components.options]]
+key = "discover"
+type = "choice"
+choices = ["off", "texture", "live", "premapped"]
+default = "texture"
+label = "Terrain memory"
+description = "What players see of terrain out of sight. off: nothing. texture: the land as last seen. live: the land as it is now. premapped: the walls of the whole map from the start."
+
+[[components.options]]
+key = "view_ownership"
+type = "choice"
+choices = ["alliance", "active", "everyone"]
+default = "alliance"
+label = "Vision ownership"
+description = "Whose vision players see. alliance: their alliance. active: the active worm only. everyone: everyone."
+
+[[components.options]]
+key = "animal_circle_radius"
+type = "int"
+default = 150
+min = 0
+max = 700
+label = "Animal circle radius"
+description = "Awareness circle around every animal, in pixels. 0 means animals see nothing."
+
+[[components.options]]
+key = "animal_cone_length"
+type = "int"
+default = 0
+min = 0
+max = 700
+label = "Animal cone length"
+description = "Reach of an animal's view cone, in pixels. 0 means no cone."
+
+[[components.options]]
+key = "animal_cone_width"
+type = "int"
+default = 45
+min = 45
+max = 360
+label = "Animal cone width"
+description = "Width of an animal's view cone, in degrees. 360 is a full circle."
+
+[[components.options]]
+key = "proj_circle"
+type = "int"
+default = 5
+min = 0
+max = 700
+label = "Projectile circle"
+description = "Extra pixels of awareness outside each projectile's live sprite bounds."
+
+[[components.options]]
+key = "proj_cone_length"
+type = "int"
+default = 0
+min = 0
+max = 700
+label = "Projectile cone length"
+description = "Reach of a projectile's view cone, in pixels. 0 means no cone."
+
+[[components.options]]
+key = "proj_cone_width"
+type = "int"
+default = 45
+min = 45
+max = 360
+label = "Projectile cone width"
+description = "Width of a projectile's view cone, in degrees. 360 is a full circle."
+
+[[components.options]]
+key = "proj_shadow_cast"
+type = "bool"
+default = false
+label = "Projectile shadow casting"
+description = "Shadow casting for projectiles' light: terrain blocks it."
+
+[[components.options]]
+key = "proj_ownership"
+type = "choice"
+choices = ["everyone", "active"]
+default = "everyone"
+label = "Projectile vision"
+description = "Projectile light ownership: everyone, or only the alliance that fired it."
+
+[[components.options]]
+key = "explosion_circle"
+type = "int"
+default = 40
+min = 0
+max = 700
+label = "Explosion circle"
+description = "Temporary light radius after explosions."
+
+[[components.options]]
+key = "explosion_ownership"
+type = "choice"
+choices = ["everyone", "active"]
+default = "everyone"
+label = "Explosion vision"
+description = "Explosion light ownership: everyone, or only the active alliance."
+
+[[components.options]]
+key = "explosion_shadow_cast"
+type = "bool"
+default = true
+label = "Explosion shadow casting"
+description = "Shadow casting for explosions' light: terrain blocks it. Off lights the full circle."
+
+[[components.options]]
+key = "crate_circle"
+type = "int"
+default = 20
+min = 0
+max = 700
+label = "Crate circle"
+description = "Light around every crate, in pixels, seen by everyone."
+
+[[components.options]]
+key = "crate_shadow_cast"
+type = "bool"
+default = true
+label = "Crate shadow casting"
+description = "Shadow casting for crates' light: terrain blocks it. Off lights the full circle."
+
+[[components.options]]
+key = "spectator_mode"
+type = "bool"
+default = true
+label = "Reveal map for spectators"
+description = "Reveal the whole map to spectators and alliances with no surviving worms."
+
+[[components.options]]
+key = "camera_follow"
+type = "choice"
+choices = ["everything", "all but enemies", "only my side"]
+default = "all but enemies"
+label = "Camera follows"
+description = "everything: normal camera. all but enemies: never the enemies' worms, cursor or shots, so the camera can't give them away; crates, barrels, fire and explosions still pull it. only my side: not those either, only your side's worms, cursor and shots."
+
+[[components.options]]
+key = "hide_enemy_hud"
+type = "bool"
+default = true
+label = "Hide enemy labels and arrows"
+description = ""
+
+[[components.options]]
+key = "hide_enemy_pan"
+type = "bool"
+default = true
+label = "Centre sounds on enemy turns"
+description = "During another side's turn, every sound plays from the middle, so you can't tell by ear where it happened."
+
+[[components.options]]
+key = "placement_vision"
+type = "bool"
+default = false
+label = "Reveal map during placement"
+description = "Map visible during manual worm placement. Useful for races."
+
+[[components.options]]
+key = "fog_floor"
+type = "int"
+default = 0
+min = 0
+max = 100
+label = "Minimum brightness (%)"
+description = "Fog brightness floor, percent. 0 is full darkness; higher values lift the whole map toward visibility."
+
+# CPU teams: computer teams fire the profile's weapons, not only WA's own.
+[[components]]
+
+id = "core.cpu_teams"
+type = "feature"
+name = "CPU teams"
+description = "Computer teams fire the profile's weapons in place of WA's AI. Each turn the team fires 1 to 3 weapons picked at random, aimed at the nearest enemies, with a pause before each, then passes the turn. A second or third weapon needs \"shot doesn't end turn\" in the scheme."
+entry = "features/cpu_teams.lua"
+
+[[components.weapon_options]]
+key = "cpu"
+type = "bool"
+default = true
+label = "Computer teams fire it"
+description = "Off keeps computer teams from firing this weapon."
+
+# Worm glow: every worm lit from within, the fog's look of worms as lights.
+[[components]]
+
+id = "core.worm_glow"
+type = "feature"
+name = "Worm glow"
+description = "A soft glow round every worm."
+entry = "features/worm_glow.lua"
+
+[[components.options]]
+key = "strength"
+type = "int"
+default = 50
+min = 1
+max = 100
+label = "Strength (%)"
+description = "How strongly a worm glows, 1 to 100."
+
+[[components.options]]
+key = "radius"
+type = "int"
+default = 3
+min = 1
+max = 16
+label = "Blur radius"
+description = "How far the glow spreads past the worm, in pixels."
+
+[[components.options]]
+key = "pad"
+type = "int"
+default = 0
+min = 0
+max = 40
+label = "Padding"
+description = "Room round each pose for the glow, in pixels. 0 grows it with the blur radius (twice the radius and one). Less than that cuts the glow off at a box round the worm."
+
+[[components.options]]
+key = "gain"
+type = "int"
+default = 160
+min = 10
+max = 800
+label = "Gain (%)"
+description = "How solid the glow is near the worm before it fades."
+
+[[components.options]]
+key = "red"
+type = "int"
+default = 255
+min = 0
+max = 255
+label = "Red"
+description = "The glow's colour, red part: 0 to 255."
+
+[[components.options]]
+key = "green"
+type = "int"
+default = 255
+min = 0
+max = 255
+label = "Green"
+description = "The glow's colour, green part: 0 to 255."
+
+[[components.options]]
+key = "blue"
+type = "int"
+default = 255
+min = 0
+max = 255
+label = "Blue"
+description = "The glow's colour, blue part: 0 to 255."
+
+[[components.options]]
+key = "poison_green"
+type = "bool"
+default = true
+label = "Green when poisoned"
+description = "A poisoned worm glows green, matching its green body."
+
+[[components.options]]
+key = "poison_light"
+type = "int"
+default = 0
+min = 0
+max = 300
+label = "Poisoned light (pixels)"
+description = "How far a poisoned worm's green light reaches. It shows the worm through the fog of war. 0 turns it off."
+
+# Crate pop: the turn drop and Crate Shower pop their crates in.
+[[components]]
+
+id = "core.crate_pop"
+type = "feature"
+name = "Crate pop"
+description = "Crates from the turn drop and Crate Shower pop in just above the land, with no parachute or teleport."
+entry = "features/crate_pop.lua"
+
+[[components.options]]
+key = "height_min"
+type = "int"
+default = 30
+min = 0
+max = 100
+label = "Lowest height (pixels)"
+description = "Each crate pops in at a random height between the lowest and the highest, then falls."
+
+[[components.options]]
+key = "height_max"
+type = "int"
+default = 50
+min = 0
+max = 100
+label = "Highest height (pixels)"
+description = "Each crate pops in at a random height between the lowest and the highest, then falls."
+
+# Voice effects: lines from the team's sound bank on match events.
+[[components]]
+
+id = "core.voice_effects"
+type = "feature"
+name = "Voice effects"
+description = "Worms speak lines from their team's sound bank when things happen in the match."
+entry = "features/voice_effects.lua"
+
+[[components.options]]
+key = "skim_voices"
+type = "bool"
+default = true
+label = "Skim voices"
+description = "The team whose turn it is cheers each skim off the water: Amazing, Brilliant, Excellent, then Perfect."
+
+# Map scripts: the engine runs a map's script only under a profile that selects this.
+[[components]]
+
+id = "core.map_scripts"
+type = "feature"
+name = "Map scripts"
+description = "Enables scripts in Maps (like rule settings or weapon load outs)"
+entry = "features/map_scripts.lua"
+
+# Map lights: what a map's layer puts on it to light or darken.
+[[components]]
+
+id = "core.map_lights"
+type = "feature"
+name = "Map lights"
+description = "Places lights and dark spots."
+entry = "features/map_lights.lua"
+
+[[components.map_objects]]
+id = "core.light"
+label = "Light"
+category = "Light"
+description = "A circle of light in the fog of war."
+params = [
+  { key = "radius", type = "radius", label = "Radius", default = 150, min = 10, max = 700 },
+]
+
+# The Map Editor has no fog of war: it shows a light as a glow over its circle.
+[components.map_objects.preview]
+layers = [{ glow = 0x70FFF3D0 }]
+
+[[components.map_objects]]
+id = "core.darkness"
+label = "Dark spot"
+category = "Light"
+description = "A dark circle, rectangle or outline, with or without FOW."
+params = [
+  { key = "shape", type = "choice", label = "Shape", choices = ["circle", "rectangle", "outline"], default = "circle", description = "A circle of its radius, a rectangle of its size, or the outline its corners make. A circle darkens through the fog of war's own shading; the others are drawn dark over the area." },
+  { key = "radius", type = "radius", label = "Radius", default = 150, min = 10, max = 700 },
+  { key = "size", type = "area", label = "Size", default = [300, 200], min = 20, max = 20000 },
+  { key = "outline", type = "path", label = "Outline", description = "The outline's corners, from the dark spot's place: the Map Editor drags them." },
+  { key = "strength", type = "int", label = "Darkness", min = 0, max = 255, default = 200 },
+]
+
+[components.map_objects.preview]
+layers = [{ fill = 0xFF000000, alpha = "strength" }]
+
+# Spawn zones: where a map's layer puts each colour's worms at the start.
+[[components]]
+
+id = "core.map_spawns"
+type = "feature"
+name = "Spawn zones"
+description = "Spawn zones"
+entry = "features/map_spawns.lua"
+
+[[components.map_objects]]
+id = "core.spawn_zone"
+label = "Spawn zone"
+category = "Zones"
+description = "Spawn Zone"
+places_worms = true
+params = [
+  { key = "size", type = "area", label = "Size", default = [300, 150], min = 20, max = 20000 },
+  { key = "team", type = "choice", label = "Team", choices = ["All", "Red", "Blue", "Green", "Yellow", "Purple", "Cyan"], default = "All", description = "The team colour that starts here. Several zones of one colour share its worms evenly; All takes every colour that has no zone." },
+  { key = "facing", type = "choice", label = "Facing", choices = ["left", "right"], default = "right", description = "Which way its worms look at the start." },
+]
+
+[components.map_objects.preview]
+layers = [
+  { fill = 0x40FFFFFF, behind = true, when = { team = "All" } },
+  { fill = 0x50FF4040, behind = true, when = { team = "Red" } },
+  { fill = 0x504060FF, behind = true, when = { team = "Blue" } },
+  { fill = 0x5040E040, behind = true, when = { team = "Green" } },
+  { fill = 0x50FFE040, behind = true, when = { team = "Yellow" } },
+  { fill = 0x50C050FF, behind = true, when = { team = "Purple" } },
+  { fill = 0x5040E0E0, behind = true, when = { team = "Cyan" } },
+]
+
+# Respawn: dead worms come back, as in Project X's respawning maps. A map turns it on with a respawn zone or its rules.
+[[components]]
+
+id = "core.respawn"
+type = "feature"
+name = "Respawn"
+description = "Respawn zones: Dead worms come back, optionally after a few turns."
+entry = "features/respawn.lua"
+credits = "Respawn zones by reddaz"
+
+[[components.options]]
+key = "delay"
+type = "int"
+min = 0
+max = 10
+default = 1
+label = "Turns to wait"
+description = "How many of its team's turns a dead worm sits out. 0 brings it back at its team's next turn. A respawn zone has its own."
+
+[[components.map_objects]]
+id = "core.respawn_point"
+label = "Respawn zone"
+category = "Zones"
+description = "Respawn Zone"
+params = [
+  { key = "size", type = "area", label = "Size", default = [120, 80], min = 20, max = 20000 },
+  { key = "team", type = "choice", label = "Team", choices = ["All", "Red", "Blue", "Green", "Yellow", "Purple", "Cyan"], default = "All", description = "The team colour that comes back here. Several zones of one colour share its worms; All takes every colour that has no zone." },
+  { key = "facing", type = "choice", label = "Facing", choices = ["left", "right"], default = "right", description = "Which way a worm looks when it comes back." },
+  { key = "delay", type = "int", label = "Turns to wait", min = 0, max = 10, default = 1, description = "How many of its team's turns a dead worm sits out. 0 brings it back at its team's next turn." },
+  { key = "health", type = "int", label = "Health", min = 0, max = 1000, default = 0, description = "The health a worm comes back with. 0 is the health it started with." },
+]
+
+[components.map_objects.preview]
+layers = [
+  { fill = 0x403CE0A0, behind = true, when = { team = "All" } },
+  { fill = 0x50FF4040, behind = true, when = { team = "Red" } },
+  { fill = 0x504060FF, behind = true, when = { team = "Blue" } },
+  { fill = 0x5040E040, behind = true, when = { team = "Green" } },
+  { fill = 0x50FFE040, behind = true, when = { team = "Yellow" } },
+  { fill = 0x50C050FF, behind = true, when = { team = "Purple" } },
+  { fill = 0x5040E0E0, behind = true, when = { team = "Cyan" } },
+]
+
+# Object clearers: areas a map's layer keeps clear of mines, drums, sentries, bees and magnets at the start.
+[[components]]
+
+id = "core.map_clearers"
+type = "feature"
+name = "Object clearers"
+description = "Keeps the areas a map marks clear of hazards at the start. (Useful in combination with spawn zones)"
+entry = "features/map_clearers.lua"
+
+[[components.map_objects]]
+id = "core.object_clearer"
+label = "Object clearer"
+category = "Zones"
+description = "Keeps the areas a map marks clear of hazards at the start. (Useful in combination with spawn zones)"
+params = [
+  { key = "size", type = "area", label = "Size", default = [300, 150], min = 20, max = 20000 },
+  { key = "shape", type = "choice", label = "Shape", choices = ["rectangle", "circle", "outline"], default = "rectangle", description = "A rectangle of its size, a circle of its radius, or the outline its corners make." },
+  { key = "radius", type = "radius", label = "Radius", default = 150, min = 10, max = 10000 },
+  { key = "outline", type = "path", label = "Outline", description = "The outline's corners, from the clearer's place: the Map Editor drags them." },
+  { key = "mines", type = "bool", label = "Mines", default = true, description = "Clears mines: the scheme's and the map's." },
+  { key = "drums", type = "bool", label = "Oil drums", default = true, description = "Clears oil drums of every kind: the scheme's and the map's." },
+  { key = "sentries", type = "bool", label = "Sentries", default = true, description = "Clears sentries: the map's, and those Hazardous Sentries places." },
+  { key = "bees", type = "bool", label = "Bees", default = true, description = "Clears bees: the map's, and those the Map bee swarm places." },
+  { key = "magnets", type = "bool", label = "Magnets", default = true, description = "Clears the map's magnets." },
+]
+
+[components.map_objects.preview]
+layers = [{ fill = 0x40FFA030, behind = true }]
+
+# Indestructible zones: map land a map's layer keeps from blasts.
+[[components]]
+
+id = "core.map_indestructible"
+type = "feature"
+name = "Indestructible zones"
+description = "Indestructible zones"
+entry = "features/map_indestructible.lua"
+
+[[components.map_objects]]
+id = "core.indestructible_zone"
+label = "Indestructible land"
+category = "Zones"
+description = "Indestructible land"
+params = [
+  { key = "size", type = "area", label = "Size", default = [300, 150], min = 20, max = 20000 },
+  { key = "shape", type = "choice", label = "Shape", choices = ["rectangle", "circle", "outline"], default = "rectangle", description = "A rectangle of its size, a circle of its radius, or the outline its corners make, to follow a wall." },
+  { key = "radius", type = "radius", label = "Radius", default = 150, min = 10, max = 10000 },
+  { key = "outline", type = "path", label = "Outline", description = "The outline's corners, from the zone's place: the Map Editor drags them." },
+]
+
+[components.map_objects.preview]
+layers = [{ fill = 0x60B0B0C0 }]
+
+# Checkpoints: gates a map's layer places for the turn's worm to pass in order, and where it goes back to.
+[[components]]
+
+id = "core.map_checkpoints"
+type = "feature"
+name = "Checkpoints"
+description = "Checkpoint places a gate with a number, Checkpoint respawn is where the worm is ported on loss of control and can be linked by name to a Checkpoint. The active worm will be ported back to the last checkpoint respawn on loss of control or on touching a Back to checkpoint zone."
+entry = "features/map_checkpoints.lua"
+
+[[components.map_objects]]
+id = "core.checkpoint"
+label = "Checkpoint"
+category = "Checkpoints"
+description = "Place, set its number and pick its respawn"
+params = [
+  { key = "size", type = "area", label = "Size", default = [40, 160], min = 10, max = 20000 },
+  { key = "shape", type = "choice", label = "Shape", choices = ["rectangle", "outline"], default = "rectangle", description = "A rectangle of its size, or the outline its corners make." },
+  { key = "outline", type = "path", label = "Outline", description = "The outline's corners, from the checkpoint's place: the Map Editor drags them." },
+  { key = "number", type = "int", label = "Number", min = 1, max = 99, default = 1, description = "Checkpoints are passed in their numbers' order: 2 only after 1. Checkpoints with the same number are a fork, and any one of them will do." },
+  { key = "passed_by", type = "choice", label = "Passed for", choices = ["All worms", "Each worm", "Each coalition"], default = "Each worm", description = "Who a pass counts for: every worm once any worm passes it, only the worm that passed it, or every worm of that worm's team colour." },
+  { key = "respawn", type = "object", label = "Checkpoint respawn", of = ["core.respawn_zone"], description = "Where a worm goes when it loses control after passing this checkpoint: hit, a hard landing, a skim that takes its control, or the water." },
+]
+
+[components.map_objects.preview]
+layers = [{ fill = 0x603C8CFF, behind = true }]
+
+[[components.map_objects]]
+id = "core.respawn_zone"
+label = "Checkpoint respawn"
+category = "Checkpoints"
+description = "Place and set a name to link it to a Checkpoint"
+params = [
+  { key = "size", type = "area", label = "Size", default = [120, 80], min = 20, max = 20000 },
+  { key = "facing", type = "choice", label = "Facing", choices = ["left", "right"], default = "right", description = "Which way the worm looks when it gets here." },
+]
+
+[components.map_objects.preview]
+layers = [{ fill = 0x403CE064, behind = true }]
+
+[[components.map_objects]]
+id = "core.back_to_checkpoint"
+label = "Back to checkpoint"
+category = "Checkpoints"
+description = "A glowing area that sends the active worm back to a checkpoint's respawn when it touches it"
+params = [
+  { key = "size", type = "area", label = "Size", default = [200, 60], min = 10, max = 20000 },
+  { key = "shape", type = "choice", label = "Shape", choices = ["circle", "rectangle", "outline"], default = "rectangle", description = "A circle of its radius, a rectangle of its size, or the outline its corners make, to follow a cavern." },
+  { key = "radius", type = "radius", label = "Radius", default = 60, min = 10, max = 10000 },
+  { key = "outline", type = "path", label = "Outline", description = "The outline's corners, from the zone's place: the Map Editor drags them." },
+  { key = "checkpoint", type = "object", label = "Checkpoint", of = ["core.checkpoint"], description = "The checkpoint whose respawn it sends worms to; several zones may name the same one. Left empty, the last checkpoint the worm passed." },
+  { key = "colour", type = "colour", label = "Glow colour", default = 0xB45AFF },
+]
+
+[components.map_objects.preview]
+layers = [{ fill = 0x58B45AFF, colour = "colour", behind = true }]
+
+# Crate spawns: points a map's layer drops crates at.
+[[components]]
+
+id = "core.map_crates"
+type = "feature"
+name = "Crate spawns"
+description = "Drops crates."
+entry = "features/map_crates.lua"
+
+[[components.map_objects]]
+id = "core.crate_spawn"
+label = "Crate spawn point"
+category = "Crates"
+description = "A crate drop"
+params = [
+  { key = "weapon", type = "int", label = "Weapon share", min = 0, max = 100, default = 50, description = "How often its crate is a weapon crate, against the other two shares." },
+  { key = "health", type = "int", label = "Health share", min = 0, max = 100, default = 30, description = "How often its crate is a health crate, against the other two shares." },
+  { key = "utility", type = "int", label = "Utility share", min = 0, max = 100, default = 20, description = "How often its crate is a utility crate, against the other two shares." },
+  { key = "heal", type = "int", label = "Health", min = 1, max = 1000, default = 25, description = "What its health crates heal." },
+  { key = "turn_start", type = "bool", label = "Each turn", default = true, description = "Drops a crate at the start of each turn." },
+  { key = "every", type = "int", label = "Every (ms)", min = 0, max = 600000, default = 0, description = "Drops a crate every so many milliseconds of turn time, retreats included; 0 is off. Between turns its clock stands still." },
+  { key = "stack", type = "bool", label = "Stack", default = false, description = "On, it drops crates whether or not its last one is still there. Off, it waits until its last crate is picked up or blown up, and its clock counts from then." },
+  { key = "drop", type = "choice", label = "Arrival", choices = ["parachute", "teleport", "fall"], default = "parachute", description = "How its crates arrive: on a parachute, teleported in, or falling." },
+]
+
+[components.map_objects.preview]
+layers = [{ sprite = "sprites/map_crates/crate.png" }]

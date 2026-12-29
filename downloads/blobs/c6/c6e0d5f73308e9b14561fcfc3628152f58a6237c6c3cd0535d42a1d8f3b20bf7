@@ -1,0 +1,884 @@
+# WormBench profile "KTK 3.3": made in the mod loader; safe to edit by hand.
+description = "Kill the King 3.3 by x0rang3x. Play on special maps available at <link>"
+features = ["core.utilities", "ktk.rules"]
+
+[options."core.utilities"]
+fast_aim = true
+live_hp = true
+panel_highlight = true
+
+[options."px.security_grenade"]
+rings = 2
+
+[scheme]
+angle_cheat_glitch = true
+anti_lock_aim = false
+anti_lock_power = false
+aqua_sheep = false
+artillery_mode = false
+auto_place_worms_by_ally = false
+automatic_end_of_turn_retreat = true
+batty_rope = false
+block_roofing = "allow"
+blood = true
+blood_level = 255
+circular_aim = false
+constant_wind = false
+display_total_round_time = false
+donor_cards = false
+dud_mines = false
+editor_marker = 0
+explosions_push_all_objects = "default"
+fall_damage = 1
+fall_damage_is_triggered_by_explosions = false
+floating_weapon_glitch = true
+fractional_round_timer = false
+game_engine_speed = 1.0
+girder_radius_assist = false
+glide_glitch = true
+god_worms = false
+gravity = 0.239990234375
+hazards = 49
+health_crate_energy = 30
+health_crate_weight = 40
+health_crates_cure_poison = "team"
+herd_doubling_glitch = "default"
+hot_seat_delay = 5
+indestructible_land = false
+indian_rope_glitch = "default"
+jet_pack_bungee_glitch = true
+keep_control_after_bumping_head = false
+keep_control_after_skimming = "lose_control"
+loss_of_control_doesn_t_end_turn = false
+manual_worm_placement = false
+maximum_crate_count_on_map_at_once = 5
+maximum_flamelet_count = 200
+maximum_jet_pack_speed = 5.0
+maximum_projectile_speed = 32.0
+maximum_rope_speed = 16.0
+mine_delay = 3
+no_crate_probability = 255
+pause_timer_while_firing = true
+petrol_touch_decay = 30
+petrol_turn_decay = 0.199981689453125
+phased_worms_allied = "off"
+phased_worms_enemy = "off"
+pneumatic_drill_imparts_velocity = "default"
+retreat_time = 3
+rope_knocking = 255
+rope_retreat_time = 5
+rope_roll_drops = "disabled"
+round_time = 120
+rubberworm_air_viscosity = 0.0
+rubberworm_air_viscosity_applies_to_worms = false
+rubberworm_anti_lock_aim = false
+rubberworm_anti_sink = false
+rubberworm_bounciness = 0.0
+rubberworm_crate_rate = 0
+rubberworm_crate_shower = false
+rubberworm_extended_fuses_herds = false
+rubberworm_gravity_strength = 1.0
+rubberworm_gravity_type = "unmodified"
+rubberworm_remember_weapons = false
+rubberworm_wind_influence = 0.0
+rubberworm_wind_influence_applies_to_worms = false
+sheep_heaven = false
+sheep_heaven_effects = 7
+skipwalking = "possible"
+stockpiling = "off"
+sudden_death = "nothing"
+sudden_death_disables_worm_select = true
+sudden_death_worm_damage_per_turn = 5
+super_weapons = false
+team_weapons = false
+terrain_friction = 0.959991455078125
+terrain_overlap_phasing_glitch = "default"
+turn_time = 20
+undetermined_crates = "default"
+undetermined_fuses = "default"
+unrestrict_rope = false
+unrestricted_weapon_use = false
+upgraded_clusters = false
+upgraded_grenade = false
+upgraded_longbow = false
+upgraded_shotgun = false
+utility_crate_weight = 100
+water_rise_rate = 1
+weapon_crate_weight = 70
+weapon_use_doesn_t_end_turn = false
+wind = 100
+wind_bias = 15
+wins = 1
+worm_energy = 250
+worm_select = "sequential"
+worm_selection_doesn_t_end_hot_seat = false
+worm_selection_is_never_cancelled = false
+x_impact_loss_of_control = "lose_control"
+
+[utility_crates]
+crate_shower = 5
+crate_spy = 15
+damage_x2 = 15
+double_time = 15
+fast_walk = 20
+invisibility = 5
+jet_pack = 10
+laser_sight = 10
+low_gravity = 10
+
+[weapon_settings."px.antifire_suit"]
+after_use = "continue"
+ammo = 0
+crate_pct = 6.0976
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."px.auto_ballista"]
+after_use = "continue"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.automatic_shotgun"]
+after_use = "retreat"
+ammo = 1
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.barrel_launcher"]
+after_use = "retreat"
+ammo = 1
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 2
+remembered = true
+
+[weapon_settings."px.barrel_launcher".record.handling]
+retreat = 5000
+
+[weapon_settings."px.bowling_ball"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.climb"]
+after_use = "continue"
+ammo = 0
+crate_pct = 12.1951
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."px.die"]
+after_use = "retreat"
+ammo = -1
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.double_bazooka"]
+after_use = "retreat"
+ammo = 0
+crate_pct = 6.7227
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.electric_grenade"]
+after_use = "retreat"
+ammo = 0
+crate_pct = 8.4034
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.electromagnet"]
+after_use = "retreat"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.emp_limited"]
+after_use = "continue"
+ammo = 0
+crate_pct = 7.3171
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."px.extra_weapons.crate_collector"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.extra_weapons.ether_balloon"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 2
+
+[weapon_settings."px.extra_weapons.explosive_arrow"]
+after_use = "continue"
+ammo = 2
+crate_collect = 2
+crate_pct = 6.7227
+crate_type = "weapon"
+delay = 0
+remembered = true
+
+[weapon_settings."px.extra_weapons.fiery_grenade"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.extra_weapons.fire-bolt"]
+after_use = "continue"
+ammo = 1
+crate_pct = 6.7227
+crate_type = "weapon"
+delay = 2
+remembered = true
+
+[weapon_settings."px.extra_weapons.ghost_grenade"]
+after_use = "retreat"
+ammo = 0
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.extra_weapons.rebounder"]
+after_use = "continue"
+ammo = 1
+crate_pct = 6.7
+shots = 1
+
+[weapon_settings."px.extra_weapons.staff_of_jolting"]
+after_use = "continue"
+ammo = 4
+crate_collect = 2
+crate_pct = 2.521
+crate_type = "weapon"
+delay = 0
+remembered = true
+
+[weapon_settings."px.fan"]
+after_use = "continue"
+ammo = 0
+crate_pct = 6.0976
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."px.flame_turret"]
+after_use = "continue"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.friendly_mine"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.friendly_mine".record.handling]
+retreat = 5000
+
+[weapon_settings."px.health_zone"]
+after_use = "continue"
+ammo = 1
+crate_pct = 3.6585
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."px.javelin"]
+after_use = "continue"
+ammo = 3
+crate_collect = 2
+crate_pct = 8.4034
+crate_type = "weapon"
+delay = 0
+remembered = true
+
+[weapon_settings."px.lightning_strike"]
+after_use = "retreat"
+ammo = 0
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.magnetic_missile"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.medkit"]
+after_use = "continue"
+ammo = 1
+crate_pct = 9.7561
+crate_type = "utility"
+delay = 0
+remembered = true
+
+[weapon_settings."px.mind_control"]
+after_use = "continue"
+ammo = 0
+crate_pct = 6.0976
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."px.mine_launcher"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.mine_turret"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.ninja_star"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.petrol_turret"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.sacrifice"]
+after_use = "continue"
+ammo = 0
+crate_pct = 6.0976
+crate_type = "utility"
+delay = 2
+
+[weapon_settings."px.security_grenade"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.sentry_gun"]
+after_use = "continue"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.shield_gun"]
+after_use = "continue"
+ammo = 1
+crate_collect = 2
+crate_pct = 2.439
+crate_type = "utility"
+delay = 4
+remembered = true
+
+[weapon_settings."px.siege_ladder"]
+after_use = "continue"
+ammo = 2
+crate_pct = 6.0976
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."px.skip_go_surrender"]
+after_use = "retreat"
+ammo = -1
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.smoke_grenade"]
+after_use = "continue"
+ammo = 1
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 2
+remembered = true
+
+[weapon_settings."px.spot_hider"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.sticky_bomb"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.stone"]
+after_use = "continue"
+ammo = 3
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."px.tazer"]
+after_use = "retreat"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.thrown_dynamite"]
+after_use = "retreat"
+ammo = 0
+crate_pct = 3.3613
+crate_type = "weapon"
+delay = 0
+remembered = true
+
+[weapon_settings."px.toxic_grenade"]
+after_use = "retreat"
+ammo = 0
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.trampoline"]
+after_use = "continue"
+ammo = 1
+crate_pct = 6.0976
+crate_type = "utility"
+delay = 0
+remembered = true
+
+[weapon_settings."px.valyrian_fire"]
+after_use = "retreat"
+ammo = 0
+crate_pct = 6.7227
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."px.weap_util_crate"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."px.windy_cluster"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.bazooka"]
+after_use = "retreat"
+ammo = -1
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."stock.blow_torch"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."stock.cluster_bomb"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+
+[weapon_settings."stock.cluster_bomb".record.clusters]
+count = 10
+
+[weapon_settings."stock.damage_x2"]
+after_use = "continue"
+ammo = 0
+crate_pct = 3.6585
+crate_type = "utility"
+delay = 0
+
+[weapon_settings."stock.dynamite"]
+after_use = "retreat"
+ammo = 1
+crate_pct = 2.521
+crate_type = "weapon"
+delay = 5
+
+[weapon_settings."stock.dynamite".record.handling]
+retreat = 5000
+
+[weapon_settings."stock.fast_walk"]
+after_use = "continue"
+ammo = 1
+crate_pct = 12.1951
+crate_type = "utility"
+delay = 0
+remembered = true
+
+[weapon_settings."stock.fire_punch"]
+after_use = "retreat"
+ammo = -1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.girder"]
+after_use = "retreat"
+ammo = 3
+crate_pct = 4.2017
+crate_type = "weapon"
+delay = 0
+placement_range = 300
+
+[weapon_settings."stock.grenade"]
+after_use = "retreat"
+ammo = -1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.longbow"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.longbow".record.arrow]
+damage = 10
+
+[weapon_settings."stock.low_gravity"]
+after_use = "continue"
+ammo = 1
+crate_pct = 12.1951
+crate_type = "utility"
+delay = 0
+remembered = true
+
+[weapon_settings."stock.minigun"]
+after_use = "retreat"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.minigun".record.gun]
+bullets = 35
+damage = 2
+
+[weapon_settings."stock.mortar"]
+after_use = "retreat"
+ammo = 3
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.mortar".record.clusters]
+count = 10
+launch_power_pct = 25
+
+[weapon_settings."stock.parachute"]
+after_use = "continue"
+ammo = -1
+crate_pct = 0.0
+delay = 0
+remembered = true
+
+[weapon_settings."stock.petrol_bomb"]
+after_use = "retreat"
+ammo = 3
+crate_pct = 0.0
+delay = 2
+
+[weapon_settings."stock.pneumatic_drill"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.pneumatic_drill".record.handling]
+retreat = 3000
+
+[weapon_settings."stock.prod"]
+after_use = "continue"
+ammo = 1
+crate_pct = 0.0
+delay = 0
+
+[weapon_settings."stock.shotgun"]
+after_use = "retreat"
+ammo = 2
+crate_pct = 0.0
+delay = 0
+
+[weapons."px.antifire_suit"]
+column = 6
+row = "utility"
+
+[weapons."px.auto_ballista"]
+column = 2
+row = "F6"
+
+[weapons."px.automatic_shotgun"]
+column = 3
+row = "F3"
+
+[weapons."px.barrel_launcher"]
+column = 4
+row = "F1"
+
+[weapons."px.bowling_ball"]
+column = 4
+row = "F5"
+
+[weapons."px.climb"]
+column = 4
+row = "F8"
+
+[weapons."px.die"]
+column = 2
+row = "F12"
+
+[weapons."px.double_bazooka"]
+column = 5
+row = "F1"
+
+[weapons."px.electric_grenade"]
+column = 6
+row = "F2"
+
+[weapons."px.electromagnet"]
+column = 3
+row = "F5"
+
+[weapons."px.emp_limited"]
+column = 5
+row = "F7"
+
+[weapons."px.extra_weapons.crate_collector"]
+column = 1
+row = "utility"
+
+[weapons."px.extra_weapons.ether_balloon"]
+column = 5
+row = "F10"
+
+[weapons."px.extra_weapons.explosive_arrow"]
+column = 1
+row = "F10"
+
+[weapons."px.extra_weapons.fiery_grenade"]
+column = 3
+row = "F2"
+
+[weapons."px.extra_weapons.fire-bolt"]
+column = 2
+row = "F10"
+
+[weapons."px.extra_weapons.ghost_grenade"]
+column = 3
+row = "F9"
+
+[weapons."px.extra_weapons.rebounder"]
+column = 3
+row = "F10"
+
+[weapons."px.extra_weapons.staff_of_jolting"]
+column = 2
+row = "F4"
+
+[weapons."px.fan"]
+column = 5
+row = "F5"
+
+[weapons."px.flame_turret"]
+column = 3
+row = "F6"
+
+[weapons."px.friendly_mine"]
+column = 2
+row = "F5"
+
+[weapons."px.health_zone"]
+column = 5
+row = "utility"
+
+[weapons."px.javelin"]
+column = 3
+row = "F4"
+
+[weapons."px.lightning_strike"]
+column = 6
+row = "F6"
+
+[weapons."px.magnetic_missile"]
+column = 2
+row = "F11"
+
+[weapons."px.medkit"]
+column = 2
+row = "utility"
+
+[weapons."px.mind_control"]
+column = 8
+row = "utility"
+
+[weapons."px.mine_launcher"]
+column = 3
+row = "F1"
+
+[weapons."px.mine_turret"]
+column = 4
+row = "F6"
+
+[weapons."px.ninja_star"]
+column = 1
+row = "F11"
+
+[weapons."px.petrol_turret"]
+column = 5
+row = "F6"
+
+[weapons."px.sacrifice"]
+column = 7
+row = "utility"
+
+[weapons."px.security_grenade"]
+column = 1
+row = "F9"
+
+[weapons."px.sentry_gun"]
+column = 1
+row = "F6"
+
+[weapons."px.shield_gun"]
+column = 4
+row = "F7"
+
+[weapons."px.siege_ladder"]
+column = 2
+row = "F8"
+
+[weapons."px.skip_go_surrender"]
+column = 1
+row = "F12"
+
+[weapons."px.smoke_grenade"]
+column = 3
+row = "F11"
+
+[weapons."px.spot_hider"]
+column = 5
+row = "F11"
+
+[weapons."px.sticky_bomb"]
+column = 4
+row = "F2"
+
+[weapons."px.stone"]
+column = 4
+row = "F4"
+
+[weapons."px.tazer"]
+column = 5
+row = "F3"
+
+[weapons."px.thrown_dynamite"]
+column = 2
+row = "F9"
+
+[weapons."px.toxic_grenade"]
+column = 4
+row = "F11"
+
+[weapons."px.trampoline"]
+column = 3
+row = "F8"
+
+[weapons."px.valyrian_fire"]
+column = 6
+row = "F10"
+
+[weapons."px.weap_util_crate"]
+column = 3
+row = "F12"
+
+[weapons."px.windy_cluster"]
+column = 5
+row = "F2"
+
+[weapons."stock.bazooka"]
+column = 1
+row = "F1"
+
+[weapons."stock.blow_torch"]
+column = 1
+row = "F7"
+
+[weapons."stock.cluster_bomb"]
+column = 2
+row = "F2"
+
+[weapons."stock.damage_x2"]
+column = 10
+row = "utility"
+
+[weapons."stock.dynamite"]
+column = 1
+row = "F5"
+
+[weapons."stock.fast_walk"]
+column = 4
+row = "utility"
+
+[weapons."stock.fire_punch"]
+column = 1
+row = "F4"
+
+[weapons."stock.girder"]
+column = 3
+row = "F7"
+
+[weapons."stock.grenade"]
+column = 1
+row = "F2"
+
+[weapons."stock.longbow"]
+column = 2
+row = "F3"
+
+[weapons."stock.low_gravity"]
+column = 3
+row = "utility"
+
+[weapons."stock.minigun"]
+column = 4
+row = "F3"
+
+[weapons."stock.mortar"]
+column = 2
+row = "F1"
+
+[weapons."stock.parachute"]
+column = 1
+row = "F8"
+
+[weapons."stock.petrol_bomb"]
+column = 4
+row = "F10"
+
+[weapons."stock.pneumatic_drill"]
+column = 2
+row = "F7"
+
+[weapons."stock.prod"]
+column = 5
+row = "F4"
+
+[weapons."stock.shotgun"]
+column = 1
+row = "F3"
